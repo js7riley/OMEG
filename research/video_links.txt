@@ -1,0 +1,426 @@
+====================================================================================================
+EDUCATIONAL VIDEOS AND TUTORIALS FOR OMEGAMON ON z/OS
+====================================================================================================
+Research Date: Fri Oct 03 2025
+Purpose: YouTube videos, IBM training videos, webinars, and educational content
+====================================================================================================
+
+====================================================================================================
+INSTALLATION AND CONFIGURATION VIDEOS
+====================================================================================================
+
+1. 3N IBM Z Configuration Manager – Installing OMEGAMON
+   URL: https://www.youtube.com/watch?v=6tMZrXbONcM
+   Duration: 44:48
+   Source: YouTube (Rocket Software)
+   Upload Date: Approximately 1 year ago
+   Description: Comprehensive demonstration of installing OMEGAMON in less than 30 minutes using IBM Z Configuration Manager
+   Key Topics:
+   - Configuration Manager overview
+   - Installation tool demonstration
+   - Step-by-step installation process
+   - Quick deployment techniques
+   Relevance: Essential video for systems programmers performing OMEGAMON installations
+
+2. Partner Feature: IBM Z Monitoring Configuration Manager
+   URL: https://www.youtube.com/watch?v=FnsYKgxs7h0
+   Duration: 11:53
+   Source: YouTube (Rocket Software)
+   Upload Date: Approximately 1 year ago
+   Description: Live demonstration of IBM Z Monitoring Configuration Manager for OMEGAMON deployments
+   Key Topics:
+   - Creating Runtime Environment (RTE) for OMEGAMON Agents
+   - Configuration Manager features
+   - Deployment workflow
+   - Agent configuration
+   Relevance: Practical guide for configuring OMEGAMON runtime environments
+
+3. Enhanced OMEGAMON Implementation and Configuration
+   URL: https://www.youtube.com/watch?v=FuFTOmZO9YE
+   Duration: 58:06
+   Source: YouTube (GS UK Independent)
+   Upload Date: Approximately 1 year ago
+   Description: Comprehensive technical walkthrough of enhanced OMEGAMON implementation
+   Key Topics:
+   - Latest IBM Z implementation
+   - Architecture overview
+   - Migration strategies from PAL to Config Manager
+   - Configuration management
+   - Tenant configuration strategies
+   - Multi-tenancy setup
+   Relevance: In-depth resource covering implementation, migration, and multi-tenancy configuration
+
+====================================================================================================
+ENHANCED 3270 USER INTERFACE VIDEOS
+====================================================================================================
+
+4. Getting Started with E3270 UI with IBM OMEGAMON
+   URL: https://www.youtube.com/watch?v=B0RZy1LSz3o
+   Duration: 6:12
+   Source: YouTube (Rocket Software)
+   Upload Date: Approximately 1 year ago
+   Description: Introduction to Enhanced 3270 UI for first-time users
+   Key Topics:
+   - Initial workspace setup
+   - First-time login procedures
+   - Basic navigation
+   - Interface orientation
+   Relevance: Perfect starting point for users new to Enhanced 3270 UI
+
+5. OMEGAMON Enhanced 3270: Events Console and Situations
+   URL: https://www.youtube.com/watch?v=LhfC9Qx2DCc
+   Duration: 9:05
+   Source: YouTube (Wayne_Z_World)
+   Upload Date: Approximately 3 years ago
+   Description: Demonstration of Events Console and Situation Editor functionality
+   Key Topics:
+   - Events Console navigation
+   - Situation Editor features
+   - Creating monitoring situations
+   - Alert configuration
+   Relevance: Important for understanding event management and alerting
+
+6. OMEGAMON for IMS e3270 UI Interface
+   URL: https://www.youtube.com/watch?v=j5fS6H-z82c
+   Duration: 7:50
+   Source: YouTube (Rocket Software)
+   Upload Date: Approximately 1 year ago
+   Description: Focuses on viewing application Trace facility data in IMS
+   Key Topics:
+   - IMS monitoring with e3270 UI
+   - Trace facility data viewing
+   - Application performance tracking
+   Relevance: Specialized resource for IMS monitoring scenarios
+
+7. Multi-line Message ACTION in E3270 UI
+   URL: https://www.youtube.com/watch?v=wG2La71OqTA
+   Duration: 1:10
+   Source: YouTube (Rocket Software)
+   Upload Date: 3 weeks ago (September 2025)
+   Description: Highlights updated Move, Retry, and Delete actions for message descriptors
+   Key Topics:
+   - Multi-line message handling
+   - Message descriptor actions
+   - Recent UI enhancements
+   Relevance: Shows latest features in Enhanced 3270 UI
+
+8. IBM Z OMEGAMON AI Dashboard
+   URL: https://www.youtube.com/watch?v=9ZznOA2CE94
+   Duration: 1:56
+   Source: YouTube (Rocket Software)
+   Upload Date: 1 month ago (September 2025)
+   Description: Introduces new workspace (KM5STRTK) with tabular views in Enhanced 3270 UI
+   Key Topics:
+   - New dashboard workspace
+   - Tabular view features
+   - AI-enhanced monitoring
+   Relevance: Demonstrates latest dashboard capabilities
+
+====================================================================================================
+MONITORING AND OPERATIONS VIDEOS
+====================================================================================================
+
+9. Introduction to IBM Z OMEGAMON Monitor for z/OS (Part 1)
+   URL: https://www.youtube.com/watch?v=UflJOFwTI1Q
+   Duration: 9:37
+   Source: YouTube (Rocket Software)
+   Upload Date: Approximately 1 year ago
+   Description: Comprehensive introduction to OMEGAMON monitoring capabilities
+   Key Topics:
+   - Events Tree navigation
+   - Service Classes overview
+   - LPAR Overview
+   - Bottleneck Analysis
+   - Health Checker
+   - Unix System Services View
+   Relevance: Essential overview video for systems programmers learning OMEGAMON monitoring
+
+10. Introduction to IBM Z OMEGAMON Monitor for z/OS (Part 2) - Systems Programmer Toolkit
+    URL: https://www.youtube.com/watch?v=x_Sa_rGC2H4
+    Duration: 9:53
+    Source: YouTube (Rocket Software)
+    Upload Date: Approximately 1 year ago
+    Description: Advanced OMEGAMON features for systems programmers
+    Key Topics:
+    - Bottleneck Summary
+    - Systems Programmer Toolkit
+    - Command Console
+    - SDSF Interface
+    - Address Space Overview
+    - CPU Usage Analysis
+    Relevance: Advanced monitoring techniques specifically for systems programmers
+
+11. OMEGAMON for JVM Monitoring z/OS Connect EE
+    URL: https://www.youtube.com/watch?v=W3Yt6R1Aoxg
+    Duration: 9:31
+    Source: YouTube (Rocket Software)
+    Upload Date: Approximately 1 year ago
+    Description: Demonstrates API monitoring capabilities for z/OS Connect EE
+    Key Topics:
+    - z/OS Connect API Monitoring
+    - API Provider Workspace
+    - Detailed API Request Tracking
+    - JVM performance monitoring
+    - CICS transaction correlation
+    Relevance: Important for Java and API monitoring scenarios
+
+12. Creating Situations and Alerts in OMEGAMON
+    URL: https://www.youtube.com/watch?v=Os1sh1TVlhs
+    Duration: Not specified
+    Source: YouTube (Rocket Software)
+    Upload Date: Approximately 1 year ago
+    Description: Tutorial on creating monitoring situations and alerts
+    Key Topics:
+    - Creating monitoring situations
+    - Selecting attribute groups
+    - Setting alert configurations
+    - Threshold management
+    Relevance: Essential for proactive monitoring setup
+
+====================================================================================================
+TIVOLI ENTERPRISE PORTAL VIDEOS
+====================================================================================================
+
+13. Partner Feature: Introduction to User Interfaces for IBM OMEGAMON
+    URL: https://www.youtube.com/watch?v=qLoUV7FwpOk
+    Duration: Not specified
+    Source: YouTube (Rocket Software)
+    Upload Date: Approximately 1 year ago
+    Description: Comprehensive tutorial covering multiple OMEGAMON user interfaces
+    Key Topics:
+    - Multiple user interface overview
+    - Navigator views exploration
+    - Workspace management
+    - Storage toolkit
+    - Thresholds and bar charts
+    - TEP integration
+    Relevance: Most comprehensive tutorial for understanding OMEGAMON interfaces
+
+14. Building Effective Dashboard Views Using OMEGAMON and Tivoli Enterprise Portal
+    URL: https://www.youtube.com/watch?v=Vs6Yhv1p4zg
+    Duration: 10:24
+    Source: YouTube (tivoliwithaz)
+    Upload Date: 14 years ago (2011)
+    Description: Tutorial on creating custom dashboards in TEP
+    Key Topics:
+    - Dashboard creation techniques
+    - Custom view design
+    - TEP workspace customization
+    - Effective visualization strategies
+    Relevance: Practical guide for creating monitoring dashboards
+
+15. Unofficial Tivoli Enterprise Portal Tutorial - Workspace View
+    URL: Available on TivoliOnZ YouTube Channel
+    Source: YouTube (TivoliOnZ)
+    Description: Tutorial series on TEP workspace management
+    Key Topics:
+    - Workspace view navigation
+    - View customization
+    - Data presentation
+    Relevance: Community-created tutorial for TEP usage
+
+16. Unofficial Tivoli Enterprise Portal Tutorial - Overview
+    URL: Available on TivoliOnZ YouTube Channel
+    Source: YouTube (TivoliOnZ)
+    Description: General overview of Tivoli Enterprise Portal
+    Key Topics:
+    - TEP overview and capabilities
+    - Basic navigation
+    - Interface components
+    Relevance: Good introduction to TEP for beginners
+
+17. How to Import Navigator Views in the Tivoli Enterprise Portal
+    URL: Available on TivoliOnZ YouTube Channel
+    Source: YouTube (TivoliOnZ)
+    Description: Tutorial on importing navigator views
+    Key Topics:
+    - Navigator view import procedures
+    - View management
+    - Workspace organization
+    Relevance: Useful for customizing TEP navigation
+
+18. Saving Workspaces in Tivoli Enterprise Portal
+    URL: Available on TivoliOnZ YouTube Channel
+    Source: YouTube (TivoliOnZ)
+    Description: Tutorial on workspace saving and management
+    Key Topics:
+    - Workspace save procedures
+    - Workspace management
+    - Configuration preservation
+    Relevance: Important for maintaining custom configurations
+
+====================================================================================================
+TROUBLESHOOTING AND DIAGNOSTICS VIDEOS
+====================================================================================================
+
+19. IBM Z OMEGAMON for CICS and CICS Troubleshooting
+    URL: https://www.youtube.com/watch?v=-n3hnkbs64M
+    Duration: 35:05
+    Source: YouTube (Rocket Software)
+    Upload Date: Approximately 1 year ago
+    Description: Comprehensive video on CICS troubleshooting with OMEGAMON
+    Key Topics:
+    - Proactive Alerting
+    - Bottleneck Analysis
+    - Task History Filtering
+    - Historical Database Review
+    - Performance problem identification
+    - CICS issue diagnosis
+    Relevance: Essential resource for CICS performance troubleshooting
+
+20. Partner Feature: Organizing CICS Regions into IBM OMEGAMON Monitoring CICSplexs
+    URL: https://www.youtube.com/watch?v=EyJzM00WZuU
+    Duration: Not specified
+    Source: YouTube (Rocket Software)
+    Upload Date: Approximately 1 year ago
+    Description: Tutorial on organizing CICS regions for monitoring
+    Key Topics:
+    - CICSplex organization
+    - Region grouping strategies
+    - Monitoring configuration for CICS
+    Relevance: Important for CICS monitoring architecture
+
+====================================================================================================
+PRODUCT DEMONSTRATIONS AND OVERVIEWS
+====================================================================================================
+
+21. IBM OMEGAMON XE For z/OS V5.1 Demo
+    URL: https://www.youtube.com/watch?v=H2e_--jlbRE
+    Duration: Not specified
+    Source: YouTube
+    Description: Product demonstration of OMEGAMON XE version 5.1
+    Key Topics:
+    - Product capabilities overview
+    - Feature demonstrations
+    - Use case scenarios
+    Relevance: Visual demonstration of OMEGAMON capabilities
+
+22. OMEGAMON for Mainframe Networks Extended Navigator Views
+    URL: https://www.youtube.com/watch?v=jVjonG6Zfrw
+    Duration: Not specified
+    Source: YouTube (Rocket Software)
+    Upload Date: Approximately 1 year ago
+    Description: Demonstration of extended navigator views for mainframe networks
+    Key Topics:
+    - Network monitoring capabilities
+    - Navigator view extensions
+    - Mainframe network visualization
+    Relevance: Specialized resource for network monitoring
+
+23. Introducing IBM Z OMEGAMON Data Requester: Monitor OMEGAMON with Grafana
+    URL: https://www.youtube.com/watch?v=aNTShlUl7qw
+    Duration: Not specified
+    Source: YouTube (Rocket Software)
+    Upload Date: 2 months ago (August 2025)
+    Description: Introduction to new OMEGAMON Data Requester with Grafana interface
+    Key Topics:
+    - Grafana integration
+    - Modern monitoring interface
+    - Data visualization enhancements
+    - Bridge between OMEGAMON and Grafana
+    Relevance: Shows evolution toward modern monitoring interfaces
+
+24. Resource Limiting Enhancements in IBM Z OMEGAMON AI for CICS
+    URL: Not specified (mentioned in search results)
+    Duration: Not specified
+    Source: YouTube (Rocket Software)
+    Upload Date: 1 month ago (September 2025)
+    Description: Demonstrates resource limiting enhancements in version 6.1.0
+    Key Topics:
+    - Resource limiting features
+    - CICS resource management
+    - Version 6.1.0 enhancements
+    Relevance: Latest feature updates for CICS monitoring
+
+====================================================================================================
+OFFICIAL IBM TRAINING VIDEOS
+====================================================================================================
+
+25. Getting Started with IBM OMEGAMON E3270 UI Training Video
+    URL: https://mediacenter.ibm.com/media/Getting+Started+with+IBM+OMEGAMON+E3270+UI+Training+Video/1_pqvhsebu
+    Source: IBM Mediacenter
+    Description: Official IBM training video for Enhanced 3270 UI
+    Key Topics:
+    - Official training content
+    - E3270 UI fundamentals
+    - Best practices from IBM
+    Relevance: Authoritative training resource from IBM
+
+26. OMEGAMON for Db2 Performance Expert Tutorial
+    URL: Available on Rocket Software YouTube Channel
+    Duration: 13:31
+    Source: YouTube (Rocket Software)
+    Description: Tutorial on using OMEGAMON for DB2 performance monitoring
+    Key Topics:
+    - DB2 performance monitoring
+    - Performance Expert features
+    - Database optimization techniques
+    Relevance: Specialized resource for DB2 monitoring
+
+====================================================================================================
+PRODUCT DEMO PLAYLISTS
+====================================================================================================
+
+27. IBM OMEGAMON Product Demos Playlist
+    URL: https://www.youtube.com/playlist?list=PLrS4TQFvievQM7B11qDIVOXlc_-WeEPTZ
+    Source: YouTube (Rocket Software)
+    Description: Comprehensive playlist of OMEGAMON product demonstrations
+    Content: Multiple videos covering various OMEGAMON products and features
+    Key Topics:
+    - Hands-on functionality exploration
+    - Product feature demonstrations
+    - Use case scenarios
+    - Best practices
+    Relevance: Comprehensive video library for all OMEGAMON products
+
+====================================================================================================
+SPECIALIZED MONITORING VIDEOS
+====================================================================================================
+
+28. OMEGAMON for DB2 V5.11 Features Enhanced 3270 UI
+    URL: Referenced in blog post at tivoliwithaz.blogspot.com
+    Description: Video demonstrating DB2 monitoring with Enhanced 3270 UI
+    Key Topics:
+    - DB2 V5.11 features
+    - Enhanced 3270 UI for DB2
+    - Database performance monitoring
+    Relevance: Specialized DB2 monitoring resource
+
+29. Partner Feature: Overview of Situations and Thresholds using OMEGAMON
+    URL: Available on Rocket Software YouTube Channel
+    Source: YouTube (Rocket Software)
+    Description: Tutorial on situations and thresholds configuration
+    Key Topics:
+    - Situation configuration
+    - Threshold management
+    - Alert setup
+    - Proactive monitoring
+    Relevance: Essential for configuring monitoring alerts
+
+30. OMEGAMON for JVM on z/OS Videos
+    URL: Referenced at https://www.ibm.com/docs/SSMTJ5_5.4.0/com.ibm.omegamon_jvm.doc/jvm_videos.html
+    Source: IBM Documentation / YouTube / IBM System z Management Blog
+    Description: Short, targeted videos for OMEGAMON for JVM on z/OS
+    Key Topics:
+    - JVM monitoring on z/OS
+    - Java performance management
+    - Application monitoring
+    Relevance: Specialized resource for Java monitoring on z/OS
+
+====================================================================================================
+END OF VIDEO LINKS
+====================================================================================================
+Total Video Resources: 30
+Categories: Installation, Configuration, Enhanced 3270 UI, Monitoring, TEP, Troubleshooting, Training
+Video Sources: YouTube (Rocket Software, IBM, Community), IBM Mediacenter
+Last Research Update: Fri Oct 03 2025
+====================================================================================================
+
+NOTES FOR WEBSITE DEVELOPMENT:
+- Most recent videos are from Rocket Software YouTube channel (OMEGAMON is now part of Rocket Software)
+- Videos range from quick 1-minute feature highlights to comprehensive 58-minute implementation guides
+- Several videos are very recent (September 2025), showing active product development
+- TivoliOnZ channel provides valuable community-created tutorials
+- IBM Mediacenter hosts official training content
+- Recommended to embed key videos in website sections relevant to their topics
+====================================================================================================

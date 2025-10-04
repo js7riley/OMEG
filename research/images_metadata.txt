@@ -1,0 +1,457 @@
+====================================================================================================
+TECHNICAL GRAPHICS AND DIAGRAMS METADATA FOR OMEGAMON ON z/OS
+====================================================================================================
+Research Date: Fri Oct 03 2025
+Purpose: Technical diagrams, architecture graphics, screenshots, and visual assets
+====================================================================================================
+
+====================================================================================================
+ENHANCED 3270 USER INTERFACE SCREENSHOTS
+====================================================================================================
+
+1. Sample Enhanced 3270 Screen - Main Interface
+   URL: https://davideellis.wordpress.com/wp-content/uploads/2012/08/1-samplee3270screen.jpg
+   Source: David E. Ellis WordPress Blog (IBM Technical Expert)
+   Dimensions: 800 x 522 pixels
+   Description: Complete sample screen showing Enhanced 3270 UI layout with all major components
+   Key Features Visible:
+   - Main workspace area
+   - Navigation panels
+   - Data display sections
+   - Menu options
+   - Status information
+   Relevance: Perfect example of Enhanced 3270 UI for website demonstration
+   Usage: Main interface overview, user guide illustrations
+
+2. Enhanced 3270 UI Screen Parts Diagram
+   URL: https://davideellis.wordpress.com/wp-content/uploads/2012/08/2-screenparts.jpg
+   Source: David E. Ellis WordPress Blog
+   Dimensions: 800 x 522 pixels
+   Description: Annotated diagram showing different parts of the Enhanced 3270 UI screen
+   Key Features Visible:
+   - Screen component labels
+   - Interface sections identified
+   - Navigation areas highlighted
+   Relevance: Educational diagram for understanding UI components
+   Usage: Training materials, interface documentation
+
+3. OMEGAMON Dashboard Edition in Enhanced 3270 UI
+   URL: https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEguCngIpUeMMYDP0CPfMpCt63zS5dRysvNARrraDxs6jjEH3o4Bq4yM4Iv8pLMtKtZVF117jH9666yndjI5xUQzJjKpz0ImSXumw4Gs7Dv7wX7C0720cAPKu3uziXTDiOLm2VCB9iqi32Y/s1600/OMEGAMON+Dashboard+Edition+%2528DE%2529.jpg
+   Source: IBMzManage Blog
+   Dimensions: 1280 x 720 pixels
+   Description: Screenshot of OMEGAMON Dashboard Edition features in Enhanced 3270 UI
+   Key Features Visible:
+   - Dashboard layout
+   - Multiple monitoring panels
+   - Data visualization
+   - Navigation structure
+   Relevance: Shows dashboard capabilities and modern interface features
+   Usage: Dashboard documentation, feature demonstrations
+
+4. Minimized Subpanel in Enhanced 3270 UI
+   URL: https://davideellis.wordpress.com/wp-content/uploads/2012/08/11-minimizedsubpanel.jpg
+   Source: David E. Ellis WordPress Blog
+   Dimensions: 804 x 519 pixels
+   Description: Screenshot showing minimized subpanel functionality
+   Key Features Visible:
+   - Subpanel management
+   - Workspace organization
+   - Panel controls
+   Relevance: Demonstrates workspace management features
+   Usage: User interface customization documentation
+
+5. Deleted Subpanel Interface
+   URL: https://davideellis.wordpress.com/wp-content/uploads/2012/08/12-deletedsubpanel.jpg
+   Source: David E. Ellis WordPress Blog
+   Dimensions: 799 x 516 pixels
+   Description: Screenshot showing subpanel deletion and management
+   Key Features Visible:
+   - Panel management operations
+   - Interface customization
+   Relevance: Shows workspace customization capabilities
+   Usage: Advanced user interface documentation
+
+====================================================================================================
+MONITORING DASHBOARD AND INTERFACE SCREENSHOTS
+====================================================================================================
+
+6. OMEGAMON Data Requester with Grafana - Main Dashboard
+   URL: https://higherlogicdownload.s3.amazonaws.com/IMWUC/UploadedImages/AByvc2QPRWeN75jzh07L_main_db.png
+   Source: IBM TechXchange Community
+   Dimensions: 1911 x 898 pixels
+   Description: Modern Grafana interface showing OMEGAMON monitoring data
+   Key Features Visible:
+   - Grafana dashboard layout
+   - Multiple monitoring graphs
+   - Real-time data visualization
+   - Modern UI design
+   Relevance: Shows evolution to modern monitoring interfaces
+   Usage: Modern interface documentation, Grafana integration examples
+
+7. IBM Z OMEGAMON AI for z/OS - Product Leadspace
+   URL: https://www.ibm.com/content/dam/connectedassets-adobe-cms/worldwide-content/creative-assets/s-migr/ul/g/6c/c7/omegamon-for-zos-leadspace.component.xl.ts=1713445262450.png/content/adobe-cms/us/en/products/z-omegamon-ai-zos/_jcr_content/root/leadspace_container/leadspace
+   Source: IBM Official Product Page
+   Dimensions: 1584 x 633 pixels
+   Description: Official IBM product image for OMEGAMON AI for z/OS
+   Key Features Visible:
+   - Product branding
+   - Professional marketing image
+   - z/OS monitoring visualization
+   Relevance: Official product imagery for website branding
+   Usage: Header images, product overview sections
+
+8. Five Minute Guide to OMEGAMON - Interface Screenshot 1
+   URL: https://www.longpelaexpertise.com.au/ezine/images/OmegamonFiveMinutes1.png
+   Source: LongEx Mainframe Quarterly
+   Dimensions: 430 x 302 pixels
+   Description: Quick reference screenshot showing OMEGAMON interface basics
+   Key Features Visible:
+   - Basic interface layout
+   - Navigation elements
+   - Monitoring views
+   Relevance: Simple, clear interface example for beginners
+   Usage: Quick start guides, introductory documentation
+
+9. Five Minute Guide to OMEGAMON - Interface Screenshot 2
+   URL: https://www.longpelaexpertise.com.au/ezine/images/OmegamonFiveMinutes2.png
+   Source: LongEx Mainframe Quarterly
+   Dimensions: 430 x 247 pixels
+   Description: Additional quick reference screenshot
+   Key Features Visible:
+   - Monitoring data display
+   - Interface navigation
+   Relevance: Supplementary interface example
+   Usage: Tutorial materials, quick reference guides
+
+====================================================================================================
+SITUATION EDITOR AND CONFIGURATION SCREENSHOTS
+====================================================================================================
+
+10. TOM Situations Editor Interface
+    URL: https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjyd1AkazfwIReJqShD48gQAtsjGioLaMCe2aXw_G-2jQ0tNUbDm_qLBKUWIllLvgdgN3TBMufw1VsTzC2cb-3uf2krgzj6BFsJyGXyCA_APTjBoR8FMcccOPf7R5TM3963LVZTH-dEIsM/s1600/TOM+situations.jpg
+    Source: IBMzManage Blog
+    Dimensions: 1280 x 720 pixels
+    Description: Screenshot of Tivoli Operations Manager situations editor
+    Key Features Visible:
+    - Situation editor interface
+    - Configuration options
+    - Alert setup screens
+    Relevance: Shows situation configuration capabilities
+    Usage: Alert configuration documentation, monitoring setup guides
+
+11. TOM Situations Editor - Detailed View
+    URL: https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj_N9jMDgiOMH_TPLBXWFVGKZ-cwZoqMiAA_l_PD0X4v_nbstG-Uhn_jT-5IAhkurtY67e2gVDdFLxFzL0r4LrrFaAkuxwIMjNZSjPJwHrHEu7TEN6bh-g0qiEsJfgiP-0AF6Hn9ZV_TO0/w1200-h630-p-k-no-nu/TOM+situations1.jpg
+    Source: IBMzManage Blog
+    Dimensions: 1200 x 630 pixels
+    Description: Detailed view of situation editor configuration
+    Key Features Visible:
+    - Detailed configuration options
+    - Attribute selection
+    - Threshold settings
+    Relevance: Detailed situation configuration example
+    Usage: Advanced configuration documentation
+
+====================================================================================================
+CONFIGURATION MANAGER SCREENSHOTS
+====================================================================================================
+
+12. Configuration Manager Output - EXCLRPT Report
+    URL: https://dw1.s81c.com//IMWUC/MessageImages/51e0cd95819b4f48b99032ebb57cf0cf.png
+    Source: IBM TechXchange Community
+    Dimensions: 606 x 351 pixels
+    Description: Screenshot of Configuration Manager EXCLRPT output
+    Key Features Visible:
+    - Report format
+    - Configuration data
+    - Output analysis
+    Relevance: Shows Configuration Manager reporting capabilities
+    Usage: Configuration documentation, troubleshooting guides
+
+13. Configuration Manager Output - Additional View
+    URL: https://dw1.s81c.com//IMWUC/MessageImages/906f18ff74d94b5c8409d5661a9f4a19.png
+    Source: IBM TechXchange Community
+    Dimensions: 390 x 168 pixels
+    Description: Additional Configuration Manager output view
+    Key Features Visible:
+    - Configuration details
+    - Report sections
+    Relevance: Supplementary configuration reporting example
+    Usage: Configuration analysis documentation
+
+====================================================================================================
+PRODUCT-SPECIFIC MONITORING SCREENSHOTS
+====================================================================================================
+
+14. OMEGAMON for CICS Monitoring Interface
+    URL: https://i.ytimg.com/vi/W3Yt6R1Aoxg/maxresdefault.jpg
+    Source: YouTube (Rocket Software) - Video Thumbnail
+    Dimensions: 1280 x 720 pixels
+    Description: OMEGAMON for JVM monitoring z/OS Connect EE and CICS
+    Key Features Visible:
+    - CICS monitoring interface
+    - API monitoring workspace
+    - Transaction correlation
+    Relevance: Shows CICS and API monitoring capabilities
+    Usage: CICS monitoring documentation, API monitoring examples
+
+15. OMEGAMON for CICS - CICSplex Organization
+    URL: https://i.ytimg.com/vi/EyJzM00WZuU/hq720.jpg
+    Source: YouTube (Rocket Software) - Video Thumbnail
+    Dimensions: 686 x 386 pixels
+    Description: Organizing CICS regions into monitoring CICSplexs
+    Key Features Visible:
+    - CICSplex organization
+    - Region grouping
+    - Monitoring configuration
+    Relevance: Shows CICS monitoring architecture
+    Usage: CICS deployment documentation
+
+16. OMEGAMON for DB2 V5.11 Enhanced 3270 UI
+    URL: https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgEVIc7tQULy0fEygOAZzqIhvNI2tvhA9bJivlmM3rZ47ZnB3BnITPuQSs1mimBj4GiEcnqmGX2aBBAUYP0gM65qEpB1uqyn1aDXErnhUFTztNjzGzPKNy4KlfUO2mXWWRVayhq8xO-OeBa/s1600/OM+DB2+V511a.jpg
+    Source: Tivoli With A z Blog
+    Dimensions: 960 x 720 pixels
+    Description: OMEGAMON DB2 monitoring with Enhanced 3270 UI
+    Key Features Visible:
+    - DB2 monitoring interface
+    - Performance metrics
+    - Database monitoring views
+    Relevance: Shows DB2-specific monitoring capabilities
+    Usage: DB2 monitoring documentation
+
+17. OMEGAMON for IMS on z/OS Product Image
+    URL: https://www.ibm.com/content/dam/connectedassets-adobe-cms/worldwide-content/creative-assets/s-migr/ul/g/a2/c5/ibm-z-omegamon-for-ims-on-z-os.png/_jcr_content/renditions/cq5dam.web.1280.1280.png
+    Source: IBM Official Product Page
+    Dimensions: 1280 x 720 pixels
+    Description: Official product image for OMEGAMON IMS monitoring
+    Key Features Visible:
+    - IMS monitoring interface
+    - Product branding
+    - Professional visualization
+    Relevance: Official IMS monitoring product imagery
+    Usage: IMS monitoring section, product overview
+
+====================================================================================================
+ARCHITECTURE DIAGRAMS
+====================================================================================================
+
+18. Tivoli Enterprise Monitoring Server Architecture
+    URL: https://help.hcl-software.com/workloadautomation/v95/zos/src_man/tep.gif
+    Source: HCL Product Documentation
+    Dimensions: 575 x 356 pixels
+    Description: Architecture diagram showing TEMS components and relationships
+    Key Features Visible:
+    - TEMS architecture
+    - Component relationships
+    - Monitoring infrastructure
+    - Agent connections
+    Relevance: Essential architecture diagram for understanding OMEGAMON infrastructure
+    Usage: Architecture documentation, deployment planning guides
+
+====================================================================================================
+NAVIGATOR AND WORKSPACE SCREENSHOTS
+====================================================================================================
+
+19. OMEGAMON Navigator View - NAV1 Field
+    URL: https://davideellis.wordpress.com/wp-content/uploads/2012/02/nav1-2.jpg
+    Source: David E. Ellis WordPress Blog
+    Dimensions: 641 x 431 pixels
+    Description: Screenshot showing NAV1 field and navigation features
+    Key Features Visible:
+    - Navigator field usage
+    - Navigation controls
+    - Plex ID field
+    Relevance: Shows navigation functionality in OMEGAMON
+    Usage: Navigation documentation, user guide
+
+20. OMEGAMON Related Tasks Interface
+    URL: https://davideellis.wordpress.com/wp-content/uploads/2012/02/relatedtasks-11.jpg
+    Source: David E. Ellis WordPress Blog
+    Dimensions: 641 x 431 pixels
+    Description: Screenshot showing related tasks functionality
+    Key Features Visible:
+    - Related tasks panel
+    - Task navigation
+    - Contextual actions
+    Relevance: Shows task management features
+    Usage: Advanced features documentation
+
+21. OMEGAMON for Mainframe Networks Extended Navigator Views
+    URL: https://i.ytimg.com/vi/jVjonG6Zfrw/maxresdefault.jpg
+    Source: YouTube (Rocket Software) - Video Thumbnail
+    Dimensions: 1280 x 720 pixels
+    Description: Extended navigator views for mainframe networks
+    Key Features Visible:
+    - Network monitoring views
+    - Navigator extensions
+    - Network visualization
+    Relevance: Shows network monitoring capabilities
+    Usage: Network monitoring documentation
+
+====================================================================================================
+VIDEO THUMBNAILS AND PROMOTIONAL IMAGES
+====================================================================================================
+
+22. IBM OMEGAMON XE For z/OS V5.1 Demo Thumbnail
+    URL: https://i.ytimg.com/vi/H2e_--jlbRE/maxresdefault.jpg
+    Source: YouTube - Video Thumbnail
+    Dimensions: 1280 x 720 pixels
+    Description: Product demonstration video thumbnail
+    Key Features Visible:
+    - Product interface
+    - Demo visualization
+    Relevance: Visual representation of product capabilities
+    Usage: Video embedding, promotional materials
+
+23. OMEGAMON Data Requester with Grafana Video Thumbnail
+    URL: https://i.ytimg.com/vi/aNTShlUl7qw/maxresdefault.jpg
+    Source: YouTube (Rocket Software) - Video Thumbnail
+    Dimensions: 1280 x 720 pixels
+    Description: Grafana integration demonstration thumbnail
+    Key Features Visible:
+    - Modern Grafana interface
+    - Data visualization
+    - Integration architecture
+    Relevance: Shows modern monitoring interface evolution
+    Usage: Modern interface documentation, integration guides
+
+24. Configuration Manager Installation Video Thumbnail
+    URL: https://i.ytimg.com/vi/6tMZrXbONcM/maxresdefault.jpg
+    Source: YouTube (Rocket Software) - Video Thumbnail
+    Dimensions: 1280 x 720 pixels
+    Description: Configuration Manager installation demonstration
+    Key Features Visible:
+    - Installation interface
+    - Configuration screens
+    Relevance: Visual guide for installation process
+    Usage: Installation documentation, video embedding
+
+====================================================================================================
+CRYPTOGRAPHIC AND SECURITY SCREENSHOTS
+====================================================================================================
+
+25. OMEGAMON XE on z/OS zAware Cryptographic Support
+    URL: https://www.ibm.com/support/pages/system/files/support/swg/tivtech.nsf/0/6f89578a5146fb6a85257bc10068c59e/Symptom/0.1E6.gif
+    Source: IBM Support Pages
+    Dimensions: 1258 x 854 pixels
+    Description: Screenshot showing cryptographic support configuration
+    Key Features Visible:
+    - Security configuration
+    - Cryptographic settings
+    - zAware integration
+    Relevance: Shows security and cryptographic capabilities
+    Usage: Security documentation, RACF integration guides
+
+====================================================================================================
+REDBOOK COVERS AND PROMOTIONAL MATERIALS
+====================================================================================================
+
+26. Enterprise Java Monitoring on z/OS with OMEGAMON - Redbook Cover
+    URL: https://www.redbooks.ibm.com/images/thumbs/redp-5429-00_x2.jpg
+    Source: IBM Redbooks
+    Dimensions: 283 x 366 pixels
+    Description: Cover image for Enterprise Java Monitoring Redbook
+    Key Features Visible:
+    - Professional Redbook cover design
+    - Product branding
+    - Publication information
+    Relevance: Reference material identification
+    Usage: Documentation references, resource links
+
+====================================================================================================
+MULTI-TENANCY ARCHITECTURE DIAGRAMS (GENERIC)
+====================================================================================================
+
+Note: The following images are generic multi-tenancy architecture diagrams, not specific to OMEGAMON.
+They are included for conceptual reference but should be used cautiously or replaced with OMEGAMON-specific diagrams.
+
+27. Multi-Tenancy Architecture - System Design (Generic)
+    URL: https://media.geeksforgeeks.org/wp-content/uploads/20240826122436/Multi-Tenancy-Architecture---System-Design.webp
+    Source: GeeksforGeeks
+    Dimensions: 1001 x 471 pixels
+    Description: Generic multi-tenancy architecture diagram
+    Relevance: Conceptual reference only - NOT OMEGAMON-specific
+    Usage: General concept illustration (use with caution, prefer OMEGAMON-specific diagrams)
+
+28. Secure Multi-Tenancy Architecture with Object Storage (Generic)
+    URL: https://www.pogolinux.com/blog/wp-content/uploads/2022/04/21-Q2-blog-article-framework_quantastor_multi-tenancy.jpg
+    Source: Pogo Linux Blog
+    Dimensions: 725 x 625 pixels
+    Description: Generic multi-tenancy security architecture
+    Relevance: Conceptual reference only - NOT OMEGAMON-specific
+    Usage: General concept illustration (use with caution)
+
+29. Multi-tenant SaaS Architecture on AWS (Generic)
+    URL: https://images.clickittech.com/wp-content/uploads/2020/08/3-1024x803.png
+    Source: ClickIT
+    Dimensions: 1024 x 803 pixels
+    Description: Generic SaaS multi-tenancy architecture
+    Relevance: Conceptual reference only - NOT OMEGAMON-specific
+    Usage: General concept illustration (use with caution)
+
+30. Multi-Tenancy Storage Architecture (Generic)
+    URL: https://www.pogolinux.com/blog/wp-content/uploads/2022/05/blog-article-diagram-storage_quantastor-multitenancy.jpg
+    Source: Pogo Linux Blog
+    Dimensions: 725 x 400 pixels
+    Description: Generic storage multi-tenancy architecture
+    Relevance: Conceptual reference only - NOT OMEGAMON-specific
+    Usage: General concept illustration (use with caution)
+
+====================================================================================================
+SUMMARY AND RECOMMENDATIONS
+====================================================================================================
+
+TOTAL IMAGES CATALOGED: 30
+
+IMAGE CATEGORIES:
+- Enhanced 3270 UI Screenshots: 5 images
+- Monitoring Dashboards: 4 images
+- Situation Editor Screenshots: 2 images
+- Configuration Manager: 2 images
+- Product-Specific Monitoring: 4 images
+- Architecture Diagrams: 1 image (OMEGAMON-specific)
+- Navigator/Workspace Screenshots: 3 images
+- Video Thumbnails: 3 images
+- Security Screenshots: 1 image
+- Redbook Covers: 1 image
+- Generic Multi-Tenancy Diagrams: 4 images (use with caution)
+
+RECOMMENDED USAGE PRIORITIES:
+
+HIGH PRIORITY (OMEGAMON-Specific, High Quality):
+1. Enhanced 3270 UI screenshots from David E. Ellis blog (authentic, detailed)
+2. OMEGAMON Data Requester Grafana dashboard (modern, high-resolution)
+3. IBM official product images (professional, branded)
+4. TEMS architecture diagram from HCL documentation (technical, accurate)
+5. Configuration Manager screenshots from IBM TechXchange (authentic)
+
+MEDIUM PRIORITY (Useful but may need context):
+1. Video thumbnails (good for visual interest, link to videos)
+2. Blog screenshots from IBMzManage (community content, informative)
+3. Product-specific monitoring screenshots (CICS, DB2, IMS)
+
+LOW PRIORITY (Generic or outdated):
+1. Generic multi-tenancy diagrams (not OMEGAMON-specific)
+2. Older screenshots (may not reflect current versions)
+
+MISSING VISUAL ASSETS (Recommend creating or finding):
+1. OMEGAMON-specific multi-tenancy architecture diagram
+2. Managed Systems Lists (MSL) configuration diagram
+3. RACF integration architecture diagram
+4. Tenant configuration workflow diagram
+5. Installation process flowchart
+6. Deployment architecture diagram specific to OMEGAMON
+
+RECOMMENDATIONS FOR WEBSITE DEVELOPMENT:
+1. Download and save all high-priority images to ./final/images/ directory
+2. Create custom diagrams for missing visual assets using the PDF content
+3. Use authentic OMEGAMON screenshots for interface documentation
+4. Embed video thumbnails with links to actual videos
+5. Ensure all images have proper attribution and source links
+6. Consider creating simplified diagrams based on IBM documentation
+7. Use IBM official product images for headers and branding sections
+
+====================================================================================================
+END OF IMAGES METADATA
+====================================================================================================
+Last Research Update: Fri Oct 03 2025
+====================================================================================================

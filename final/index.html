@@ -1,0 +1,1662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="OMEGAMON on z/OS - Complete Systems Programming Guide covering installation, customization, deployment, maintenance, and diagnostics">
+    <meta name="keywords" content="OMEGAMON, z/OS, IBM, Systems Programming, Multi-tenancy, Monitoring">
+    <meta name="author" content="zSYSPROG">
+    <title>OMEGAMON on z/OS - Systems Programming Guide</title>
+    <link rel="stylesheet" href="./css/styles.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="main-nav" class="fixed top-0 left-0 right-0 bg-gradient-to-r from-blue-900 to-blue-800 shadow-lg z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center space-x-3">
+                    <a href="#home" class="flex items-center space-x-2">
+                        <img
+src="./images/logo/owl-logo.png"
+alt="zSYSPROG Logo"
+class="h-10 w-10 object-contain"
+onerror="this.style.display='none'"
+>
+                        <span class="text-white font-bold text-xl">OMEGAMON z/OS</span>
+                    </a>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex space-x-1">
+                    <a href="#home" class="nav-link text-white px-3 py-2 rounded-md text-sm font-medium hover:bg-blue-700 transition">Home</a>
+                    <a href="#installation" class="nav-link text-white px-3 py-2 rounded-md text-sm font-medium hover:bg-blue-700 transition">Installation</a>
+                    <a href="#customization" class="nav-link text-white px-3 py-2 rounded-md text-sm font-medium hover:bg-blue-700 transition">Customization</a>
+                    <a href="#deployment" class="nav-link text-white px-3 py-2 rounded-md text-sm font-medium hover:bg-blue-700 transition">Deployment</a>
+                    <a href="#maintenance" class="nav-link text-white px-3 py-2 rounded-md text-sm font-medium hover:bg-blue-700 transition">Maintenance</a>
+                    <a href="#diagnostics" class="nav-link text-white px-3 py-2 rounded-md text-sm font-medium hover:bg-blue-700 transition">Diagnostics</a>
+                    <a href="#multi-tenancy" class="nav-link text-white px-3 py-2 rounded-md text-sm font-medium hover:bg-blue-700 transition">Multi-Tenancy</a>
+                    <a href="#resources" class="nav-link text-white px-3 py-2 rounded-md text-sm font-medium hover:bg-blue-700 transition">Resources</a>
+                </div>
+                
+                <!-- Mobile menu button -->
+                <button id="mobile-menu-button" class="md:hidden text-white p-2">
+                    <svg
+class="h-6 w-6"
+fill="none"
+stroke="currentColor"
+viewBox="0 0 24 24"
+>
+                        <path
+stroke-linecap="round"
+stroke-linejoin="round"
+stroke-width="2"
+d="M4 6h16M4 12h16M4 18h16"
+></path>
+                    </svg>
+                </button>
+            </div>
+            
+            <!-- Mobile Navigation -->
+            <div id="mobile-menu" class="hidden md:hidden pb-4">
+                <a href="#home" class="block text-white px-3 py-2 rounded-md text-base font-medium hover:bg-blue-700">Home</a>
+                <a href="#installation" class="block text-white px-3 py-2 rounded-md text-base font-medium hover:bg-blue-700">Installation</a>
+                <a href="#customization" class="block text-white px-3 py-2 rounded-md text-base font-medium hover:bg-blue-700">Customization</a>
+                <a href="#deployment" class="block text-white px-3 py-2 rounded-md text-base font-medium hover:bg-blue-700">Deployment</a>
+                <a href="#maintenance" class="block text-white px-3 py-2 rounded-md text-base font-medium hover:bg-blue-700">Maintenance</a>
+                <a href="#diagnostics" class="block text-white px-3 py-2 rounded-md text-base font-medium hover:bg-blue-700">Diagnostics</a>
+                <a href="#multi-tenancy" class="block text-white px-3 py-2 rounded-md text-base font-medium hover:bg-blue-700">Multi-Tenancy</a>
+                <a href="#resources" class="block text-white px-3 py-2 rounded-md text-base font-medium hover:bg-blue-700">Resources</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section pt-24 pb-16 bg-gradient-to-br from-blue-50 to-gray-100">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h1 class="text-5xl md:text-6xl font-bold text-gray-900 mb-4">
+                    OMEGAMON on z/OS
+                </h1>
+                <h2 class="text-2xl md:text-3xl text-gray-700 mb-6">
+                    Complete Systems Programming Guide
+                </h2>
+                <p class="text-xl text-gray-600 max-w-4xl mx-auto">
+                    Master installation, customization, deployment, maintenance, and diagnostics of OMEGAMON monitoring tools from a Systems Programmer perspective
+                </p>
+            </div>
+            
+            <!-- Hero Image -->
+            <div class="max-w-5xl mx-auto mb-12">
+                <img
+src="https://www.ibm.com/content/dam/connectedassets-adobe-cms/worldwide-content/creative-assets/s-migr/ul/g/6c/c7/omegamon-for-zos-leadspace.component.xl.ts=1713445262450.png/content/adobe-cms/us/en/products/z-omegamon-ai-zos/_jcr_content/root/leadspace_container/leadspace"
+alt="OMEGAMON AI for z/OS"
+class="w-full rounded-lg shadow-2xl"
+onerror="this.style.display='none'"
+>
+            </div>
+            
+            <!-- Quick Navigation Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+                <a href="#installation" class="card bg-white p-6 rounded-lg shadow-lg hover:shadow-xl transition transform hover:-translate-y-1">
+                    <div class="text-4xl mb-4">📥</div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Installation</h3>
+                    <p class="text-gray-600">Step-by-step installation procedures using Configuration Manager</p>
+                </a>
+                
+                <a href="#customization" class="card bg-white p-6 rounded-lg shadow-lg hover:shadow-xl transition transform hover:-translate-y-1">
+                    <div class="text-4xl mb-4">⚙️</div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Customization</h3>
+                    <p class="text-gray-600">Configuration parameters, RACF security, and environment customization</p>
+                </a>
+                
+                <a href="#deployment" class="card bg-white p-6 rounded-lg shadow-lg hover:shadow-xl transition transform hover:-translate-y-1">
+                    <div class="text-4xl mb-4">🚀</div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Deployment</h3>
+                    <p class="text-gray-600">Deployment strategies, architecture planning, and best practices</p>
+                </a>
+                
+                <a href="#maintenance" class="card bg-white p-6 rounded-lg shadow-lg hover:shadow-xl transition transform hover:-translate-y-1">
+                    <div class="text-4xl mb-4">🔧</div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Maintenance</h3>
+                    <p class="text-gray-600">Ongoing maintenance, updates, and system health monitoring</p>
+                </a>
+                
+                <a href="#diagnostics" class="card bg-white p-6 rounded-lg shadow-lg hover:shadow-xl transition transform hover:-translate-y-1">
+                    <div class="text-4xl mb-4">🔍</div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Diagnostics</h3>
+                    <p class="text-gray-600">Troubleshooting procedures, trace configuration, and problem resolution</p>
+                </a>
+                
+                <a href="#multi-tenancy" class="card bg-white p-6 rounded-lg shadow-lg hover:shadow-xl transition transform hover:-translate-y-1">
+                    <div class="text-4xl mb-4">👥</div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Multi-Tenancy</h3>
+                    <p class="text-gray-600">Multi-tenant architecture, tenant isolation, and user management</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Installation Section -->
+    <section id="installation" class="section py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-gray-900 mb-8">Installation</h2>
+            
+            <div class="prose max-w-none mb-8">
+                <p class="text-lg text-gray-700 mb-6">
+                    Complete installation procedures for OMEGAMON on z/OS, focusing on the Configuration Manager approach. 
+                    The Configuration Manager simplifies the installation process and can complete OMEGAMON installation in less than 30 minutes.
+                </p>
+            </div>
+            
+            <!-- Installation Videos -->
+            <div class="mb-12">
+                <h3 class="text-2xl font-bold text-gray-900 mb-6">Installation Video Guides</h3>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+                    <div class="video-container bg-gray-50 p-4 rounded-lg shadow">
+                        <h4 class="font-bold text-lg mb-2">3N IBM Z Configuration Manager – Installing OMEGAMON</h4>
+                        <div class="aspect-w-16 aspect-h-9 mb-3">
+                            <iframe
+src="https://www.youtube.com/embed/6tMZrXbONcM"
+title="3N IBM Z Configuration Manager – Installing OMEGAMON"
+frameborder="0"
+allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+
+class="w-full h-64 rounded"
+>
+                            </iframe>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-2"><strong>Duration:</strong> 44:48</p>
+                        <p class="text-sm text-gray-700">Comprehensive demonstration of installing OMEGAMON in less than 30 minutes using IBM Z Configuration Manager</p>
+                    </div>
+
+                    <div class="video-container bg-gray-50 p-4 rounded-lg shadow">
+                        <h4 class="font-bold text-lg mb-2">Partner Feature: IBM Z Monitoring Configuration Manager</h4>
+                        <div class="aspect-w-16 aspect-h-9 mb-3">
+                            <iframe
+src="https://www.youtube.com/embed/FnsYKgxs7h0"
+title="Partner Feature: IBM Z Monitoring Configuration Manager"
+frameborder="0"
+allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+
+class="w-full h-64 rounded"
+>
+                            </iframe>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-2"><strong>Duration:</strong> 11:53</p>
+                        <p class="text-sm text-gray-700">Live demonstration of IBM Z Monitoring Configuration Manager for OMEGAMON deployments</p>
+                    </div>
+
+                </div>
+            </div>
+            
+            <!-- Installation Documentation -->
+            <div class="mb-8">
+                <h3 class="text-2xl font-bold text-gray-900 mb-6">Official Documentation</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+                    <a
+href="https://www.ibm.com/docs/en/SS2JNN_5.5.1/I1322076.pdf"
+target="_blank"
+rel="noopener noreferrer"
+class="doc-link bg-blue-50 border-l-4 border-blue-500 p-4 rounded hover:bg-blue-100 transition"
+>
+                        <h4 class="font-bold text-blue-900 mb-2">IBM Program Directory for OMEGAMON z/OS</h4>
+                        <p class="text-sm text-gray-700">44-page official program directory for system programmers</p>
+                        <span class="text-xs text-blue-600 mt-2 inline-block">View Documentation →</span>
+                    </a>
+
+                    <a
+href="https://www.ibm.com/docs/en/om-shared?topic=omegamon-installation-configuration"
+target="_blank"
+rel="noopener noreferrer"
+class="doc-link bg-blue-50 border-l-4 border-blue-500 p-4 rounded hover:bg-blue-100 transition"
+>
+                        <h4 class="font-bold text-blue-900 mb-2">OMEGAMON Installation and Configuration Guide</h4>
+                        <p class="text-sm text-gray-700">Step-by-step installation and configuration instructions</p>
+                        <span class="text-xs text-blue-600 mt-2 inline-block">View Documentation →</span>
+                    </a>
+
+                    <a
+href="https://www.ibm.com/docs/en/SSPS7L_5.6.0/omzmon560_planandconfig.pdf"
+target="_blank"
+rel="noopener noreferrer"
+class="doc-link bg-blue-50 border-l-4 border-blue-500 p-4 rounded hover:bg-blue-100 transition"
+>
+                        <h4 class="font-bold text-blue-900 mb-2">IBM Z OMEGAMON Monitor Planning and Configuration Guide (PDF)</h4>
+                        <p class="text-sm text-gray-700">Planning and configuration guide for IBM Z OMEGAMON Monitor version 5.6</p>
+                        <span class="text-xs text-blue-600 mt-2 inline-block">View Documentation →</span>
+                    </a>
+
+                </div>
+            </div>
+            
+            <!-- Installation Key Steps -->
+            <div class="bg-gray-50 p-6 rounded-lg">
+                <h3 class="text-2xl font-bold text-gray-900 mb-4">Key Installation Steps</h3>
+                <ol class="list-decimal list-inside space-y-3 text-gray-700">
+                    <li class="pl-2">Review system requirements and prerequisites</li>
+                    <li class="pl-2">Download and prepare IBM Z Configuration Manager</li>
+                    <li class="pl-2">Configure installation parameters and security settings</li>
+                    <li class="pl-2">Execute installation using Configuration Manager</li>
+                    <li class="pl-2">Verify installation and perform post-installation configuration</li>
+                    <li class="pl-2">Configure RACF security and access controls</li>
+                    <li class="pl-2">Test monitoring agent connectivity</li>
+                </ol>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customization Section -->
+    <section id="customization" class="section py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-gray-900 mb-4">Customization</h2>
+            <p class="text-lg text-gray-600 mb-8">
+                <strong>Note:</strong> Customization is the most prominent topic with 225 mentions in source documentation.
+            </p>
+            
+            <div class="prose max-w-none mb-8">
+                <p class="text-lg text-gray-700 mb-6">
+                    This section covers configuration parameters, RACF security integration, Managed Systems Lists (MSL), 
+                    tenant definitions, workspace customization, and Enhanced 3270 UI configuration.
+                </p>
+            </div>
+            
+            <!-- Tabbed Content -->
+            <div class="mb-12">
+                <div class="border-b border-gray-300 mb-6">
+                    <nav class="flex space-x-4" role="tablist">
+                        <button class="tab-button active px-4 py-2 font-medium text-blue-600 border-b-2 border-blue-600" data-tab="racf">
+                            RACF Security
+                        </button>
+                        <button class="tab-button px-4 py-2 font-medium text-gray-600 hover:text-blue-600" data-tab="msl">
+                            Managed Systems Lists
+                        </button>
+                        <button class="tab-button px-4 py-2 font-medium text-gray-600 hover:text-blue-600" data-tab="e3270">
+                            Enhanced 3270 UI
+                        </button>
+                        <button class="tab-button px-4 py-2 font-medium text-gray-600 hover:text-blue-600" data-tab="workspace">
+                            Workspace Config
+                        </button>
+                    </nav>
+                </div>
+                
+                <!-- RACF Security Tab -->
+                <div id="racf-tab" class="tab-content">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">RACF Security Configuration</h3>
+                    <div class="bg-white p-6 rounded-lg shadow mb-6">
+                        <h4 class="text-xl font-semibold mb-3">Key Topics</h4>
+                        <ul class="list-disc list-inside space-y-2 text-gray-700">
+                            <li>Enabling RACF security for OMEGAMON</li>
+                            <li>RACF control authority configuration</li>
+                            <li>VSAM file access security</li>
+                            <li>KOMRACFX exit routine customization</li>
+                            <li>RTE_SECURITY_CLASS parameter configuration</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+                        <a
+href="https://www.ibm.com/docs/en/omegamon-for-zos/5.3.0?topic=omegamon-securing-racf"
+target="_blank"
+rel="noopener noreferrer"
+class="doc-link bg-blue-50 border-l-4 border-blue-500 p-4 rounded hover:bg-blue-100 transition"
+>
+                            <h4 class="font-bold text-blue-900 mb-2">Securing OMEGAMON with RACF</h4>
+                            <p class="text-sm text-gray-700">Guide for implementing RACF security with OMEGAMON</p>
+                            <span class="text-xs text-blue-600 mt-2 inline-block">View Documentation →</span>
+                        </a>
+
+                        <a
+href="https://www.ibm.com/docs/en/omegamon-for-zos/5.3.0?topic=mvs-enabling-racf-security"
+target="_blank"
+rel="noopener noreferrer"
+class="doc-link bg-blue-50 border-l-4 border-blue-500 p-4 rounded hover:bg-blue-100 transition"
+>
+                            <h4 class="font-bold text-blue-900 mb-2">Enabling RACF Security for OMEGAMON MVS</h4>
+                            <p class="text-sm text-gray-700">Procedures for enabling RACF security in OMEGAMON environments</p>
+                            <span class="text-xs text-blue-600 mt-2 inline-block">View Documentation →</span>
+                        </a>
+
+                        <a
+href="https://www.ibm.com/docs/en/om-shared?topic=enable-omegamon-3270-classic-interface-security"
+target="_blank"
+rel="noopener noreferrer"
+class="doc-link bg-blue-50 border-l-4 border-blue-500 p-4 rounded hover:bg-blue-100 transition"
+>
+                            <h4 class="font-bold text-blue-900 mb-2">OMEGAMON 3270 Classic Interface Security</h4>
+                            <p class="text-sm text-gray-700">Security configuration for OMEGAMON 3270 Classic interface</p>
+                            <span class="text-xs text-blue-600 mt-2 inline-block">View Documentation →</span>
+                        </a>
+
+                    </div>
+                </div>
+                
+                <!-- MSL Tab -->
+                <div id="msl-tab" class="tab-content hidden">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Managed Systems Lists (MSL)</h3>
+                    <div class="bg-white p-6 rounded-lg shadow mb-6">
+                        <h4 class="text-xl font-semibold mb-3">MSL Concepts</h4>
+                        <p class="text-gray-700 mb-4">
+                            Managed Systems Lists (MSL) define which monitoring agents and systems are accessible to specific users or tenants. 
+                            MSLs are fundamental to implementing multi-tenancy and access control in OMEGAMON.
+                        </p>
+                        <h4 class="text-xl font-semibold mb-3">Key Topics</h4>
+                        <ul class="list-disc list-inside space-y-2 text-gray-700">
+                            <li>MSL concepts and purpose</li>
+                            <li>Creating MSL using TEP (Tivoli Enterprise Portal)</li>
+                            <li>MSL configuration for multi-tenancy</li>
+                            <li>Best practices for MSL management</li>
+                            <li>Associating MSLs with tenant definitions</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Enhanced 3270 UI Tab -->
+                <div id="e3270-tab" class="tab-content hidden">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Enhanced 3270 UI Configuration</h3>
+                    
+                    <!-- E3270 Screenshots -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+
+                        <div class="bg-white p-4 rounded-lg shadow">
+                            <img
+src="https://davideellis.wordpress.com/wp-content/uploads/2012/08/1-samplee3270screen.jpg"
+alt="Sample Enhanced 3270 Screen - Main Interface"
+class="w-full rounded mb-3"
+loading="lazy"
+>
+                            <h4 class="font-bold text-gray-900 mb-2">Sample Enhanced 3270 Screen - Main Interface</h4>
+                            <p class="text-sm text-gray-600">Complete sample screen showing Enhanced 3270 UI layout with all major components</p>
+                        </div>
+
+                        <div class="bg-white p-4 rounded-lg shadow">
+                            <img
+src="https://davideellis.wordpress.com/wp-content/uploads/2012/08/2-screenparts.jpg"
+alt="Enhanced 3270 UI Screen Parts Diagram"
+class="w-full rounded mb-3"
+loading="lazy"
+>
+                            <h4 class="font-bold text-gray-900 mb-2">Enhanced 3270 UI Screen Parts Diagram</h4>
+                            <p class="text-sm text-gray-600">Annotated diagram showing different parts of the Enhanced 3270 UI screen</p>
+                        </div>
+
+                        <div class="bg-white p-4 rounded-lg shadow">
+                            <img
+src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEguCngIpUeMMYDP0CPfMpCt63zS5dRysvNARrraDxs6jjEH3o4Bq4yM4Iv8pLMtKtZVF117jH9666yndjI5xUQzJjKpz0ImSXumw4Gs7Dv7wX7C0720cAPKu3uziXTDiOLm2VCB9iqi32Y/s1600/OMEGAMON+Dashboard+Edition+%2528DE%2529.jpg"
+alt="OMEGAMON Dashboard Edition in Enhanced 3270 UI"
+class="w-full rounded mb-3"
+loading="lazy"
+>
+                            <h4 class="font-bold text-gray-900 mb-2">OMEGAMON Dashboard Edition in Enhanced 3270 UI</h4>
+                            <p class="text-sm text-gray-600">Screenshot of OMEGAMON Dashboard Edition features in Enhanced 3270 UI</p>
+                        </div>
+
+                        <div class="bg-white p-4 rounded-lg shadow">
+                            <img
+src="https://davideellis.wordpress.com/wp-content/uploads/2012/08/11-minimizedsubpanel.jpg"
+alt="Minimized Subpanel in Enhanced 3270 UI"
+class="w-full rounded mb-3"
+loading="lazy"
+>
+                            <h4 class="font-bold text-gray-900 mb-2">Minimized Subpanel in Enhanced 3270 UI</h4>
+                            <p class="text-sm text-gray-600">Screenshot showing minimized subpanel functionality</p>
+                        </div>
+
+                    </div>
+                    
+                    <!-- E3270 Video -->
+                    <div class="mb-6">
+
+                        <div class="video-container bg-white p-4 rounded-lg shadow">
+                            <h4 class="font-bold text-lg mb-2">Getting Started with E3270 UI with IBM OMEGAMON</h4>
+                            <div class="aspect-w-16 aspect-h-9 mb-3">
+                                <iframe
+src="https://www.youtube.com/embed/B0RZy1LSz3o"
+title="Getting Started with E3270 UI with IBM OMEGAMON"
+frameborder="0"
+allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+
+class="w-full h-96 rounded"
+>
+                                </iframe>
+                            </div>
+                            <p class="text-sm text-gray-600 mb-2"><strong>Duration:</strong> 6:12</p>
+                            <p class="text-sm text-gray-700">Introduction to Enhanced 3270 UI for first-time users</p>
+                        </div>
+
+                    </div>
+                </div>
+                
+                <!-- Workspace Configuration Tab -->
+                <div id="workspace-tab" class="tab-content hidden">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Workspace Configuration</h3>
+                    <div class="bg-white p-6 rounded-lg shadow">
+                        <p class="text-gray-700 mb-4">
+                            Workspace configuration allows you to customize the monitoring views and dashboards for different user roles and requirements.
+                        </p>
+                        <h4 class="text-xl font-semibold mb-3">Configuration Options</h4>
+                        <ul class="list-disc list-inside space-y-2 text-gray-700">
+                            <li>Creating custom workspaces for specific monitoring scenarios</li>
+                            <li>Configuring silent first workspace for automated startup</li>
+                            <li>Setting default workspaces for user roles</li>
+                            <li>Managing workspace permissions and access</li>
+                            <li>Exporting and importing workspace configurations</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Customization Videos -->
+            <div class="mb-8">
+                <h3 class="text-2xl font-bold text-gray-900 mb-6">Customization Video Guides</h3>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+                    <div class="video-container bg-white p-4 rounded-lg shadow">
+                        <h4 class="font-bold text-lg mb-2">Enhanced OMEGAMON Implementation and Configuration</h4>
+                        <div class="aspect-w-16 aspect-h-9 mb-3">
+                            <iframe
+src="https://www.youtube.com/embed/FuFTOmZO9YE"
+title="Enhanced OMEGAMON Implementation and Configuration"
+frameborder="0"
+allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+
+class="w-full h-64 rounded"
+>
+                            </iframe>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-2"><strong>Duration:</strong> 58:06</p>
+                        <p class="text-sm text-gray-700">Comprehensive technical walkthrough of enhanced OMEGAMON implementation</p>
+                    </div>
+
+                    <div class="video-container bg-white p-4 rounded-lg shadow">
+                        <h4 class="font-bold text-lg mb-2">OMEGAMON Enhanced 3270: Events Console and Situations</h4>
+                        <div class="aspect-w-16 aspect-h-9 mb-3">
+                            <iframe
+src="https://www.youtube.com/embed/LhfC9Qx2DCc"
+title="OMEGAMON Enhanced 3270: Events Console and Situations"
+frameborder="0"
+allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+
+class="w-full h-64 rounded"
+>
+                            </iframe>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-2"><strong>Duration:</strong> 9:05</p>
+                        <p class="text-sm text-gray-700">Demonstration of Events Console and Situation Editor functionality</p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Deployment Section -->
+    <section id="deployment" class="section py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-gray-900 mb-8">Deployment</h2>
+            
+            <div class="prose max-w-none mb-8">
+                <p class="text-lg text-gray-700 mb-6">
+                    Deployment strategies, architecture planning, and cross-platform considerations for OMEGAMON on z/OS.
+                </p>
+            </div>
+            
+            <!-- Architecture Diagram -->
+            <div class="mb-12 bg-gray-50 p-6 rounded-lg">
+                <h3 class="text-2xl font-bold text-gray-900 mb-6">OMEGAMON Architecture</h3>
+                <div class="max-w-4xl mx-auto">
+
+                    <img
+src="https://help.hcl-software.com/workloadautomation/v95/zos/src_man/tep.gif"
+alt="Tivoli Enterprise Monitoring Server Architecture"
+class="w-full rounded-lg shadow-lg mb-4"
+>
+                    <p class="text-sm text-gray-600 text-center">Architecture diagram showing TEMS components and relationships</p>
+
+                </div>
+            </div>
+            
+            <!-- Deployment Topics -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                <div class="bg-blue-50 p-6 rounded-lg">
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">Key Deployment Topics</h3>
+                    <ul class="list-disc list-inside space-y-2 text-gray-700">
+                        <li>OMEGAMON architecture overview</li>
+                        <li>Tivoli Enterprise Monitoring Server (TEMS) deployment</li>
+                        <li>Tivoli Enterprise Portal (TEP) setup</li>
+                        <li>Cross-platform deployment (Linux and z/OS)</li>
+                        <li>POV (Proof of Value) quick deployment</li>
+                        <li>Hub TEMS configuration</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-green-50 p-6 rounded-lg">
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">Best Practices</h3>
+                    <ul class="list-disc list-inside space-y-2 text-gray-700">
+                        <li>Plan your monitoring architecture before deployment</li>
+                        <li>Consider scalability and growth requirements</li>
+                        <li>Implement proper security controls from the start</li>
+                        <li>Document your deployment configuration</li>
+                        <li>Test in non-production environment first</li>
+                        <li>Plan for high availability and disaster recovery</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Deployment Documentation -->
+            <div class="mb-8">
+                <h3 class="text-2xl font-bold text-gray-900 mb-6">Deployment Documentation</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+                    <a
+href="https://www.ibm.com/docs/en/om-shared?topic=tenancy-omegamon-multi-concepts-architecture"
+target="_blank"
+rel="noopener noreferrer"
+class="doc-link bg-blue-50 border-l-4 border-blue-500 p-4 rounded hover:bg-blue-100 transition"
+>
+                        <h4 class="font-bold text-blue-900 mb-2">OMEGAMON Multi-Tenancy Concepts and Architecture</h4>
+                        <p class="text-sm text-gray-700">Detailed explanation of OMEGAMON multi-tenancy architecture and implementation concepts</p>
+                        <span class="text-xs text-blue-600 mt-2 inline-block">View Documentation →</span>
+                    </a>
+
+                    <a
+href="https://www.ibm.com/docs/en/om-shared?topic=guides-cross-platform-quick-deployment-guide-omegamon"
+target="_blank"
+rel="noopener noreferrer"
+class="doc-link bg-blue-50 border-l-4 border-blue-500 p-4 rounded hover:bg-blue-100 transition"
+>
+                        <h4 class="font-bold text-blue-900 mb-2">Cross-Platform Quick Deployment Guide for OMEGAMON</h4>
+                        <p class="text-sm text-gray-700">Quick deployment guide for POV monitoring systems</p>
+                        <span class="text-xs text-blue-600 mt-2 inline-block">View Documentation →</span>
+                    </a>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Maintenance Section -->
+    <section id="maintenance" class="section py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-gray-900 mb-4">Maintenance</h2>
+            <p class="text-lg text-gray-600 mb-8">
+                <strong>Note:</strong> 106 maintenance-related mentions in source documentation.
+            </p>
+            
+            <div class="prose max-w-none mb-8">
+                <p class="text-lg text-gray-700 mb-6">
+                    Ongoing maintenance procedures, updates, and system health monitoring for OMEGAMON on z/OS.
+                </p>
+            </div>
+            
+            <!-- Maintenance Topics -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+                <div class="collapsible-card bg-white p-6 rounded-lg shadow">
+                    <button class="collapsible-header w-full text-left flex justify-between items-center">
+                        <h3 class="text-xl font-bold text-gray-900">Regular Procedures</h3>
+                        <span class="toggle-icon text-2xl">+</span>
+                    </button>
+                    <div class="collapsible-content hidden mt-4">
+                        <ul class="list-disc list-inside space-y-2 text-gray-700">
+                            <li>Daily health checks</li>
+                            <li>Log file review and rotation</li>
+                            <li>Performance monitoring</li>
+                            <li>Alert and situation review</li>
+                            <li>Workspace maintenance</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="collapsible-card bg-white p-6 rounded-lg shadow">
+                    <button class="collapsible-header w-full text-left flex justify-between items-center">
+                        <h3 class="text-xl font-bold text-gray-900">Updates & Patches</h3>
+                        <span class="toggle-icon text-2xl">+</span>
+                    </button>
+                    <div class="collapsible-content hidden mt-4">
+                        <ul class="list-disc list-inside space-y-2 text-gray-700">
+                            <li>PTF (Program Temporary Fix) application</li>
+                            <li>Version upgrade planning</li>
+                            <li>Compatibility testing</li>
+                            <li>Rollback procedures</li>
+                            <li>Change management</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="collapsible-card bg-white p-6 rounded-lg shadow">
+                    <button class="collapsible-header w-full text-left flex justify-between items-center">
+                        <h3 class="text-xl font-bold text-gray-900">Optimization</h3>
+                        <span class="toggle-icon text-2xl">+</span>
+                    </button>
+                    <div class="collapsible-content hidden mt-4">
+                        <ul class="list-disc list-inside space-y-2 text-gray-700">
+                            <li>Performance tuning</li>
+                            <li>Resource optimization</li>
+                            <li>Situation refinement</li>
+                            <li>Workspace optimization</li>
+                            <li>Data retention policies</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Maintenance Documentation -->
+            <div class="mb-8">
+                <h3 class="text-2xl font-bold text-gray-900 mb-6">Maintenance Documentation</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+                    <a
+href="https://www.ibm.com/docs/en/om-db2-pe/5.3.0?topic=components-tivoli-enterprise-portal-tep"
+target="_blank"
+rel="noopener noreferrer"
+class="doc-link bg-blue-50 border-l-4 border-blue-500 p-4 rounded hover:bg-blue-100 transition"
+>
+                        <h4 class="font-bold text-blue-900 mb-2">Tivoli Enterprise Portal for DB2 Performance Expert</h4>
+                        <p class="text-sm text-gray-700">TEP integration with OMEGAMON DB2 Performance Expert</p>
+                        <span class="text-xs text-blue-600 mt-2 inline-block">View Documentation →</span>
+                    </a>
+
+                    <a
+href="https://www.ibm.com/support/pages/sites/default/files/inline-files/$FILE/OMEGAMON%20Best%20Practices%20and%20Performance_Guidelines_V1%202020_0.pdf"
+target="_blank"
+rel="noopener noreferrer"
+class="doc-link bg-blue-50 border-l-4 border-blue-500 p-4 rounded hover:bg-blue-100 transition"
+>
+                        <h4 class="font-bold text-blue-900 mb-2">OMEGAMON Best Practices and Performance Guidelines (PDF)</h4>
+                        <p class="text-sm text-gray-700">Comprehensive best practices document from January 2020</p>
+                        <span class="text-xs text-blue-600 mt-2 inline-block">View Documentation →</span>
+                    </a>
+
+                    <a
+href="https://www.ibm.com/docs/en/om-shared?topic=configuring-best-practices-configuration"
+target="_blank"
+rel="noopener noreferrer"
+class="doc-link bg-blue-50 border-l-4 border-blue-500 p-4 rounded hover:bg-blue-100 transition"
+>
+                        <h4 class="font-bold text-blue-900 mb-2">Best Practices for OMEGAMON Configuration</h4>
+                        <p class="text-sm text-gray-700">Best practices for configuring OMEGAMON runtime environments</p>
+                        <span class="text-xs text-blue-600 mt-2 inline-block">View Documentation →</span>
+                    </a>
+
+                </div>
+            </div>
+            
+            <!-- Maintenance Videos -->
+            <div class="mb-8">
+                <h3 class="text-2xl font-bold text-gray-900 mb-6">Maintenance Video Guides</h3>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+                    <div class="video-container bg-white p-4 rounded-lg shadow">
+                        <h4 class="font-bold text-lg mb-2">OMEGAMON Enhanced 3270: Events Console and Situations</h4>
+                        <div class="aspect-w-16 aspect-h-9 mb-3">
+                            <iframe
+src="https://www.youtube.com/embed/LhfC9Qx2DCc"
+title="OMEGAMON Enhanced 3270: Events Console and Situations"
+frameborder="0"
+allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+
+class="w-full h-64 rounded"
+>
+                            </iframe>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-2"><strong>Duration:</strong> 9:05</p>
+                        <p class="text-sm text-gray-700">Demonstration of Events Console and Situation Editor functionality</p>
+                    </div>
+
+                    <div class="video-container bg-white p-4 rounded-lg shadow">
+                        <h4 class="font-bold text-lg mb-2">OMEGAMON for JVM Monitoring z/OS Connect EE</h4>
+                        <div class="aspect-w-16 aspect-h-9 mb-3">
+                            <iframe
+src="https://www.youtube.com/embed/W3Yt6R1Aoxg"
+title="OMEGAMON for JVM Monitoring z/OS Connect EE"
+frameborder="0"
+allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+
+class="w-full h-64 rounded"
+>
+                            </iframe>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-2"><strong>Duration:</strong> 9:31</p>
+                        <p class="text-sm text-gray-700">Demonstrates API monitoring capabilities for z/OS Connect EE</p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Diagnostics Section -->
+    <section id="diagnostics" class="section py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-gray-900 mb-4">Diagnostics</h2>
+            <p class="text-lg text-gray-600 mb-8">
+                <strong>Note:</strong> 87 diagnostics-related mentions in source documentation.
+            </p>
+            
+            <div class="prose max-w-none mb-8">
+                <p class="text-lg text-gray-700 mb-6">
+                    Troubleshooting procedures, trace configuration, and problem resolution for OMEGAMON on z/OS.
+                </p>
+            </div>
+            
+            <!-- Common Issues -->
+            <div class="mb-12">
+                <h3 class="text-2xl font-bold text-gray-900 mb-6">Common Issues and Solutions</h3>
+                <div class="space-y-4">
+                    <div class="collapsible-card bg-gray-50 p-6 rounded-lg shadow">
+                        <button class="collapsible-header w-full text-left flex justify-between items-center">
+                            <h4 class="text-xl font-bold text-gray-900">Issue: First workspace does not load</h4>
+                            <span class="toggle-icon text-2xl">+</span>
+                        </button>
+                        <div class="collapsible-content hidden mt-4">
+                            <div class="space-y-3">
+                                <div>
+                                    <h5 class="font-semibold text-gray-900 mb-2">Symptoms:</h5>
+                                    <ul class="list-disc list-inside text-gray-700">
+                                        <li>Workspace fails to display on login</li>
+                                        <li>Blank screen or error message</li>
+                                        <li>Timeout during workspace loading</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h5 class="font-semibold text-gray-900 mb-2">Resolution Steps:</h5>
+                                    <ol class="list-decimal list-inside text-gray-700">
+                                        <li>Check TEMS connectivity and status</li>
+                                        <li>Verify workspace definition exists</li>
+                                        <li>Review TEP server logs for errors</li>
+                                        <li>Validate user permissions and MSL assignments</li>
+                                        <li>Clear browser cache and retry</li>
+                                    </ol>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="collapsible-card bg-gray-50 p-6 rounded-lg shadow">
+                        <button class="collapsible-header w-full text-left flex justify-between items-center">
+                            <h4 class="text-xl font-bold text-gray-900">Issue: No data condition</h4>
+                            <span class="toggle-icon text-2xl">+</span>
+                        </button>
+                        <div class="collapsible-content hidden mt-4">
+                            <div class="space-y-3">
+                                <div>
+                                    <h5 class="font-semibold text-gray-900 mb-2">Symptoms:</h5>
+                                    <ul class="list-disc list-inside text-gray-700">
+                                        <li>Monitoring views show no data</li>
+                                        <li>Agents appear offline or disconnected</li>
+                                        <li>Historical data not available</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h5 class="font-semibold text-gray-900 mb-2">Resolution Steps:</h5>
+                                    <ol class="list-decimal list-inside text-gray-700">
+                                        <li>Verify monitoring agent status</li>
+                                        <li>Check TEMS to agent connectivity</li>
+                                        <li>Review agent configuration and startup parameters</li>
+                                        <li>Validate data collection is enabled</li>
+                                        <li>Check for network or firewall issues</li>
+                                        <li>Review agent logs for errors</li>
+                                    </ol>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="collapsible-card bg-gray-50 p-6 rounded-lg shadow">
+                        <button class="collapsible-header w-full text-left flex justify-between items-center">
+                            <h4 class="text-xl font-bold text-gray-900">Issue: Performance degradation</h4>
+                            <span class="toggle-icon text-2xl">+</span>
+                        </button>
+                        <div class="collapsible-content hidden mt-4">
+                            <div class="space-y-3">
+                                <div>
+                                    <h5 class="font-semibold text-gray-900 mb-2">Symptoms:</h5>
+                                    <ul class="list-disc list-inside text-gray-700">
+                                        <li>Slow workspace loading</li>
+                                        <li>Delayed data updates</li>
+                                        <li>High CPU or memory usage</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h5 class="font-semibold text-gray-900 mb-2">Resolution Steps:</h5>
+                                    <ol class="list-decimal list-inside text-gray-700">
+                                        <li>Review system resource utilization</li>
+                                        <li>Check for excessive situation evaluations</li>
+                                        <li>Optimize workspace queries and views</li>
+                                        <li>Review data retention and warehouse settings</li>
+                                        <li>Consider scaling TEMS or TEP resources</li>
+                                    </ol>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Troubleshooting Documentation -->
+            <div class="mb-8">
+                <h3 class="text-2xl font-bold text-gray-900 mb-6">Troubleshooting Documentation</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+                    <a
+href="https://www.ibm.com/docs/SSZKUS_2.2.2/com.ibm.oxes.doc/OMEGAMON_TroubleshootingGuide_V5.5.pdf"
+target="_blank"
+rel="noopener noreferrer"
+class="doc-link bg-blue-50 border-l-4 border-blue-500 p-4 rounded hover:bg-blue-100 transition"
+>
+                        <h4 class="font-bold text-blue-900 mb-2">OMEGAMON for Storage on z/OS Troubleshooting Guide (PDF)</h4>
+                        <p class="text-sm text-gray-700">Comprehensive troubleshooting guide focusing on logging and trace features</p>
+                        <span class="text-xs text-blue-600 mt-2 inline-block">View Documentation →</span>
+                    </a>
+
+                    <a
+href="https://www.ibm.com/docs/en/SS2JNN_5.5.0/pdf/omxezos550_trouble.pdf"
+target="_blank"
+rel="noopener noreferrer"
+class="doc-link bg-blue-50 border-l-4 border-blue-500 p-4 rounded hover:bg-blue-100 transition"
+>
+                        <h4 class="font-bold text-blue-900 mb-2">IBM OMEGAMON for z/OS Troubleshooting Guide (PDF)</h4>
+                        <p class="text-sm text-gray-700">224-page comprehensive troubleshooting guide</p>
+                        <span class="text-xs text-blue-600 mt-2 inline-block">View Documentation →</span>
+                    </a>
+
+                    <a
+href="https://www.ibm.com/docs/en/om-stor/6.1.0?topic=troubleshooting-generic-problems"
+target="_blank"
+rel="noopener noreferrer"
+class="doc-link bg-blue-50 border-l-4 border-blue-500 p-4 rounded hover:bg-blue-100 transition"
+>
+                        <h4 class="font-bold text-blue-900 mb-2">OMEGAMON Monitoring Agent Troubleshooting</h4>
+                        <p class="text-sm text-gray-700">Generic troubleshooting procedures for OMEGAMON monitoring agents</p>
+                        <span class="text-xs text-blue-600 mt-2 inline-block">View Documentation →</span>
+                    </a>
+
+                    <a
+href="https://www.ibm.com/docs/en/omegamon-for-cics/5.6.0?topic=troubleshooting"
+target="_blank"
+rel="noopener noreferrer"
+class="doc-link bg-blue-50 border-l-4 border-blue-500 p-4 rounded hover:bg-blue-100 transition"
+>
+                        <h4 class="font-bold text-blue-900 mb-2">OMEGAMON for CICS Troubleshooting Guide</h4>
+                        <p class="text-sm text-gray-700">Problem determination and resolution for OMEGAMON CICS monitoring</p>
+                        <span class="text-xs text-blue-600 mt-2 inline-block">View Documentation →</span>
+                    </a>
+
+                </div>
+            </div>
+            
+            <!-- Diagnostics Videos -->
+            <div class="mb-8">
+                <h3 class="text-2xl font-bold text-gray-900 mb-6">Troubleshooting Video Guides</h3>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+                    <div class="video-container bg-gray-50 p-4 rounded-lg shadow">
+                        <h4 class="font-bold text-lg mb-2">Partner Feature: Organizing CICS Regions into IBM OMEGAMON Monitoring CICSplexs</h4>
+                        <div class="aspect-w-16 aspect-h-9 mb-3">
+                            <iframe
+src="https://www.youtube.com/embed/EyJzM00WZuU"
+title="Partner Feature: Organizing CICS Regions into IBM OMEGAMON Monitoring CICSplexs"
+frameborder="0"
+allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+
+class="w-full h-64 rounded"
+>
+                            </iframe>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-2"><strong>Duration:</strong> Not specified</p>
+                        <p class="text-sm text-gray-700">Tutorial on organizing CICS regions for monitoring</p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Multi-Tenancy Section -->
+    <section id="multi-tenancy" class="section py-16 bg-gradient-to-br from-blue-50 to-purple-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-gray-900 mb-4">Multi-Tenancy</h2>
+            <p class="text-lg text-red-600 font-semibold mb-8">
+                ⚠️ CRITICAL: Multi-tenancy is a major focus with 148 mentions in source documentation.
+            </p>
+            
+            <div class="prose max-w-none mb-8">
+                <p class="text-lg text-gray-700 mb-6">
+                    OMEGAMON multi-tenancy enables multiple tenants to share a single OMEGAMON infrastructure while maintaining 
+                    complete isolation of monitoring data and resources. This is essential for service providers and large enterprises 
+                    managing multiple business units or customers.
+                </p>
+            </div>
+            
+            <!-- Multi-Tenancy Overview -->
+            <div class="bg-white p-8 rounded-lg shadow-lg mb-12">
+                <h3 class="text-2xl font-bold text-gray-900 mb-6">Multi-Tenancy Concepts</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <h4 class="text-xl font-semibold text-gray-900 mb-3">Key Concepts</h4>
+                        <ul class="list-disc list-inside space-y-2 text-gray-700">
+                            <li>Tenant isolation and resource separation</li>
+                            <li>Managed Systems Lists (MSL)</li>
+                            <li>Tenant definitions in PDS members</li>
+                            <li>Tenant definitions in RACF</li>
+                            <li>Silent first workspace</li>
+                            <li>Cross-tenant data protection</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="text-xl font-semibold text-gray-900 mb-3">Benefits</h4>
+                        <ul class="list-disc list-inside space-y-2 text-gray-700">
+                            <li>Reduced infrastructure costs</li>
+                            <li>Simplified administration</li>
+                            <li>Enhanced security and isolation</li>
+                            <li>Flexible resource allocation</li>
+                            <li>Scalable multi-customer support</li>
+                            <li>Centralized monitoring management</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- User Types -->
+            <div class="mb-12">
+                <h3 class="text-2xl font-bold text-gray-900 mb-6">Multi-Tenancy User Types</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-white p-6 rounded-lg shadow-lg border-t-4 border-green-500">
+                        <h4 class="text-xl font-bold text-gray-900 mb-3">👤 Regular Users</h4>
+                        <ul class="list-disc list-inside space-y-2 text-gray-700">
+                            <li>Access limited to assigned tenant resources only</li>
+                            <li>Cannot view other tenants' data</li>
+                            <li>Standard monitoring capabilities</li>
+                            <li>Read-only access to most configurations</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-lg shadow-lg border-t-4 border-blue-500">
+                        <h4 class="text-xl font-bold text-gray-900 mb-3">⚡ Power Users</h4>
+                        <ul class="list-disc list-inside space-y-2 text-gray-700">
+                            <li>Extended privileges within their tenant</li>
+                            <li>Can manage situations and workspaces</li>
+                            <li>Still restricted to tenant boundaries</li>
+                            <li>Can create and modify monitoring views</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-lg shadow-lg border-t-4 border-purple-500">
+                        <h4 class="text-xl font-bold text-gray-900 mb-3">👑 Super Users</h4>
+                        <ul class="list-disc list-inside space-y-2 text-gray-700">
+                            <li>Full access across all tenants</li>
+                            <li>Administrative capabilities</li>
+                            <li>Typically system programmers or administrators</li>
+                            <li>Can manage tenant definitions and MSLs</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Configuration Steps -->
+            <div class="bg-white p-8 rounded-lg shadow-lg mb-12">
+                <h3 class="text-2xl font-bold text-gray-900 mb-6">Multi-Tenancy Configuration Steps</h3>
+                <div class="space-y-4">
+                    <div class="flex items-start space-x-4">
+                        <div class="flex-shrink-0 w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold">1</div>
+                        <div>
+                            <h4 class="font-bold text-gray-900 mb-1">Define Managed Systems Lists (MSL)</h4>
+                            <p class="text-gray-700">Create MSLs that define which monitoring agents and systems belong to each tenant</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-4">
+                        <div class="flex-shrink-0 w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold">2</div>
+                        <div>
+                            <h4 class="font-bold text-gray-900 mb-1">Create Tenant Definitions</h4>
+                            <p class="text-gray-700">Define tenants in PDS members or RACF, associating each with appropriate MSLs</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-4">
+                        <div class="flex-shrink-0 w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold">3</div>
+                        <div>
+                            <h4 class="font-bold text-gray-900 mb-1">Set Tenant Definition Location</h4>
+                            <p class="text-gray-700">Configure OMEGAMON to use PDS or RACF for tenant definitions</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-4">
+                        <div class="flex-shrink-0 w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold">4</div>
+                        <div>
+                            <h4 class="font-bold text-gray-900 mb-1">Enable Multi-Tenancy Mode</h4>
+                            <p class="text-gray-700">Activate multi-tenancy mode in OMEGAMON configuration</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-4">
+                        <div class="flex-shrink-0 w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold">5</div>
+                        <div>
+                            <h4 class="font-bold text-gray-900 mb-1">Assign Users to Tenants</h4>
+                            <p class="text-gray-700">Map users to their respective tenants and assign appropriate roles</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-4">
+                        <div class="flex-shrink-0 w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold">6</div>
+                        <div>
+                            <h4 class="font-bold text-gray-900 mb-1">Test and Validate</h4>
+                            <p class="text-gray-700">Verify tenant isolation and access controls are working correctly</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Multi-Tenancy Documentation -->
+            <div class="mb-8">
+                <h3 class="text-2xl font-bold text-gray-900 mb-6">Multi-Tenancy Documentation</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+                    <a
+href="https://www.ibm.com/docs/en/SSAUBV/pdf/tmsz63fp2_multitenancy.pdf"
+target="_blank"
+rel="noopener noreferrer"
+class="doc-link bg-blue-50 border-l-4 border-blue-500 p-4 rounded hover:bg-blue-100 transition"
+>
+                        <h4 class="font-bold text-blue-900 mb-2">OMEGAMON Multi-Tenancy Guide (PDF)</h4>
+                        <p class="text-sm text-gray-700">Comprehensive guide for configuring and implementing OMEGAMON multi-tenancy mode</p>
+                        <span class="text-xs text-blue-600 mt-2 inline-block">View Documentation →</span>
+                    </a>
+
+                    <a
+href="https://www.ibm.com/docs/en/om-shared?topic=tenancy-omegamon-multi-concepts-architecture"
+target="_blank"
+rel="noopener noreferrer"
+class="doc-link bg-blue-50 border-l-4 border-blue-500 p-4 rounded hover:bg-blue-100 transition"
+>
+                        <h4 class="font-bold text-blue-900 mb-2">OMEGAMON Multi-Tenancy Concepts and Architecture</h4>
+                        <p class="text-sm text-gray-700">Detailed explanation of OMEGAMON multi-tenancy architecture and implementation concepts</p>
+                        <span class="text-xs text-blue-600 mt-2 inline-block">View Documentation →</span>
+                    </a>
+
+                    <a
+href="https://www.ibm.com/docs/en/om-shared?topic=tenancy-overview-omegamon-multi"
+target="_blank"
+rel="noopener noreferrer"
+class="doc-link bg-blue-50 border-l-4 border-blue-500 p-4 rounded hover:bg-blue-100 transition"
+>
+                        <h4 class="font-bold text-blue-900 mb-2">OMEGAMON Multi-Tenancy Overview</h4>
+                        <p class="text-sm text-gray-700">Overview of OMEGAMON multi-tenancy solution for monitoring separate resource sets</p>
+                        <span class="text-xs text-blue-600 mt-2 inline-block">View Documentation →</span>
+                    </a>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources Section -->
+    <section id="resources" class="section py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-gray-900 mb-8">Resources and References</h2>
+            
+            <!-- Search Box -->
+            <div class="mb-12">
+                <div class="max-w-2xl mx-auto">
+                    <input
+type="text"
+id="resource-search"
+placeholder="Search documentation, videos, and resources..."
+class="w-full px-6 py-4 text-lg border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none"
+>
+                </div>
+            </div>
+            
+            <!-- IBM Official Documentation -->
+            <div class="mb-12">
+                <h3 class="text-2xl font-bold text-gray-900 mb-6">IBM Official Documentation</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="documentation-grid">
+
+                    <a
+href="https://www.ibm.com/docs/en/omegamon-for-zos"
+target="_blank"
+rel="noopener noreferrer"
+class="resource-item doc-link bg-blue-50 border-l-4 border-blue-500 p-4 rounded hover:bg-blue-100 transition"
+data-title="ibm documentation center for omegamon on z/os"
+data-description="official ibm documentation portal providing web-based access to omegamon product publications"
+>
+                        <h4 class="font-bold text-blue-900 mb-2 text-sm">IBM Documentation Center for OMEGAMON on z/OS</h4>
+                        <p class="text-xs text-gray-700">Official IBM documentation portal providing web-based access to OMEGAMON product publications...</p>
+                        <span class="text-xs text-blue-600 mt-2 inline-block">View →</span>
+                    </a>
+
+                    <a
+href="https://www.ibm.com/docs/en/zos/2.4.0?topic=guide-overview-knowledge-center-zos"
+target="_blank"
+rel="noopener noreferrer"
+class="resource-item doc-link bg-blue-50 border-l-4 border-blue-500 p-4 rounded hover:bg-blue-100 transition"
+data-title="ibm knowledge center for z/os"
+data-description="web application delivering ibm product publication content from z/os server systems to web browsers"
+>
+                        <h4 class="font-bold text-blue-900 mb-2 text-sm">IBM Knowledge Center for z/OS</h4>
+                        <p class="text-xs text-gray-700">Web application delivering IBM product publication content from z/OS server systems to web browsers...</p>
+                        <span class="text-xs text-blue-600 mt-2 inline-block">View →</span>
+                    </a>
+
+                    <a
+href="https://www.ibm.com/docs/en/SSAUBV/pdf/tmsz63fp2_multitenancy.pdf"
+target="_blank"
+rel="noopener noreferrer"
+class="resource-item doc-link bg-blue-50 border-l-4 border-blue-500 p-4 rounded hover:bg-blue-100 transition"
+data-title="omegamon multi-tenancy guide (pdf)"
+data-description="comprehensive guide for configuring and implementing omegamon multi-tenancy mode"
+>
+                        <h4 class="font-bold text-blue-900 mb-2 text-sm">OMEGAMON Multi-Tenancy Guide (PDF)</h4>
+                        <p class="text-xs text-gray-700">Comprehensive guide for configuring and implementing OMEGAMON multi-tenancy mode...</p>
+                        <span class="text-xs text-blue-600 mt-2 inline-block">View →</span>
+                    </a>
+
+                    <a
+href="https://www.ibm.com/docs/en/om-shared?topic=tenancy-omegamon-multi-concepts-architecture"
+target="_blank"
+rel="noopener noreferrer"
+class="resource-item doc-link bg-blue-50 border-l-4 border-blue-500 p-4 rounded hover:bg-blue-100 transition"
+data-title="omegamon multi-tenancy concepts and architecture"
+data-description="detailed explanation of omegamon multi-tenancy architecture and implementation concepts"
+>
+                        <h4 class="font-bold text-blue-900 mb-2 text-sm">OMEGAMON Multi-Tenancy Concepts and Architecture</h4>
+                        <p class="text-xs text-gray-700">Detailed explanation of OMEGAMON multi-tenancy architecture and implementation concepts...</p>
+                        <span class="text-xs text-blue-600 mt-2 inline-block">View →</span>
+                    </a>
+
+                    <a
+href="https://www.ibm.com/docs/en/om-shared?topic=tenancy-overview-omegamon-multi"
+target="_blank"
+rel="noopener noreferrer"
+class="resource-item doc-link bg-blue-50 border-l-4 border-blue-500 p-4 rounded hover:bg-blue-100 transition"
+data-title="omegamon multi-tenancy overview"
+data-description="overview of omegamon multi-tenancy solution for monitoring separate resource sets"
+>
+                        <h4 class="font-bold text-blue-900 mb-2 text-sm">OMEGAMON Multi-Tenancy Overview</h4>
+                        <p class="text-xs text-gray-700">Overview of OMEGAMON multi-tenancy solution for monitoring separate resource sets...</p>
+                        <span class="text-xs text-blue-600 mt-2 inline-block">View →</span>
+                    </a>
+
+                    <a
+href="https://www.ibm.com/docs/en/SSAUBV/pdf/tmsz63fp2_e3270.pdf"
+target="_blank"
+rel="noopener noreferrer"
+class="resource-item doc-link bg-blue-50 border-l-4 border-blue-500 p-4 rounded hover:bg-blue-100 transition"
+data-title="omegamon enhanced 3270 user interface guide (pdf)"
+data-description="208-page comprehensive guide for the enhanced 3270 user interface"
+>
+                        <h4 class="font-bold text-blue-900 mb-2 text-sm">OMEGAMON Enhanced 3270 User Interface Guide (PDF)</h4>
+                        <p class="text-xs text-gray-700">208-page comprehensive guide for the Enhanced 3270 User Interface...</p>
+                        <span class="text-xs text-blue-600 mt-2 inline-block">View →</span>
+                    </a>
+
+                    <a
+href="https://www.ibm.com/docs/en/om-shared?topic=interfaces-omegamon-enhanced-3270-user-interface"
+target="_blank"
+rel="noopener noreferrer"
+class="resource-item doc-link bg-blue-50 border-l-4 border-blue-500 p-4 rounded hover:bg-blue-100 transition"
+data-title="omegamon enhanced 3270 user interface overview"
+data-description="overview of the z/os-based enhanced 3270 ui for performance monitoring"
+>
+                        <h4 class="font-bold text-blue-900 mb-2 text-sm">OMEGAMON Enhanced 3270 User Interface Overview</h4>
+                        <p class="text-xs text-gray-700">Overview of the z/OS-based Enhanced 3270 UI for performance monitoring...</p>
+                        <span class="text-xs text-blue-600 mt-2 inline-block">View →</span>
+                    </a>
+
+                    <a
+href="https://www.ibm.com/docs/en/omegamon-networks/5.3.0?topic=zos-overview-tivoli-enterprise-portal"
+target="_blank"
+rel="noopener noreferrer"
+class="resource-item doc-link bg-blue-50 border-l-4 border-blue-500 p-4 rounded hover:bg-blue-100 transition"
+data-title="tivoli enterprise portal overview for omegamon networks"
+data-description="overview of tep as unified interface for monitoring z/os and distributed resources"
+>
+                        <h4 class="font-bold text-blue-900 mb-2 text-sm">Tivoli Enterprise Portal Overview for OMEGAMON Networks</h4>
+                        <p class="text-xs text-gray-700">Overview of TEP as unified interface for monitoring z/OS and distributed resources...</p>
+                        <span class="text-xs text-blue-600 mt-2 inline-block">View →</span>
+                    </a>
+
+                    <a
+href="https://www.ibm.com/docs/en/om-db2-pe/5.3.0?topic=components-tivoli-enterprise-portal-tep"
+target="_blank"
+rel="noopener noreferrer"
+class="resource-item doc-link bg-blue-50 border-l-4 border-blue-500 p-4 rounded hover:bg-blue-100 transition"
+data-title="tivoli enterprise portal for db2 performance expert"
+data-description="tep integration with omegamon db2 performance expert"
+>
+                        <h4 class="font-bold text-blue-900 mb-2 text-sm">Tivoli Enterprise Portal for DB2 Performance Expert</h4>
+                        <p class="text-xs text-gray-700">TEP integration with OMEGAMON DB2 Performance Expert...</p>
+                        <span class="text-xs text-blue-600 mt-2 inline-block">View →</span>
+                    </a>
+
+                    <a
+href="https://www.ibm.com/docs/en/SSAUBV/pdf/itm63fp2_tep.pdf"
+target="_blank"
+rel="noopener noreferrer"
+class="resource-item doc-link bg-blue-50 border-l-4 border-blue-500 p-4 rounded hover:bg-blue-100 transition"
+data-title="tivoli enterprise portal guide (pdf)"
+data-description="comprehensive guide for tivoli enterprise portal configuration and usage"
+>
+                        <h4 class="font-bold text-blue-900 mb-2 text-sm">Tivoli Enterprise Portal Guide (PDF)</h4>
+                        <p class="text-xs text-gray-700">Comprehensive guide for Tivoli Enterprise Portal configuration and usage...</p>
+                        <span class="text-xs text-blue-600 mt-2 inline-block">View →</span>
+                    </a>
+
+                </div>
+                <div class="text-center mt-6">
+                    <button id="show-more-docs" class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">
+                        Show More Documentation
+                    </button>
+                </div>
+            </div>
+            
+            <!-- IBM Redbooks -->
+            <div class="mb-12">
+                <h3 class="text-2xl font-bold text-gray-900 mb-6">IBM Redbooks</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+                    <a
+href="https://www.redbooks.ibm.com/abstracts/redp5429.html"
+target="_blank"
+rel="noopener noreferrer"
+class="doc-link bg-red-50 border-l-4 border-red-500 p-4 rounded hover:bg-red-100 transition"
+>
+                        <h4 class="font-bold text-red-900 mb-2">Enterprise Java Monitoring on z/OS with OMEGAMON (Redbook)</h4>
+                        <p class="text-sm text-gray-700">Practical guide for monitoring Java resources on z/OS</p>
+                        <span class="text-xs text-red-600 mt-2 inline-block">View Redbook →</span>
+                    </a>
+
+                    <a
+href="https://www.redbooks.ibm.com/redbooks/pdfs/sg247155.pdf"
+target="_blank"
+rel="noopener noreferrer"
+class="doc-link bg-red-50 border-l-4 border-red-500 p-4 rounded hover:bg-red-100 transition"
+>
+                        <h4 class="font-bold text-red-900 mb-2">IBM Tivoli OMEGAMON XE V3.1 - Deep Dive on z/OS (Redbook PDF)</h4>
+                        <p class="text-sm text-gray-700">276-page comprehensive deep dive into OMEGAMON XE</p>
+                        <span class="text-xs text-red-600 mt-2 inline-block">View Redbook →</span>
+                    </a>
+
+                    <a
+href="https://www.redbooks.ibm.com/redbooks/pdfs/sg247357.pdf"
+target="_blank"
+rel="noopener noreferrer"
+class="doc-link bg-red-50 border-l-4 border-red-500 p-4 rounded hover:bg-red-100 transition"
+>
+                        <h4 class="font-bold text-red-900 mb-2">Implementing OMEGAMON XE for Messaging V6.0 (Redbook PDF)</h4>
+                        <p class="text-sm text-gray-700">Implementation guide for OMEGAMON messaging monitoring</p>
+                        <span class="text-xs text-red-600 mt-2 inline-block">View Redbook →</span>
+                    </a>
+
+                </div>
+            </div>
+            
+            <!-- Video Library -->
+            <div class="mb-12">
+                <h3 class="text-2xl font-bold text-gray-900 mb-6">Video Library</h3>
+                <p class="text-gray-600 mb-6">
+                    Complete collection of OMEGAMON training and demonstration videos. 
+                    <a
+href="https://www.youtube.com/playlist?list=PLrS4TQFvievQM7B11qDIVOXlc_-WeEPTZ"
+target="_blank"
+rel="noopener noreferrer"
+class="text-blue-600 hover:underline"
+>
+                        View full playlist on YouTube →
+                    </a>
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="video-grid">
+
+                    <div
+class="resource-item video-card bg-gray-50 rounded-lg shadow hover:shadow-lg transition"
+data-title="3n ibm z configuration manager – installing omegamon"
+data-description="comprehensive demonstration of installing omegamon in less than 30 minutes using ibm z configuration manager"
+>
+                        <a
+href="https://www.youtube.com/watch?v=6tMZrXbONcM"
+target="_blank"
+rel="noopener noreferrer"
+>
+                            <img
+src="https://i.ytimg.com/vi/6tMZrXbONcM/mqdefault.jpg"
+alt="3N IBM Z Configuration Manager – Installing OMEGAMON"
+class="w-full h-48 object-cover rounded-t-lg"
+>
+                            <div class="p-4">
+                                <h4 class="font-bold text-gray-900 mb-2 text-sm">3N IBM Z Configuration Manager – Installing OMEGAMON</h4>
+                                <p class="text-xs text-gray-600 mb-2">Duration: 44:48</p>
+                                <p class="text-xs text-gray-700">Comprehensive demonstration of installing OMEGAMON in less than 30 minutes using IBM Z Configuration...</p>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div
+class="resource-item video-card bg-gray-50 rounded-lg shadow hover:shadow-lg transition"
+data-title="partner feature: ibm z monitoring configuration manager"
+data-description="live demonstration of ibm z monitoring configuration manager for omegamon deployments"
+>
+                        <a
+href="https://www.youtube.com/watch?v=FnsYKgxs7h0"
+target="_blank"
+rel="noopener noreferrer"
+>
+                            <img
+src="https://i.ytimg.com/vi/FnsYKgxs7h0/mqdefault.jpg"
+alt="Partner Feature: IBM Z Monitoring Configuration Manager"
+class="w-full h-48 object-cover rounded-t-lg"
+>
+                            <div class="p-4">
+                                <h4 class="font-bold text-gray-900 mb-2 text-sm">Partner Feature: IBM Z Monitoring Configuration Manager</h4>
+                                <p class="text-xs text-gray-600 mb-2">Duration: 11:53</p>
+                                <p class="text-xs text-gray-700">Live demonstration of IBM Z Monitoring Configuration Manager for OMEGAMON deployments...</p>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div
+class="resource-item video-card bg-gray-50 rounded-lg shadow hover:shadow-lg transition"
+data-title="enhanced omegamon implementation and configuration"
+data-description="comprehensive technical walkthrough of enhanced omegamon implementation"
+>
+                        <a
+href="https://www.youtube.com/watch?v=FuFTOmZO9YE"
+target="_blank"
+rel="noopener noreferrer"
+>
+                            <img
+src="https://i.ytimg.com/vi/FuFTOmZO9YE/mqdefault.jpg"
+alt="Enhanced OMEGAMON Implementation and Configuration"
+class="w-full h-48 object-cover rounded-t-lg"
+>
+                            <div class="p-4">
+                                <h4 class="font-bold text-gray-900 mb-2 text-sm">Enhanced OMEGAMON Implementation and Configuration</h4>
+                                <p class="text-xs text-gray-600 mb-2">Duration: 58:06</p>
+                                <p class="text-xs text-gray-700">Comprehensive technical walkthrough of enhanced OMEGAMON implementation...</p>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div
+class="resource-item video-card bg-gray-50 rounded-lg shadow hover:shadow-lg transition"
+data-title="getting started with e3270 ui with ibm omegamon"
+data-description="introduction to enhanced 3270 ui for first-time users"
+>
+                        <a
+href="https://www.youtube.com/watch?v=B0RZy1LSz3o"
+target="_blank"
+rel="noopener noreferrer"
+>
+                            <img
+src="https://i.ytimg.com/vi/B0RZy1LSz3o/mqdefault.jpg"
+alt="Getting Started with E3270 UI with IBM OMEGAMON"
+class="w-full h-48 object-cover rounded-t-lg"
+>
+                            <div class="p-4">
+                                <h4 class="font-bold text-gray-900 mb-2 text-sm">Getting Started with E3270 UI with IBM OMEGAMON</h4>
+                                <p class="text-xs text-gray-600 mb-2">Duration: 6:12</p>
+                                <p class="text-xs text-gray-700">Introduction to Enhanced 3270 UI for first-time users...</p>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div
+class="resource-item video-card bg-gray-50 rounded-lg shadow hover:shadow-lg transition"
+data-title="omegamon enhanced 3270: events console and situations"
+data-description="demonstration of events console and situation editor functionality"
+>
+                        <a
+href="https://www.youtube.com/watch?v=LhfC9Qx2DCc"
+target="_blank"
+rel="noopener noreferrer"
+>
+                            <img
+src="https://i.ytimg.com/vi/LhfC9Qx2DCc/mqdefault.jpg"
+alt="OMEGAMON Enhanced 3270: Events Console and Situations"
+class="w-full h-48 object-cover rounded-t-lg"
+>
+                            <div class="p-4">
+                                <h4 class="font-bold text-gray-900 mb-2 text-sm">OMEGAMON Enhanced 3270: Events Console and Situations</h4>
+                                <p class="text-xs text-gray-600 mb-2">Duration: 9:05</p>
+                                <p class="text-xs text-gray-700">Demonstration of Events Console and Situation Editor functionality...</p>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div
+class="resource-item video-card bg-gray-50 rounded-lg shadow hover:shadow-lg transition"
+data-title="omegamon for ims e3270 ui interface"
+data-description="focuses on viewing application trace facility data in ims"
+>
+                        <a
+href="https://www.youtube.com/watch?v=j5fS6H-z82c"
+target="_blank"
+rel="noopener noreferrer"
+>
+                            <img
+src="https://i.ytimg.com/vi/j5fS6H-z82c/mqdefault.jpg"
+alt="OMEGAMON for IMS e3270 UI Interface"
+class="w-full h-48 object-cover rounded-t-lg"
+>
+                            <div class="p-4">
+                                <h4 class="font-bold text-gray-900 mb-2 text-sm">OMEGAMON for IMS e3270 UI Interface</h4>
+                                <p class="text-xs text-gray-600 mb-2">Duration: 7:50</p>
+                                <p class="text-xs text-gray-700">Focuses on viewing application Trace facility data in IMS...</p>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div
+class="resource-item video-card bg-gray-50 rounded-lg shadow hover:shadow-lg transition"
+data-title="multi-line message action in e3270 ui"
+data-description="highlights updated move, retry, and delete actions for message descriptors"
+>
+                        <a
+href="https://www.youtube.com/watch?v=wG2La71OqTA"
+target="_blank"
+rel="noopener noreferrer"
+>
+                            <img
+src="https://i.ytimg.com/vi/wG2La71OqTA/mqdefault.jpg"
+alt="Multi-line Message ACTION in E3270 UI"
+class="w-full h-48 object-cover rounded-t-lg"
+>
+                            <div class="p-4">
+                                <h4 class="font-bold text-gray-900 mb-2 text-sm">Multi-line Message ACTION in E3270 UI</h4>
+                                <p class="text-xs text-gray-600 mb-2">Duration: 1:10</p>
+                                <p class="text-xs text-gray-700">Highlights updated Move, Retry, and Delete actions for message descriptors...</p>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div
+class="resource-item video-card bg-gray-50 rounded-lg shadow hover:shadow-lg transition"
+data-title="ibm z omegamon ai dashboard"
+data-description="introduces new workspace (km5strtk) with tabular views in enhanced 3270 ui"
+>
+                        <a
+href="https://www.youtube.com/watch?v=9ZznOA2CE94"
+target="_blank"
+rel="noopener noreferrer"
+>
+                            <img
+src="https://i.ytimg.com/vi/9ZznOA2CE94/mqdefault.jpg"
+alt="IBM Z OMEGAMON AI Dashboard"
+class="w-full h-48 object-cover rounded-t-lg"
+>
+                            <div class="p-4">
+                                <h4 class="font-bold text-gray-900 mb-2 text-sm">IBM Z OMEGAMON AI Dashboard</h4>
+                                <p class="text-xs text-gray-600 mb-2">Duration: 1:56</p>
+                                <p class="text-xs text-gray-700">Introduces new workspace (KM5STRTK) with tabular views in Enhanced 3270 UI...</p>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div
+class="resource-item video-card bg-gray-50 rounded-lg shadow hover:shadow-lg transition"
+data-title="introduction to ibm z omegamon monitor for z/os (part 1)"
+data-description="comprehensive introduction to omegamon monitoring capabilities"
+>
+                        <a
+href="https://www.youtube.com/watch?v=UflJOFwTI1Q"
+target="_blank"
+rel="noopener noreferrer"
+>
+                            <img
+src="https://i.ytimg.com/vi/UflJOFwTI1Q/mqdefault.jpg"
+alt="Introduction to IBM Z OMEGAMON Monitor for z/OS (Part 1)"
+class="w-full h-48 object-cover rounded-t-lg"
+>
+                            <div class="p-4">
+                                <h4 class="font-bold text-gray-900 mb-2 text-sm">Introduction to IBM Z OMEGAMON Monitor for z/OS (Part 1)</h4>
+                                <p class="text-xs text-gray-600 mb-2">Duration: 9:37</p>
+                                <p class="text-xs text-gray-700">Comprehensive introduction to OMEGAMON monitoring capabilities...</p>
+                            </div>
+                        </a>
+                    </div>
+
+                </div>
+                <div class="text-center mt-6">
+                    <button id="show-more-videos" class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">
+                        Show More Videos
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Community Resources -->
+            <div class="mb-12">
+                <h3 class="text-2xl font-bold text-gray-900 mb-6">Community Resources</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+                    <a
+href="https://www.ibm.com/docs/en/SSAUBV/pdf/tmsz63fp2_multitenancy.pdf"
+target="_blank"
+rel="noopener noreferrer"
+class="doc-link bg-green-50 border-l-4 border-green-500 p-4 rounded hover:bg-green-100 transition"
+>
+                        <h4 class="font-bold text-green-900 mb-2">OMEGAMON Multi-Tenancy Guide (PDF)</h4>
+                        <p class="text-sm text-gray-700">Comprehensive guide for configuring and implementing OMEGAMON multi-tenancy mode</p>
+                        <span class="text-xs text-green-600 mt-2 inline-block">Visit →</span>
+                    </a>
+
+                    <a
+href="https://www.ibm.com/docs/en/om-shared?topic=tenancy-omegamon-multi-concepts-architecture"
+target="_blank"
+rel="noopener noreferrer"
+class="doc-link bg-green-50 border-l-4 border-green-500 p-4 rounded hover:bg-green-100 transition"
+>
+                        <h4 class="font-bold text-green-900 mb-2">OMEGAMON Multi-Tenancy Concepts and Architecture</h4>
+                        <p class="text-sm text-gray-700">Detailed explanation of OMEGAMON multi-tenancy architecture and implementation concepts</p>
+                        <span class="text-xs text-green-600 mt-2 inline-block">Visit →</span>
+                    </a>
+
+                    <a
+href="https://www.ibm.com/docs/en/omegamon-for-zos/5.3.0?topic=omegamon-securing-racf"
+target="_blank"
+rel="noopener noreferrer"
+class="doc-link bg-green-50 border-l-4 border-green-500 p-4 rounded hover:bg-green-100 transition"
+>
+                        <h4 class="font-bold text-green-900 mb-2">Securing OMEGAMON with RACF</h4>
+                        <p class="text-sm text-gray-700">Guide for implementing RACF security with OMEGAMON</p>
+                        <span class="text-xs text-green-600 mt-2 inline-block">Visit →</span>
+                    </a>
+
+                </div>
+            </div>
+            
+            <!-- Quick Reference -->
+            <div class="bg-gradient-to-r from-blue-50 to-purple-50 p-8 rounded-lg">
+                <h3 class="text-2xl font-bold text-gray-900 mb-6">Quick Reference</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <h4 class="font-bold text-gray-900 mb-3">Key Statistics</h4>
+                        <ul class="space-y-2 text-gray-700">
+                            <li>📚 <strong>30</strong> Official Documentation Links</li>
+                            <li>🎥 <strong>30</strong> Educational Videos</li>
+                            <li>🖼️ <strong>53</strong> Technical Graphics</li>
+                            <li>🌐 <strong>30</strong> Web Resources</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-gray-900 mb-3">Content Focus</h4>
+                        <ul class="space-y-2 text-gray-700">
+                            <li>⚙️ Customization: <strong>225 mentions</strong> (Highest)</li>
+                            <li>👥 Multi-tenancy: <strong>148 mentions</strong> (Critical)</li>
+                            <li>🔧 Maintenance: <strong>106 mentions</strong></li>
+                            <li>🔍 Diagnostics: <strong>87 mentions</strong></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gradient-to-r from-gray-900 to-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">OMEGAMON on z/OS</h3>
+                    <p class="text-gray-300">
+                        Complete Systems Programming Guide for installation, customization, deployment, maintenance, and diagnostics.
+                    </p>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#installation" class="text-gray-300 hover:text-white transition">Installation</a></li>
+                        <li><a href="#customization" class="text-gray-300 hover:text-white transition">Customization</a></li>
+                        <li><a href="#deployment" class="text-gray-300 hover:text-white transition">Deployment</a></li>
+                        <li><a href="#multi-tenancy" class="text-gray-300 hover:text-white transition">Multi-Tenancy</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Resources</h3>
+                    <ul class="space-y-2">
+                        <li><a
+href="https://www.ibm.com/docs/en/omegamon-for-zos"
+target="_blank"
+class="text-gray-300 hover:text-white transition"
+>IBM Documentation</a></li>
+                        <li><a
+href="https://www.youtube.com/playlist?list=PLrS4TQFvievQM7B11qDIVOXlc_-WeEPTZ"
+target="_blank"
+class="text-gray-300 hover:text-white transition"
+>Video Playlist</a></li>
+                        <li><a
+href="https://www.redbooks.ibm.com"
+target="_blank"
+class="text-gray-300 hover:text-white transition"
+>IBM Redbooks</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 pt-8 text-center">
+                <p class="text-gray-300 mb-2">
+                    <strong>Created by zSYSPROG</strong> - Systems Programming Excellence
+                </p>
+                <p class="text-gray-400 text-sm">
+                    © 2025 OMEGAMON on z/OS Guide. All trademarks and registered trademarks are the property of their respective owners.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" 
+            class="fixed bottom-8 right-8 bg-blue-600 text-white p-4 rounded-full shadow-lg hover:bg-blue-700 transition transform hover:scale-110 hidden">
+        <svg
+class="w-6 h-6"
+fill="none"
+stroke="currentColor"
+viewBox="0 0 24 24"
+>
+            <path
+stroke-linecap="round"
+stroke-linejoin="round"
+stroke-width="2"
+d="M5 10l7-7m0 0l7 7m-7-7v18"
+></path>
+        </svg>
+    </button>
+
+    <script src="./js/main.js"></script>
+</body>
+</html>

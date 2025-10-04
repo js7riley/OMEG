@@ -1,0 +1,2496 @@
+====================================================================================================
+EXTRACTED CONTENT FROM: tmsz63fp2_multitenancy.pdf
+DOCUMENT: OMEGAMON on z/OS - Multitenancy Documentation
+Extraction Date: Fri Oct 03 2025
+====================================================================================================
+
+
+
+====================================================================================================
+CONTENT ANALYSIS - DETECTED SECTIONS
+====================================================================================================
+
+✓ INSTALLATION: 34 keyword mentions detected
+✓ CUSTOMIZATION: 225 keyword mentions detected
+✓ DEPLOYMENT: 42 keyword mentions detected
+✓ MAINTENANCE: 106 keyword mentions detected
+✓ DIAGNOSTICS: 87 keyword mentions detected
+✓ MULTITENANCY: 148 keyword mentions detected
+✓ OMEGAMON: 200 keyword mentions detected
+
+
+
+====================================================================================================
+FULL EXTRACTED CONTENT
+====================================================================================================
+
+
+
+================================================================================
+PAGE 1
+================================================================================
+
+OMEGAMON Shared Documentation
+6.3.x
+Multi-tenancy Guide
+IBM
+
+================================================================================
+PAGE 2
+================================================================================
+
+ 
+Note
+Before using this information and the product it supports, read the information in “Notices” on page
+25.
+This edition applies to IBM OMEGAMON products that use OMNIMON Base version 7.5.0 and above and to all
+subsequent releases and modifications  until otherwise indicated in new editions.
+Last updated: 2025-08-06
+© Copyright International Business Machines Corporation 2019, 2025.
+US Government Users Restricted Rights – Use, duplication or disclosure restricted by GSA ADP Schedule Contract with
+IBM Corp.
+
+================================================================================
+PAGE 3
+================================================================================
+
+Contents
+Overview of OMEGAMON multi-tenancy................................................................. 1
+OMEGAMON multi-tenancy concepts and architecture............................................................................. 1
+OMEGAMON multi-tenancy user types....................................................................................................... 2
+OMEGAMON multi-tenancy terminology.....................................................................................................3
+Installation........................................................................................................... 5
+Configuration ........................................................................................................ 7
+Defining  a Managed Systems List (MSL)......................................................................................................7
+Creating an MSL using TEP.....................................................................................................................8
+Creating tenant definitions .......................................................................................................................... 9
+Creating tenant definitions  in PDS members...................................................................................... 10
+Creating tenant definitions  in RACF.....................................................................................................12
+Setting the location of the tenant definitions ...................................................................................... 16
+Enabling multi-tenancy mode................................................................................................................... 18
+Working in multi-tenancy mode........................................................................... 19
+Tenant workspaces.................................................................................................................................... 19
+Troubleshooting...................................................................................................21
+First workspace does not load...................................................................................................................21
+No data condition.......................................................................................................................................22
+Notices................................................................................................................25
+Trademarks................................................................................................................................................ 26
+Privacy policy considerations ................................................................................................................... 26
+Index.................................................................................................................. 27
+  iii
+
+================================================================================
+PAGE 4
+================================================================================
+
+iv  
+
+================================================================================
+PAGE 5
+================================================================================
+
+Overview of OMEGAMON multi-tenancy
+The OMEGAMON multi-tenancy solution allows the monitoring of distinctly separate sets of resources.
+With OMEGAMON multi-tenancy, general users can access information for resources assigned to their
+tenant only and cannot access information about the resources of another tenant. For example, an
+IT service provider or data center might provide services to multiple, unrelated customers and the
+services might need to be tracked separately by customer. In the OMEGAMON multi-tenancy solution,
+each customer would be considered a tenant. The OMEGAMON administrator or system programmer
+would configure  the multi-tenancy feature, and the general end user would have access to only those
+OMEGAMON products and resources that are assigned to the customer with which the user is associated.
+OMEGAMON multi-tenancy concepts and architecture
+Use this topic to familiarize yourself with the concepts and architecture upon which the OMEGAMON
+multi-tenancy feature is based.
+Monitoring environment
+The monitoring environment for an OMEGAMON multi-tenancy scenario has the following components:
+• Tivoli Enterprise Monitoring Server (TEMS). The OMEGAMON multi-tenancy solution allows data
+collection from multiple LPARs using a single TEMS.
+• Tivoli Enterprise Monitoring Agents (TEMA)
+• Enhanced 3270 user interface (enhanced 3270UI)
+• Tivoli Enterprise Portal (TEP). The TEP is used for configuration.
+•User-defined  Managed Systems Lists (MSLs)
+•User-defined  tenant (customer) definitions
+Managed systems lists (MSLs)
+The OMEGAMON multi-tenancy feature uses Managed Systems Lists (MSLs) , which are defined  sets of
+resources, to restrict access to resources by tenant. The following explanation describes how the MSLs
+are used.
+In general, for data collection, an OMEGAMON client issues an SQL query to a TEMS, which in turn is
+passed to one or more agents. The SQL query requests one or more columns from one or more tables.
+The key element in the query is the information that tells the TEMS which agent to invoke. This element is
+called an origin node  and is a unique token that the agent registers with the TEMS when the agent starts
+up.
+The following example requests information for a CICS region on an LPAR:
+SELECT COLUMN1, COLUMN2, COLUMN3, FROM PRODUCT.CICSTABLE,
+WHERE (ORIGINNODE = ‘LPAR.CICSNAME’ )
+The origin node is referred to as a Managed System Name (MSN)  and identifies  one agent monitoring
+one system or subsystem. However, many requests need to target multiple agents monitoring multiple
+systems, and so instead of an origin node, a Managed Systems List (MSL)  is used. An MSL is a list of MSNs,
+or origin nodes.
+The following example requests information using an MSL:
+SELECT COLUMN1, COLUMN2, COLUMN3, FROM PRODUCT.PLEXTABLE,
+WHERE SYSTEM.PARMA=('NODELIST',”OMEGAMON-CICS-LIST”,18)
+© Copyright IBM Corp. 2019, 2025 1
+
+================================================================================
+PAGE 6
+================================================================================
+
+In this example, the OMEGAMON-CICS-LIST  is an MSL that contains one MSN for every CICS region that
+belongs in the same CICSplex.
+Each OMEGAMON product provides an out-of-the-box MSL that is used to contain all discovered systems
+or subsystems that belong to it. In an OMEGAMON single-tenant configuration,  the product-provided
+MSLs are used for data collection, allowing inclusion of all discovered resources. In an OMEGAMON
+multi-tenancy configuration,  for each tenant, you must define  one or more MSLs (one MSL for each
+managed system type ) and include only those systems that belong to that tenant. The user-defined  MSLs
+are then used in the system-generated SQL queries for data collection and limit the scope of collection to
+only those resources that have been included.
+OMEGAMON products that generate queries using the following format are supported in multi-tenancy
+mode:
+SYSTEM.PARMA=('NODELIST'," msl",nn)
+Where msl is the product-provided MSL name and nn is the length of the name in characters.
+Note: A managed systems list  is also referred to as a managed system list  and a managed system group .
+Silent first  workspace
+The OMEGAMON multi-tenancy solution uses a silent workspace (KOBLOGON) as the first workspace. The
+silent first workspace retrieves the multi-tenancy information for the user ID that is logging on, and then
+calls the designated first workspace to display.
+OMEGAMON multi-tenancy user types
+This topic describes the available multi-tenancy user roles and the differences between them.
+In a multi-tenancy environment, there are three types of users: a regular user, a power user and a super
+user. Each user type has a different level of access to resources and features. The regular user and the
+power user have access only to the tenant (customer) to which the user is defined,  whereas the super
+user has access to all tenants in the environment. Additionally, the regular user and the power user have
+limited access to some of the enhanced 3270 user interface features, whereas the super user has access
+to all features. The following list describes access by user type.
+user
+The regular tenant user has access to resources only for the tenant (customer) to which the user
+is defined,  with limited access to some enhanced 3270 user interface features. The following list
+describes the available access for the regular tenant user:
+• Access to data for the customer to which user ID is defined
+• Access to products (product tabs) to which user ID is defined
+Note: The PF9 key, used for lateral navigation between products, is disabled.
+• Access to a subset of menu options
+• All icons are disabled
+• Access to a subset of commands
+• The =panelid  navigation command is disabled
+• The Plex ID (NAV1) field  is read-only
+• The Sys ID (NAV2) field  is unlocked, or is as set by the individual OMEGAMON product
+• The name of the customer is displayed in the footer
+power user
+The power user has access to resources only for the tenant (customer) to which the user is defined,
+with access to more enhanced 3270 user interface features than the regular tenant user. The
+following list describes the available access for the power user:
+• Access to data for the customer to which user ID is defined
+2  OMEGAMON Shared Documentation: Multi-tenancy Guide
+
+================================================================================
+PAGE 7
+================================================================================
+
+• Access to all products for the customer
+Note: The PF9 key, used for lateral navigation between products, is enabled.
+• Access to all menu options
+• Access to all icons
+• Access to all commands
+• The =panelid  navigation command is enabled.
+• The Plex ID (NAV1) field  is read-only
+• The Sys ID (NAV2) field  is unlocked, or is as set by the individual OMEGAMON product
+• The name of the customer is displayed in the footer
+super user
+The super user has access to all resources for all customers and can access all enhanced 3270 user
+interface features. The super user has the same abilities as an OMEGAMON user in an environment
+without multi-tenancy enabled. A super user designation allows the user ID to log on to the enhanced
+3270 user interface address space, running in multi-tenancy mode, and not be restricted by any
+multi-tenancy rules. This capability allows an OMEGAMON system programmer to log on to a multi-
+tenancy address space and access data from all sources, while regular users are restricted to their
+own customer views. The following list describes the access for the super user:
+• Access to data for all customers
+• Access to all products for all customers
+Note: The PF9 key, used for lateral navigation between products, is enabled.
+• Access to all menu options
+• Access to all icons
+• Access to all commands
+• The =panelid  navigation command is enabled.
+• The Plex ID (NAV1) field  is unlocked
+• The Sys ID (NAV2) field  is unlocked, or is as set by the individual OMEGAMON product
+• The name of the HUB to which the user is connected is displayed in the footer
+For more information about some of the enhanced 3270 user interface features that are unique to
+operating in multi-tenancy mode, see “Tenant workspaces” on page 19 .
+OMEGAMON multi-tenancy terminology
+This topic describes terms as they apply to the OMEGAMON multi-tenancy feature.
+customer
+A tenant in an OMEGAMON multi-tenancy configuration.  For each customer, a distinct set of resources
+(defined  with MSLs), users, and groups are defined.  A user for a particular customer can only access
+the resources defined  to that customer. Multiple customers can exist in multi-tenancy mode.
+group
+A tenant definition  that logically associates one or more users with the same logon experience and
+working environment. A group defines  the first workspace and the product tabs to display when a user
+logs on.
+managed system group
+See Managed Systems List .
+Managed Systems List (MSL)
+A defined  set of resources. Specifically,  an MSL is a list of Managed Systems Nodes (MSNs) . The
+MSL is used to control the scope of data collection. Each OMEGAMON product provides an out-of-the-
+box MSL that contains all discovered systems or subsystems that belong to it. In a multi-tenancy
+Overview of OMEGAMON multi-tenancy   3
+
+================================================================================
+PAGE 8
+================================================================================
+
+configuration,  one or more MSLs are defined  for each tenant to limit the scope of collection. Also
+referred to as a managed system list  and a managed system group .
+Managed System Node (MSN)
+A unique token used for agent identification.  An MSN is used in data collection to identify one agent
+monitoring one system or subsystem. Also referred to as an origin node .
+multi-tenancy mode
+A feature in the OMEGAMON enhanced 3270 user interface that allows the monitoring of distinctly
+separate sets of resources.
+managed system type
+In OMEGAMON multi-tenancy, the managed system type is a pre-defined  value used to identify
+the OMEGAMON agent or type of managed system when specifying user-defined  MSLs in customer
+definitions.  For more information, see “Creating tenant definitions”  on page 9 .
+Origin node
+See Managed System Name (MSN) .
+power user
+A designation for a user ID that allows the user access to resources only for the tenant (customer) to
+which the user is defined,  with access to more enhanced 3270 user interface features than the regular
+tenant user, such as access to all menu options, icons and commands.
+super user
+A designation for a user ID that allows the user to log on to the enhanced 3270 user interface address
+space, running in multi-tenancy mode, and not be restricted by any multi-tenancy rules. This setting
+allows an OMEGAMON System Programmer to log on to a multi-tenancy address space and access
+data from all sources while tenants are restricted to their own customer views.
+tenant
+A monitoring environment consisting of a distinct set of resources for data collection. See also
+customer .
+tenant user
+A defined  user in a multi-tenancy environment. The regular tenant user has access to resources only
+for the tenant (customer) to which the user is defined  and has limited access to some enhanced 3270
+user interface features.
+user
+A tenant definition  that establishes the group and customer to which a user ID belongs and indicates
+if the user ID is designated as a power user  or a super user . Unless the user is designated as a super
+user, a user can access only those resources that are assigned to the customer to which the user ID
+belongs.
+4  OMEGAMON Shared Documentation: Multi-tenancy Guide
+
+================================================================================
+PAGE 9
+================================================================================
+
+Installation
+Review information about installing OMEGAMON multi-tenancy support.
+OMEGAMON multi-tenancy support is installed as part of OMNIMON Base V7.5.0. For information about
+installing the framework, see the Program Directory .
+© Copyright IBM Corp. 2019, 2025 5
+
+================================================================================
+PAGE 10
+================================================================================
+
+6  OMEGAMON Shared Documentation: Multi-tenancy Guide
+
+================================================================================
+PAGE 11
+================================================================================
+
+Configuration
+Perform the necessary steps to configure  the OMEGAMON enhanced 3270 user interface to operate in
+multi-tenancy mode.
+About this task
+To configure  the OMEGAMON enhanced 3270 user interface for operation in multi-tenancy mode, you
+must define  information about the tenant and the systems to be managed, and you must enable the
+feature.
+Perform the following procedure for each tenant.
+Procedure
+1.Define  the Managed Systems Lists. See “Defining  a Managed Systems List (MSL)” on page 7 .
+2.Define  the customer (tenant) and the relationships between the customer and the MSLs. The required
+definitions  can be made in PDS members or in RACF. See “Creating tenant definitions”  on page 9 .
+3. Enable multi-tenancy mode. See “Enabling multi-tenancy mode” on page 18 .
+Defining  a Managed Systems List (MSL)
+Define  the MSLs for a tenant.
+The Managed Systems List (MSL) is a list of Managed System Name (MSN) entries (or, origin nodes).
+Each OMEGAMON provides an out-of-the-box MSL that contains all discovered systems or subsystems
+that belong to it. This MSL is all that is needed for an environment consisting of only a single tenant.
+For an environment that has multiple tenants, one or more MSLs must be defined  for each tenant to limit
+the scope of collection to that of the tenant.
+It is recommended that you use the TEP to create your MSLs.
+Notes:
+• A managed systems list  is also referred to as a managed system list  and a managed system group .
+• The TEP Object Group Editor  stores MSL and MSN data in the Hub TEMS to which it is connected. If the
+enhanced 3270 user interface is connected to the same Hub TEMS, it has access to that same stored
+data. Equally true, if the enhanced 3270 user interface Object Editor  stores data into the TEMS, the TEP
+will have access to that same stored data.
+Before you create your MSLs for your multi-tenant implementation, review the following considerations:
+• Naming convention. See “Naming convention” on page 7 .
+• Scope of resources to include in the MSL. See “Scope of resources” on page 8 .
+Naming convention
+When creating managed systems lists, it is important to choose a naming convention that is meaningful.
+Although there are not any requirements or validation for the name, the following suggested format is
+recommended:
+env_OMcode _customer
+Where:
+•env is the environment, such as T for Test, P for Production, or D for Development
+•OMcode  is the OMEGAMON product code, such as C5 for CICS or I5 for IMS
+© Copyright IBM Corp. 2019, 2025 7
+
+================================================================================
+PAGE 12
+================================================================================
+
+•customer  is the customer ID (up to 10 characters)
+Additionally, the use of uppercase letters is recommended.
+For example, T_C5_ACMECORP  would be the MSL for CICS test regions for the ACME Corporation.
+Note: A benefit  of using this naming convention is that in the required Customer definition  (described in
+“Creating tenant definitions”  on page 9 ), if the MSL name ends with ?, then the customer ID will be
+substituted.
+Scope of resources
+Before you create your MSL, plan what managed system nodes to include; for example, you can create an
+MSL containing a single CICS region. One MSL must be created for each managed system type.
+The following conditions apply when creating your MSL:
+• In IBM Z OMEGAMON for CICS, if you want to have a CICSplex per LPAR, you must define  each one.
+• The IBM OMEGAMON for Networks on z/OS agent and the IBM Z OMEGAMON Network Monitor agent
+each require an MSL containing three types of managed systems. Each managed system name will
+include an LPAR name. The three managed systems can be described as follows:
+–AgentID :LPAR :KN3AGENT
+– TCPIP: LPAR
+– VTAM: LPAR
+Procedure
+To create your MSL in TEP, see “Creating an MSL using TEP” on page 8 .
+Creating an MSL using TEP
+Use the Tivoli Enterprise Portal (TEP) to create a managed systems list (MSL) for the tenant.
+Before you begin
+Review the content in “Defining  a Managed Systems List (MSL)” on page 7 .
+About this task
+Use the Object Group Editor  in the Tivoli Enterprise Portal (TEP) to create one or more MSLs for each
+tenant. One MSL must be created for each managed system type.
+Perform the following steps for each MSL to create.
+Notes:
+• A managed systems list  is referred to as a managed system group  in the TEP.
+• For more information about using the Object Group Editor , see the IBM Tivoli Monitoring: Tivoli
+Enterprise Portal User's Guide .
+Procedure
+1. Click the Object Group Editor  icon in the Tivoli Enterprise Portal.
+2. Under Groups , if the Managed system  node is collapsed, expand it.
+3. Click one of the available managed system types, then click Create new group .
+4. Type a descriptive name for the managed system group and click OK.
+The new managed system group is displayed in the managed system folder.
+5. Select a managed system from the Available Managed Systems  list and move it to the Assigned
+list. You can select multiple managed systems by holding down Ctrl while clicking each managed
+8  OMEGAMON Shared Documentation: Multi-tenancy Guide
+
+================================================================================
+PAGE 13
+================================================================================
+
+system. You can also, after selecting a managed system, use Shift+click to select all managed systems
+between this selection and the first selection.
+6. Save your changes and either keep the editor open with Apply  or exit with OK. The managed system
+group is now available.
+What to do next
+Create customer, group, and user definitions  for the tenant. See “Creating tenant definitions”  on page
+9.
+Creating tenant definitions
+Create the customer, group, and user definitions  for an OMEGAMON multi-tenancy environment.
+About this task
+For each tenant, you must define  the customer and the relationships between the customer and the MSLs.
+This process requires the definition  of the following components:
+•Customer.  A customer definition  contains a customer ID (up to 10 characters), a descriptive customer
+name (up to 50 characters), and the list of MSLs for the customer. Each managed system type requires a
+unique MSL. One customer definition  is created for each tenant.
+•Group.  A group definition  defines  the group to which a user will belong. For each group, you also specify
+the first workspace to display at logon and the OMEGAMON tabs to display in the workspace. Multiple
+groups can be defined  and can be used by multiple tenants.
+•User.  A user definition  specifies  information for an individual z/OS TSO user ID. This information
+includes the group and the customer to which the user belongs; a user can belong to one group and one
+customer only. A user can also be defined  as a power user  or a super user . The differences between the
+multi-tenancy user types are as follows:
+– A regular tenant user has access to resources only for the tenant (customer) to which the user is
+defined  and has limited access to some enhanced 3270 user interface features.
+– A power user  has access to resources only for the tenant (customer) to which the user is defined,  with
+access to more enhanced 3270 user interface features than the regular tenant user, such as access to
+all menu options, icons and commands.
+– A super user  has access to all resources for all customers and can access all enhanced 3270 user
+interface features.
+For more information, see “OMEGAMON multi-tenancy user types” on page 2 .
+You can create the tenant definitions  in PDS members or in RACF, which can provide greater security.
+Because the RACF implementation typically requires the involvement of your RACF administrator, it is
+recommended that you test your tenant definitions  using PDS members and then, when satisfied,  transfer
+the definitions  to RACF.
+Procedure
+1. Use one of the following procedures to create your tenant definitions:
+• “Creating tenant definitions  in PDS members” on page 10
+• “Creating tenant definitions  in RACF” on page 12
+2. Indicate if the tenant definitions  are to be used in the PDS members or in RACF. See “Setting the
+location of the tenant definitions”  on page 16 .
+Configuration   9
+
+================================================================================
+PAGE 14
+================================================================================
+
+Creating tenant definitions  in PDS members
+Define  the customer and the relationships between the customer and the MSLs using PDS members.
+About this task
+For each tenant, you must define  the customer and the relationships between the customer and the MSLs.
+This process requires the definition  of the following components: customer, group, users. Each of these
+components is defined  in a PDS member. By default, the PDS members are located in the UKOBDATF  data
+set that is allocated to the enhanced 3270 user interface address space (allocated to the RKOBPROF  DD
+name). Template members are provided in data set RKOBDATF  and must be copied to data set UKOBDATF
+for customization.
+Note: You can change the location of the PDS members using override embed member
+MULTI_TENANCY_DDNAME .
+The following list describes the definitions  to be made.
+Note: The definitions  described in this topic can also be made in RACF for greater security. For more
+information, see “Creating tenant definitions  in RACF” on page 12 .
+•Customer . Customers definitions  are in member KOBCUST . Each customer entry defines  the customer
+ID, title, and associated MSLs for the customer. The following example shows the format for the
+customer definition:
+CUSTOMER: customerID ,
+CUSTNAME:" customerTitle ",
+msType ="msl",
+msType ="msl",
+msType ="msl"
+Where:
+–customerID  is the customer ID, which can be up to 10 characters.
+–customerTitle  is the unique customer descriptive title, which can be up to 50 characters.
+–msType  is the managed system type. A separate definition  is made for each type. Valid values: ZOS ,
+CICS , IMS , DB2 , CTG , MQ, QSG , IIB , STOR , MFN , TCP , VTAM , MFAD , JAVA .
+Note: With APAR OA59694, managed system type MFN  has been replaced with the following
+managed system types for IBM OMEGAMON for Networks for z/OS: TCP , VTAM , and MFAD
+(Administration). It is recommended that you use TCP , VTAM , and MFAD  instead of MFN .
+–msl is the name of the managed system list (group) for the respective managed system type. A
+unique MSL must be specified  for each managed system type. If the MSL name ends with ?, then
+the customer ID will be substituted. See “Naming convention” on page 7  for the recommended MSL
+name format.
+The following example shows a customer definition.  For each MSL name ending with ?, the ? is replaced
+by ACMECORP . For example, CICS="T_C5_?"  is converted to CICS="T_C5_ACMECORP" .
+CUSTOMER:ACMECORP,
+CUSTNAME:"UNIQUE CUSTOMER TITLE",
+ZOS="T_M5_ACMECORP",
+CICS="T_C5_?",
+IMS="T_I5_ACMECORP"
+DB2="T_D5_?",
+CTG="T_GW_?",
+MQ="T_MQ_ACMECORP",
+QSG="T_QSG_ACMECORP",
+IIB="T_IIB_ACMECORP",
+STOR="T_S3_?",
+MFN="T_N3_ACMECORP",
+TCP="T_N3_TCP_ACMECORP"
+VTAM="T_N3_VTAM_ACMECORP"
+MFAD="T_N3_ADMIN_ACMECORP"
+JAVA="T_JJ_?"
+10  OMEGAMON Shared Documentation: Multi-tenancy Guide
+
+================================================================================
+PAGE 15
+================================================================================
+
+•Group.  Group definitions  are in member KOBGROUP . This member defines  the groups to which a user
+will belong. In each group entry, you also specify the first workspace to be displayed at logon and the
+OMEGAMON tabs to be displayed in the workspace for the group. The following example shows the
+format for a group definition:
+GROUP: group ,FIRSTWS= workspace ,
+SHOWEVT= n,SHOWZOS= n,SHOWCICS= n,SHOWCTG= n,SHOWIMS= n,
+SHOWDB2= n,SHOWMQ= n,SHOWIIB= n,SHOWMFN= n,SHOWSTOR= n,SHOWJAVA= n
+Where:
+–group  is the group name, which can be up to 10 characters.
+–workspace  is the workspace to display at logon, which is an 8-character panel ID.
+–n specifies  whether the respective tab is displayed in the first workspace. Valid values are Y and N.
+The variables and corresponding tabs are as follows:
+Option Tab
+SHOWEVT Events
+Note: Multi-tenancy mode is not supported for the Events tab.
+The user will see all available resources and will not be restricted
+to only those resources in the user-defined  MSLs for the tenant.
+SHOWZOS z/OS
+SHOWCICS CICS
+SHOWCTG C/TG
+SHOWIMS IMS
+SHOWDB2 DB2
+SHOWMQ MQ
+Note: The MQ tab displays the queue-sharing group (QSG)
+information. To include QSG information, you must define  an MSL
+for the QSG managed system type for the customer.
+SHOWIIB n/a
+Note: There is not a corresponding tab for the Integration Bus
+(IIB) agent. To view IIB information, use the Integration Bus
+option on the Navigate  menu.
+SHOWMFN MFN  (Mainframe Networks)
+SHOWSTOR STOR  (Storage)
+SHOWJAVA JVM
+The following example shows a group definition.
+GROUP:OMEGCICS,FIRSTWS=KOBSCICS,
+SHOWEVT=N,SHOWZOS=Y,SHOWCICS=Y,SHOWCTG=Y,SHOWIMS=N,
+SHOWDB2=N,SHOWMQ=Y,SHOWIIB=Y,SHOWMFN=N,SHOWSTOR=N,SHOWJAVA=Y
+•User.  User definitions  are in member KOBUSER . This member defines  information about individual user
+IDs. A user can also be defined  as a power user  or a super user .
+Note: For more information, see “OMEGAMON multi-tenancy user types” on page 2 .
+The following example shows the format for the definition  of a user:
+USERID: user  GROUP: group  POWER:Y|N SUPER:Y|N CUSTOMER= customerID
+Configuration   11
+
+================================================================================
+PAGE 16
+================================================================================
+
+Where:
+–user  is the z/OS TSO user ID, which can be up to 8 characters. A trailing asterisk wildcard is
+supported (for example, TD* ).
+–group  is the associated group name, which can be up to 10 characters.
+–customerID  is the associated customer ID, which can be up to 10 characters. This parameter is
+omitted for super users.
+The following example shows definitions  for the different types of users:
+USERID:TSUSERA GROUP:OMEGALL  SUPER:Y
+USERID:TSUSERB GROUP:OMEGCICS POWER:Y  CUSTOMER=ACMECORP
+USERID:TSUSERC GROUP:OMEGCICS CUSTOMER=ACMECORP
+USERID:TD*     GROUP:OMEGCICS CUSTOMER=ACMECORP
+Use the following procedure to create the customer, group and user definitions  in PDS members.
+Procedure
+1. Locate and copy the KOBCUST , KOBUSER  and KOBGROUP  members from the RKOBDATF  data set to the
+UKOBDATF  data set.
+2. Edit the new KOBCUST , KOBGROUP , and KOBUSER  members in the UKOBDATF  data set to define
+information about the customer, groups and users. Use a file editor such as the ISPF editor to do this.
+For details about the definitions,  see About this task .
+What to do next
+Because tenant definitions  can exist in either PDS members or an external security system, you must
+indicate the location of the tenant definitions  that you want to use. For more information, see “Setting the
+location of the tenant definitions”  on page 16 .
+Creating tenant definitions  in RACF
+Secure your OMEGAMON enhanced 3270 user interface multi-tenancy environment using RACF. This
+topic describes the profiles  that must be created.
+Before you begin
+Because of the authority that is required, some of the steps in this task must be performed by the RACF
+administrator. It is recommended that you test your tenant definitions  using PDS members and then,
+when satisfied,  transfer the definitions  to RACF.
+Note: The definitions  described in this topic can also be made in PDS members. For more information, see
+“Creating tenant definitions  in PDS members” on page 10 .
+Additionally, if RACF is used, the OMEGAMON enhanced 3270 user interface started task needs to be
+authorized to issue RACROUTE EXTRACT requests for CSDATA fields  for any user ID that logs in to the
+enhanced 3270 user interface.
+About this task
+To secure your multi-tenancy environment using RACF, you must create profiles  for the tenant. You create
+the customer, group, and user definitions  for the tenant in RACF using the following profiles:
+• To create customer and group definitions,  use RACF general resource profiles  in the following naming
+patterns, respectively:
+KOBUI.MULTI.CUST. customerID
+KOBUI.MULTI.GROUP. group
+12  OMEGAMON Shared Documentation: Multi-tenancy Guide
+
+================================================================================
+PAGE 17
+================================================================================
+
+You must create a resource for each customer and group within the security class specified  in
+parameter RTE_SECURITY_CLASS .
+Customer and group details are defined  by setting parameters in the installation data field  and, if
+additional space is needed, in the application data field.  A parameter and its value must be defined
+entirely in either field;  and, if a parameter is specified  in both places, the definition  in the application
+data field  is used.
+Note: Installation data (INSTDATA) and application data (APPLDATA) are limited to 255 characters
+each.
+• To create user definitions,  use RACF user profiles.
+The following list describes the definitions:
+•Customer.  A resource is created for each customer. The customer ID is defined  as a resource using the
+naming pattern KOBUI.MULTI.CUST. customerID . The customer details are defined  as installation
+data (and, if additional space is needed, application data) for the resource. The following example
+shows a customer definition:
+CLASS      NAME
+-----      ----
+class       KOBUI.MULTI.CUST. customerID
+LEVEL  OWNER      UNIVERSAL ACCESS  YOUR ACCESS  WARNING
+-----  --------   ----------------  -----------  -------
+ 00    ownerid          NONE               NONE    NO
+INSTALLATION DATA
+-----------------
+msType ="msl" CUSTNAME=" customerTitle "
+APPLICATION DATA
+----------------
+NONE
+AUDITING
+--------
+FAILURES(READ)
+NOTIFY
+------
+NO USER TO BE NOTIFIED
+Where:
+–class  is the name of the RACF security class specified  in parameter RTE_SECURITY_CLASS .
+–customerID  is the customer ID.
+–customerTitle  is the unique customer descriptive title, which can be up to 50 characters.
+Tip: If the entire customer name cannot be specified  in the installation data due to the 255-character
+limit, it can be specified  in the application data, as follows:
+INSTALLATION DATA
+-----------------
+msType ="msl" 
+APPLICATION DATA
+----------------
+CUSTNAME=" customerTitle "
+–msType  is the managed system type. A separate definition  is made for each type. Valid values: ZOS ,
+CICS , IMS , DB2 , CTG , MQ, QSG , IIB , STOR , MFN , TCP , VTAM , MFAD , JAVA .
+Note: With APAR OA59694, managed system type MFN  has been replaced with the following
+managed system types for IBM OMEGAMON for Networks for z/OS: TCP , VTAM , and MFAD
+(Administration). It is recommended that you use TCP , VTAM , and MFAD  instead of MFN .
+–msl is the name of the managed system list (group) for the respective managed system type. A
+unique MSL must be specified  for each managed system type. If the MSL name ends with ?, then
+Configuration   13
+
+================================================================================
+PAGE 18
+================================================================================
+
+the customer ID will be substituted. See “Naming convention” on page 7  for the recommended MSL
+name format.
+•Group.  A resource is created for each group. The group name is defined  as a resource using the
+naming pattern KOBUI.MULTI.GROUP. group . The group details are defined  as installation data (and,
+if additional space is needed, application data) for the resource. The following example shows a group
+definition:
+CLASS      NAME
+-----      ----
+class       KOBUI.MULTI.GROUP. group
+LEVEL  OWNER      UNIVERSAL ACCESS  YOUR ACCESS  WARNING
+-----  --------   ----------------  -----------  -------
+ 00    ownerid          READ               READ    YES
+INSTALLATION DATA
+-----------------
+FIRSTWS= workspace ,SHOWEVT= n,SHOWZOS= n,SHOWCICS= n,SHOWCTG= n,SHOWIMS= n,SHOWDB2= n,
+SHOWMQ= n,SHOWIIB= n,SHOWMFN= n,SHOWSTOR= n,SHOWJAVA= n
+APPLICATION DATA
+----------------
+NONE
+AUDITING
+--------
+FAILURES(READ)
+NOTIFY
+------
+NO USER TO BE NOTIFIED
+Where:
+–class  is the name of the RACF security class specified  in parameter RTE_SECURITY_CLASS .
+–group  is the group name.
+–workspace  is the workspace to display at logon, which is an 8-character panel ID.
+–n specifies  whether the respective tab is displayed in the first workspace. Valid values are Y and N.
+The variables and corresponding tabs are as follows:
+Option Tab
+SHOWEVT Events
+Note: Multi-tenancy mode is not supported for the Events tab.
+The user will see all available resources and will not be restricted
+to only those resources in the user-defined  MSLs for the tenant.
+SHOWZOS z/OS
+SHOWCICS CICS
+SHOWCTG C/TG
+SHOWIMS IMS
+SHOWDB2 DB2
+SHOWMQ MQ
+Note: The MQ tab displays the queue-sharing group (QSG)
+information. To include QSG information, you must define  an MSL
+for the QSG managed system type for the customer.
+14  OMEGAMON Shared Documentation: Multi-tenancy Guide
+
+================================================================================
+PAGE 19
+================================================================================
+
+Option Tab
+SHOWIIB n/a
+Note: There is not a corresponding tab for the Integration Bus
+(IIB) agent. To view IIB information, use the Integration Bus
+option on the Navigate  menu.
+SHOWMFN MFN  (Mainframe Networks)
+SHOWSTOR STOR  (Storage)
+SHOWJAVA JVM
+•Users.  Definitions  for user IDs are contained within RACF custom data fields,  which are contained in a
+CSDATA segment. For each user ID, the following RACF CSDATA fields  are used:
+– OMGROUP. This field  has a maximum length of 10 and typically contains an 8-character value like
+OMEGCICS.
+– OMPOWER. This field  has a maximum length of 8. Valid values are YES  and NO.
+– OMSUPER. This field  has a maximum length of 8. Valid values are YES  and NO.
+– OMCUST. This field  has a maximum length of 10 and typically contains a 6 to 8-character value like
+CUSTID.
+The following example shows the CSDATA fields  for a user:
+SECURITY-LEVEL=NONE SPECIFIED
+CATEGORY-AUTHORIZATION
+ NONE SPECIFIED
+SECURITY-LABEL=NONE SPECIFIED
+CSDATA INFORMATION
+------------------
+OMEG GROUP group
+OMEG POWER Y|N
+OMEG SUPER Y|N
+OMEG CUSTOMER customerID
+Where:
+–group  is the associated group name, which can be up to 10 characters.
+–customerID  is the associated customer ID, which can be up to 10 characters. This parameter is
+omitted for super users.
+For more information about CSDATA fields,  see the z/OS Security Server RACF Security Administrator's
+Guide .
+Note: To display, add, or modify information in the CSDATA segment, you must have the appropriate
+authorization. These tasks are typically performed by the RACF administrator. Additionally, the
+OMEGAMON started task needs to be authorized to issue RACROUTE EXTRACT requests for CSDATA
+fields  for any user ID that logs in to the enhanced 3270 user interface.
+Use the following procedure to create the customer, group and user definitions  in RACF. Refer to the z/OS
+Security Server RACF  documentation for details.
+Procedure
+1. Create your customer definitions  using RACF General Resource Profiles  (Option 2 on the RACF -
+Services Option Menu).
+2. Create your group definitions  using RACF General Resource Profiles  (Option 2 on the RACF - Services
+Option Menu).
+3. Create your user definitions  using RACF User Profiles  (Option 4 on the RACF - Services Option Menu).
+Configuration   15
+
+================================================================================
+PAGE 20
+================================================================================
+
+4. Authorize the OMEGAMON started task to issue RACROUTE EXTRACT requests for CSDATA fields  for
+any user ID that logs in to the enhanced 3270 user interface.
+What to do next
+Because tenant definitions  can exist in either PDS members or an external security system, you must
+indicate the location of the tenant definitions  that you want to use. For more information, see “Setting the
+location of the tenant definitions”  on page 16 .
+Setting the location of the tenant definitions
+Set the location of the tenant definitions.
+Before you begin
+Setting the location of the tenant definitions  requires the use of override embed members. For more
+information about using override embed members, see the following topics:
+• Using Configuration  Manager: Using override embed members
+• Using PARMGEN: Override embed members , Customizing the override embed members
+About this task
+The customer, group, and user definitions  for the tenant can exist in either PDS members or an external
+security system, such as RACF. It is recommended that you test your tenant definitions  using PDS
+members and then, when satisfied,  transfer the definitions  to an external security system.
+You control the location of the tenant definitions  to use with the following override embed parameters:
+MULTI_TENANCY_DEFS
+Specifies  the location of the tenant definitions  to use. Valid values are as follows:
+PDS
+(Default) Definitions  are in PDS members located in the data set specified  in the DD statement
+named in the MULTI_TENANCY_DDNAME  parameter.
+SAF
+Definitions  are made using the System Authorization Facility (SAF) interface for use with an
+external security system, such as RACF.
+MULTI_TENANCY_DDNAME
+Specifies  the DD name of the data set containing the tenant definitions  when defined  in PDS
+members. The default value is RKOBPROF , which uses the UKOBDATF  data set.
+These parameters are defined  in override embed member KOB$PENV . Following a standard override
+embed procedure places the parameters into member RKANPARU(KOBENV)  for Configuration  Manager or
+WCONFIG(KOBENV)  for PARMGEN.
+Use the following steps to set the location of the tenant definitions  to use.
+Procedure
+• Using Configuration  Manager:
+1. Locate your embeds data set. If you do not have an embeds data set, you must enable override
+embed members for your runtime environment by running a CREATE  action with KFJ_USE_EMBEDS
+set to Y. For more information, see Enable override embed members for an existing RTE .
+2. In the override embed member KOB$PENV  in the embeds data set, specify the location of the
+tenant definitions  as follows:
+– To use tenant definitions  in PDS members, include the following statement:
+MULTI_TENANCY_DEFS=PDS
+16  OMEGAMON Shared Documentation: Multi-tenancy Guide
+
+================================================================================
+PAGE 21
+================================================================================
+
+You can also use a DD name other than the default value of RKOBPROF by including the following
+statement:
+MULTI_TENANCY_DDNAME=< ddname >
+– To use tenant definitions  in an external security system, such as RACF, include the following
+statement:
+MULTI_TENANCY_DEFS=SAF
+3. Run the GENERATE  action.
+• Using PARMGEN:
+a) Update the override embed member KOB$PENV , as follows:
+a. From the Workflow - Primary Option Menu , select option 2, Customize PARMGEN
+configuration  profiles .
+The Customize PARMGEN Configuration  Profile  Members  (KCIP@PG6) panel is displayed.
+b. Select WCONFIG .
+c. Select and edit the KOB$PENV  member.
+d. Specify the location of the tenant definitions,  as follows:
+To use tenant definitions  in PDS members, include the following statement:
+MULTI_TENANCY_DEFS=PDS
+You can also use a DD name other than the default value of RKOBPROF  for the location of the
+PDS members by including the following statement:
+MULTI_TENANCY_DDNAME=< ddname >
+To use tenant definitions  in an external security system, such as RACF, include the following
+statement:
+MULTI_TENANCY_DEFS=SAF
+e. Save the changes and return to the Workflow - Primary Options Menu  panel.
+b) Regenerate the runtime members and jobs, as follows:
+a. Select Create the RTE members and jobs .
+The $PARSE/$PARSESV: Create the RTE Members and Jobs  (KCIP@PR1) panel is displayed.
+b. Select option 1 to submit the $PARSE  job (or the $PARSESV  job, if variables are enabled).
+c. Return to the Workflow - Primary Options Menu  panel.
+c) Copy the runtime members from the work libraries to the production libraries, as follows:
+a. Select Submit batch jobs to complete PARMGEN setup  from the menu.
+The Submit Batch Jobs To Complete PARMGEN Setup  (KCIP@SUB) panel is displayed.
+b. Optional: Select option 11 and submit the KCIJPCPR  job to back up the production libraries.
+c. Select option 12 and submit the KCIJPW2R  job (or the KCIJPW1R  job) to copy the work libraries
+to the production libraries.
+Configuration   17
+
+================================================================================
+PAGE 22
+================================================================================
+
+Enabling multi-tenancy mode
+Enable multi-tenancy mode in the enhanced 3270 user interface.
+About this task
+To operate the enhanced 3270 user interface in multi-tenancy mode, you must enable the feature using
+the KOB_MT_ENABLE  parameter. By setting the KOB_MT_ENABLE  parameter to Y, the MULTI  parameter is
+changed from the default value of N to Y in the job step of the started task JCL for the enhanced 3270 user
+interface, as shown in the following example:
+//*
+//E3270UI EXEC PGM=KOBGATW0,
+//          REGION=&RGN,TIME=&TIM,MEMLIMIT=&MEMLIM,
+//          PARM=('MODE=&MODE,APPL=&APPL,FOLD=&FOLD,UMAX=&UMAX',
+//          'TIMEOUT=&TIMEOUT',
+//          'MULTI=Y',
+//          'PROD=&PROD,FSCR=&FSCR,0M=&0M')
+After you start or restart the address space, the following message in the JES system log indicates that
+multi-tenancy mode is enabled:
+OMV020I e3270UI is running in Multi-Tenancy Mode
+Use the following procedure to enable multi-tenancy mode in the enhanced 3270 user interface.
+Procedure
+1. Perform the following steps using either of the following methods:
+• Using PARMGEN:
+a. Set parameter KOB_MT_ENABLE  to Y.
+b. Run $PARSE.
+• Using Configuration  Manager:
+a. Add parameter KOB_MT_ENABLE  set to Y to the RTEDEF(KOB$PARM)  or RTEDEF(KOB$ lpar )
+member. (Create the member if it is not present.)
+b. Run the GENERATE  action.
+2. Refresh your PROCLIB entries.
+3. Start or restart the address space. When the enhanced 3270 user interface address space is up, verify
+that the following message appears in the JES system log:
+OMV020I  e3270UI is running in Multi-Tenancy Mode
+What to do next
+Log on to the OMEGAMON enhanced 3270 user interface, running in multi-tenancy mode. See “Working in
+multi-tenancy mode” on page 19 .
+18  OMEGAMON Shared Documentation: Multi-tenancy Guide
+
+================================================================================
+PAGE 23
+================================================================================
+
+Working in multi-tenancy mode
+Operate your enhanced 3270 user interface in multi-tenancy mode.
+After you have completed the necessary configuration  steps to operate in multi-tenancy mode, log on to
+your enhanced 3270 user interface.
+Note: If you have issues when logging on, see “Troubleshooting” on page 21 .
+Tenant workspaces
+Review characteristics of the enhanced 3270 user interface that are unique to operating in multi-tenancy
+mode.
+The following list describes characteristics of the workspace that are unique to operating in multi-tenancy
+mode:
+•Menus.  The workspace action bar provides a set of menus: File, Edit, View, Tools Navigate, and Help.
+For a regular user operating in multi-tenancy mode, only a subset of the menu options is enabled. All
+options are enabled for users defined  as power users or super users.
+•Commands.  Regular tenant users have access to only a subset of commands. The =panelid
+command, which is used for out-of-context navigation, is not functional for regular tenant users. All
+commands are available to power users and super users.
+•Plex ID, Sys ID.  The following characteristics apply for regular tenant users and power users:
+– The Plex ID (NAV1) field  is read-only. You cannot switch to a different system outside the scope of
+your multi-tenancy definition.  Instead, you must go back to the home workspace (PF3 or the HOME
+command) to select a different plex.
+– The Sys ID (NAV2) field  is unlocked, or is as set by the individual OMEGAMON product. Many
+OMEGAMON products use validation of the Plex ID and Sys ID values together to ensure that an
+overwritten Sys ID value is within the scope of the Plex ID value. This validation is a registry lookup,
+and if not found an error message is displayed explaining that the combination of the Plex ID value
+(locked or not) and the Sys ID value is invalid.
+These restrictions do not apply for users defined  as super users.
+•Icons.  For regular tenant users, icons are disabled. All icons are available to power users and super
+users.
+•Tabs.  For regular tenant users, only those tabs that have been designated for inclusion are displayed
+in the workspace. This setting is made in the group definition,  which is described in “Creating tenant
+definitions”  on page 9 .
+•Footer.  For regular tenant users and power users, the name of the customer associated with the
+logged-on user is displayed in the minimize bar. This value is set in the customer definition,  which is
+described in “Creating tenant definitions”  on page 9 . For super users, the name of the HUB to which the
+user is connected is displayed.
+The following figure  highlights items described in the list:
+© Copyright IBM Corp. 2019, 2025 19
+
+================================================================================
+PAGE 24
+================================================================================
+
+Figure 1. Workspace in multi-tenancy mode
+20  OMEGAMON Shared Documentation: Multi-tenancy Guide
+
+================================================================================
+PAGE 25
+================================================================================
+
+Troubleshooting
+The troubleshooting section provides problem determination and resolution for the issues that are most
+commonly encountered with the OMEGAMON multi-tenancy feature.
+First workspace does not load
+When you log on in multi-tenancy mode, the first workspace does not load.
+Symptom
+The following error message is displayed:
+                      First Workspace Error
+The Initial workspace KOBLOGON is invalid. It is marked as a silent
+workspace, but it did not set the ZDESTID variable. All silent
+workspaces must set ZDESTID to enable forward navigation.
+You should alter KOBLOGON to include the following statement:
+SET ZDESTID=panelid
+where panelid is your desired displayable first workspace.
+Explanation
+The OMEGAMON multi-tenancy solution uses a silent workspace, KOBLOGON, as the first workspace.
+When you log on in multi-tenancy mode, the KOBLOGON workspace is invoked. This workspace retrieves
+multi-tenancy-related information for the user ID that is logging on, and then calls the first workspace to
+display, as defined  for the group to which the user belongs.
+In the silent KOBLOGON workspace, the first workspace to display is specified  in the ZDESTID parameter,
+as shown in the following figure:
+/********************************************************************/
+/*          NAVIGATE FORWARD TO FIRST WORKSPACE                     */
+/********************************************************************/
+<SUBPANEL>
+<EPILOG>
+SET ZDESTID =&FIRSTWS
+<EPILOGEND>
+<SUBPANELEND>
+The ZDESTID parameter by default should be set to the value in the FIRSTWS variable.
+The FIRSTWS variable is defined  in the group definition,  which is shown in the following example:
+GROUP: group ,FIRSTWS =workspace ,
+SHOWEVT= value ,SHOWZOS= value ,SHOWCICS= value ,SHOWCTG= value ,SHOWIMS= value ,
+SHOWDB2= value ,SHOWMQ= value ,SHOWIIB= value ,SHOWMFN= value ,SHOWSTOR= value ,SHOWJAVA= value
+Procedure
+1. In the KOBLOGON workspace definition,  check that the ZDESTID variable is defined  correctly.
+2. In the group definition  in the KOBGROUP member or in RACF, as appropriate for your setup, check that
+the FIRSTWS variable is set correctly.
+© Copyright IBM Corp. 2019, 2025 21
+
+================================================================================
+PAGE 26
+================================================================================
+
+No data condition
+When you log on in multi-tenancy mode, the workspace loads but does not display any data.
+Symptom
+Multi-tenancy mode has been configured  for the OMEGAMON enhanced 3270 user interface. The
+enhanced 3270 user interface address space has been started and you are able to log on, but your
+enhanced 3270 user interface is displaying an empty workspace.
+Explanation
+As described in “OMEGAMON multi-tenancy concepts and architecture” on page 1 , in a single-tenant
+configuration,  product-provided MSLs are used in the system-generated SQL queries for data collection
+while in a multi-tenancy configuration,  user-defined  MSLs are used, limiting the scope of collection to only
+those resources assigned to the tenant. If the user-defined  MSLs are not set up correctly, it is possible
+that unexpected or no results will display.
+To resolve the problem, you can analyze the system-generated SQL using trace. The following examples
+show how the queries appear in trace for single and multi-tenant configurations.
+Single-tenant configuration
+In a single-tenant configuration,  a product-provided MSL name is used in the system-generated SQL
+query. The following example is of a standard trace of the enhanced 3270 user interface in a single-tenant
+configuration.  The user is logging on to the CICS first workspace KOBSCICS. This example shows a typical
+workspace query that displays the CICS plexes defined  to OMEGAMON:
+KOBUIFD1I SQL1 Query Length : 00284
+..SELECT CICSPLEX, NREGIONS, TRANRATE, CPUUTIL, AN+
+YSOS, CBUFFW, CSTRINGW, ENQWAIT, IORATE, PAGERATE,+
+ STGVIOL, AIDS, ICES, HIMAXTP, HIMAXTR, ALLACB, WP+
+ERFINDX, WSERVCLAS, SOSREGION, ORIGINNODE  FROM OM+
+CICS.KCPPLX  WHERE SYSTEM.PARMA('NODELIST','*IBM_C+
+ICSplex',13)  ORDER BY CICSPLEX ASC
+In this example, the query specifies  a SYSTEM.PARMA  value of NODELIST  and "*IBM_CICSplex" .
+"*IBM_CICSplex"  is the product-provided MSL for the OMEGAMON for CICS product and will retrieve
+data from all Managed System Nodes (MSNs) defined  within that MSL.
+Multi-tenancy configuration
+In multi-tenancy mode, the user-defined  MSL name is substituted into the system-generated query. The
+substitution is reflected in the trace, as shown in the following standard trace excerpt:
+============= MULTI-TENANCY MODIFY SQL ============
+SYSTEM.PARMA('NODELIST','*IBM_CICSplex',13)  ORDER+
+SYSTEM.PARMA('NODELIST','&CICSMSL',nn)       ORDER+
+SYSTEM.PARMA('NODELIST','T_C5_TENANT_MSL',nn)     +
+SYSTEM.PARMA('NODELIST','T_C5_TENANT_MSL',15)     +
+===================================================
+---------------------------------------------------
+KOBUIGD1I SQL1 Query Length : 00291
+SELECT CICSPLEX, NREGIONS, TRANRATE, CPUUTIL, ANYS+
+OS, CBUFFW, CSTRINGW, ENQWAIT, IORATE, PAGERATE, S+
+TGVIOL, AIDS, ICES, HIMAXTP, HIMAXTR, ALLACB, WPER+
+FINDX, WSERVCLAS, SOSREGION, ORIGINNODE  FROM OMCI+
+CS.KCPPLX  WHERE SYSTEM.PARMA('NODELIST','T_C5_TEN+
+ANT_MSL',15        ORDER BY CICSPLEX ASC <ENDSQL><+
+                                                   
+In this example, the multi-tenant customer was defined  as having a CICS MSL of "T_C5_TENANT_MSL" .
+The trace shows the step-by-step substitution process and the final  SQL that will be sent to the TEMS.
+22  OMEGAMON Shared Documentation: Multi-tenancy Guide
+
+================================================================================
+PAGE 27
+================================================================================
+
+Note: Only the OMEGAMON products that generate queries that use the following format are supported in
+multi-tenancy mode:
+SYSTEM.PARMA=('NODELIST'," msl",nn)
+Where msl is the product-provided MSL name and nn is the length of the name in characters.
+Procedure
+1. Initiate a trace.
+2. Locate the following text: MULTI-TENANCY MODIFY SQL
+3. Examine the details of the MSL substitution process and correct any errors.
+Troubleshooting   23
+
+================================================================================
+PAGE 28
+================================================================================
+
+24  OMEGAMON Shared Documentation: Multi-tenancy Guide
+
+================================================================================
+PAGE 29
+================================================================================
+
+Notices
+This information was developed for products and services offered in the U.S.A. IBM ® may not offer the
+products, services, or features discussed in this document in other countries. Consult your local IBM
+representative for information on the products and services currently available in your area. Any reference
+to an IBM product, program, or service is not intended to state or imply that only that IBM product,
+program, or service may be used. Any functionally equivalent product, program, or service that does not
+infringe any IBM intellectual property right may be used instead. However, it is the user's responsibility to
+evaluate and verify the operation of any non-IBM product, program, or service.
+IBM may have patents or pending patent applications covering subject matter described in this
+document. The furnishing of this document does not give you any license to these patents. You can
+send license inquiries, in writing, to:
+IBM Director of Licensing
+IBM Corporation
+North Castle Drive
+Armonk, NY 10504-1785 U.S.A.
+For license inquiries regarding double-byte (DBCS) information, contact the IBM Intellectual Property
+Department in your country or send inquiries, in writing, to:
+Intellectual Property Licensing
+Legal and Intellectual Property Law
+IBM Japan, Ltd.
+19-21, Nihonbashi-Hakozakicho, Chuo-ku
+Tokyo 103-8510, Japan
+The following paragraph does not apply to the United Kingdom or any other country where such
+provisions are inconsistent with local law :
+INTERNATIONAL BUSINESS MACHINES CORPORATION PROVIDES THIS PUBLICATION "AS IS"
+WITHOUT WARRANTY OF ANY KIND, EITHER EXPRESS OR IMPLIED, INCLUDING, BUT NOT LIMITED
+TO, THE IMPLIED WARRANTIES OF NON-INFRINGEMENT, MERCHANTABILITY OR FITNESS FOR A
+PARTICULAR PURPOSE.
+Some states do not allow disclaimer of express or implied warranties in certain transactions, therefore,
+this statement might not apply to you.
+This information could include technical inaccuracies or typographical errors. Changes are periodically
+made to the information herein; these changes will be incorporated in new editions of the publication.
+IBM may make improvements and/or changes in the product(s) and/or the program(s) described in this
+publication at any time without notice.
+Any references in this information to non-IBM websites are provided for convenience only and do not in
+any manner serve as an endorsement of those websites. The materials at those websites are not part of
+the materials for this IBM product and use of those websites is at your own risk.
+IBM may use or distribute any of the information you supply in any way it believes appropriate without
+incurring any obligation to you.
+Licensees of this program who wish to have information about it for the purpose of enabling: (i) the
+exchange of information between independently created programs and other programs (including this
+one) and (ii) the mutual use of the information which has been exchanged, should contact:
+IBM Corporation
+2Z4A/101
+11400 Burnet Road
+Austin, TX  78758     U.S.A.
+© Copyright IBM Corp. 2019, 2025 25
+
+================================================================================
+PAGE 30
+================================================================================
+
+Such information may be available, subject to appropriate terms and conditions, including in some cases
+payment of a fee.
+The licensed program described in this document and all licensed material available for it are provided by
+IBM under terms of the IBM Customer Agreement, IBM International Program License Agreement or any
+equivalent agreement between us.
+If you are viewing this information in softcopy form, the photographs and color illustrations might not be
+displayed.
+Trademarks
+IBM, the IBM logo, and ibm.com ® are trademarks or registered trademarks of International Business
+Machines Corporation in the United States, other countries, or both. If these and other IBM trademarked
+terms are marked on their first occurrence in this information with a trademark symbol ( ® or ™), these
+symbols indicate U.S. registered or common law trademarks owned by IBM at the time this information
+was published. Such trademarks may also be registered or common law trademarks in other countries. A
+current list of IBM trademarks is available on the Web at “Copyright and trademark information”  (https:/ /
+www.ibm.com/legal/us/en/copytrade.shtml ).
+Linux ® is a trademark of Linus Torvalds in the United States, other countries, or both.
+UNIX is a registered trademark of The Open Group in the United States and other countries.
+Windows is a trademark of Microsoft Corporation in the United States, other countries, or both.
+Other company, product, and service names may be trademarks or service marks of others.
+Privacy policy considerations
+IBM Software products, including software as a service solutions, (“Software Offerings”) may use cookies
+or other technologies to collect product usage information, to help improve the end user experience,
+to tailor interactions with the end user or for other purposes. In many cases no personally identifiable
+information is collected by the Software Offerings. Some of our Software Offerings can help enable you
+to collect personally identifiable  information. If this Software Offering uses cookies to collect personally
+identifiable  information, specific  information about this offering’s use of cookies is set forth below.
+Depending upon the configurations  deployed, this Software Offering may use session cookies that
+collect each user’s user name for purposes of session management, authentication, and single sign-on
+configuration.  These cookies can be disabled, but disabling them will also likely eliminate the functionality
+they enable.
+If the configurations  deployed for this Software Offering provide you as customer the ability to collect
+personally identifiable  information from end users via cookies and other technologies, you should seek
+your own legal advice about any laws applicable to such data collection, including any requirements for
+notice and consent.
+For more information about the use of various technologies, including cookies, for these purposes, see
+IBM Privacy Statement  (https:/ /www.ibm.com/privacy ).
+26  OMEGAMON Shared Documentation: Multi-tenancy Guide
+
+================================================================================
+PAGE 31
+================================================================================
+
+Index
+A
+APARs 5
+C
+configuration  7
+cookies 26
+creating MSLs 7 , 8
+customer
+defining  9, 10, 12
+D
+defining  MSLs 7 , 8
+E
+Enhanced 3270 user interface 1
+F
+First Workspace Error 21
+G
+group
+defining  9, 10, 12
+I
+installation 5
+K
+KOB_MT_ENABLE parameter 18
+KOBLOGON 1 , 21
+M
+managed system group 3
+Managed System Node (MSN) 1 , 3
+Managed Systems List (MSL)
+creating using TEP 8
+naming convention 7
+MODE parameter 16
+MSL , See Managed Systems List
+MULTI parameter 18
+multi-tenancy
+APARs 5
+architecture 1
+concepts 1
+configuration  7
+customer 3
+enabling 18multi-tenancy  (continued)
+group 3
+installation 5
+mode 16 , 18, 19
+overview 1
+power user 2 , 3
+super user 2 , 3
+tenant user 2 , 3
+troubleshooting 21 , 22
+user 2 , 3
+workspaces 19
+N
+no data condition 22
+O
+Object Group Editor 7 , 8
+OMEGAMON for CICS 5
+OMEGAMON for IMS 5
+OMEGAMON for z/OS 5
+OMEGAMON multi-tenancy 1
+origin node 1 , 3
+P
+PDS mode 10 , 16
+power user 2 , 3, 9
+privacy policy 26
+R
+RACF 12
+S
+SAF mode 12 , 16
+silent first workspace 1
+super user 2 , 3, 9
+T
+tenant
+defining  9, 10, 12
+tenant user 2 , 3
+Tivoli Enterprise Monitoring Agents (TEMA) 1
+Tivoli Enterprise Monitoring Server (TEMS) 1
+trace 22
+troubleshooting
+first workspace does not load 21
+no data condition 22
+Index   27
+
+================================================================================
+PAGE 32
+================================================================================
+
+U
+user
+defining  9, 10, 12
+definition  3
+user type, multi-tenancy 2
+W
+workspaces 19
+Z
+ZDESTID parameter 21
+28  OMEGAMON Shared Documentation: Multi-tenancy Guide
+
+================================================================================
+PAGE 34
+================================================================================
+
+IBM®
+
+
+====================================================================================================
+CONTENT ORGANIZED BY TOPIC AREAS
+====================================================================================================
+
+
+
+####################################################################################################
+SECTION: INSTALLATION
+####################################################################################################
+
+Installation........................................................................................................... 5
+Installation
+Review information about installing OMEGAMON multi-tenancy support.
+OMEGAMON multi-tenancy support is installed as part of OMNIMON Base V7.5.0. For information about
+installing the framework, see the Program Directory .
+Although there are not any requirements or validation for the name, the following suggested format is
+Customer and group details are defined  by setting parameters in the installation data field  and, if
+Note: Installation data (INSTDATA) and application data (APPLDATA) are limited to 255 characters
+naming pattern KOBUI.MULTI.CUST. customerID . The customer details are defined  as installation
+INSTALLATION DATA
+Tip: If the entire customer name cannot be specified  in the installation data due to the 255-character
+INSTALLATION DATA
+naming pattern KOBUI.MULTI.GROUP. group . The group details are defined  as installation data (and,
+INSTALLATION DATA
+a. Select Submit batch jobs to complete PARMGEN setup  from the menu.
+The Submit Batch Jobs To Complete PARMGEN Setup  (KCIP@SUB) panel is displayed.
+2. In the group definition  in the KOBGROUP member or in RACF, as appropriate for your setup, check that
+your own legal advice about any laws applicable to such data collection, including any requirements for
+installation 5
+installation 5
+
+
+####################################################################################################
+SECTION: CUSTOMIZATION
+####################################################################################################
+
+Configuration ........................................................................................................ 7
+Setting the location of the tenant definitions ...................................................................................... 16
+IT service provider or data center might provide services to multiple, unrelated customers and the
+services might need to be tracked separately by customer. In the OMEGAMON multi-tenancy solution,
+each customer would be considered a tenant. The OMEGAMON administrator or system programmer
+would configure  the multi-tenancy feature, and the general end user would have access to only those
+OMEGAMON products and resources that are assigned to the customer with which the user is associated.
+• Tivoli Enterprise Portal (TEP). The TEP is used for configuration.
+•User-defined  tenant (customer) definitions
+or subsystems that belong to it. In an OMEGAMON single-tenant configuration,  the product-provided
+multi-tenancy configuration,  for each tenant, you must define  one or more MSLs (one MSL for each
+power user have access only to the tenant (customer) to which the user is defined,  whereas the super
+The regular tenant user has access to resources only for the tenant (customer) to which the user
+• Access to data for the customer to which user ID is defined
+• Access to a subset of menu options
+• The name of the customer is displayed in the footer
+The power user has access to resources only for the tenant (customer) to which the user is defined,
+• Access to data for the customer to which user ID is defined
+• Access to all products for the customer
+• Access to all menu options
+• The name of the customer is displayed in the footer
+The super user has access to all resources for all customers and can access all enhanced 3270 user
+own customer views. The following list describes the access for the super user:
+• Access to data for all customers
+• Access to all products for all customers
+• Access to all menu options
+customer
+A tenant in an OMEGAMON multi-tenancy configuration.  For each customer, a distinct set of resources
+(defined  with MSLs), users, and groups are defined.  A user for a particular customer can only access
+the resources defined  to that customer. Multiple customers can exist in multi-tenancy mode.
+configuration,  one or more MSLs are defined  for each tenant to limit the scope of collection. Also
+the OMEGAMON agent or type of managed system when specifying user-defined  MSLs in customer
+A designation for a user ID that allows the user access to resources only for the tenant (customer) to
+tenant user, such as access to all menu options, icons and commands.
+space, running in multi-tenancy mode, and not be restricted by any multi-tenancy rules. This setting
+data from all sources while tenants are restricted to their own customer views.
+customer .
+for the tenant (customer) to which the user is defined  and has limited access to some enhanced 3270
+A tenant definition  that establishes the group and customer to which a user ID belongs and indicates
+user, a user can access only those resources that are assigned to the customer to which the user ID
+Configuration
+Perform the necessary steps to configure  the OMEGAMON enhanced 3270 user interface to operate in
+To configure  the OMEGAMON enhanced 3270 user interface for operation in multi-tenancy mode, you
+2.Define  the customer (tenant) and the relationships between the customer and the MSLs. The required
+env_OMcode _customer
+•customer  is the customer ID (up to 10 characters)
+Note: A benefit  of using this naming convention is that in the required Customer definition  (described in
+“Creating tenant definitions”  on page 9 ), if the MSL name ends with ?, then the customer ID will be
+Create customer, group, and user definitions  for the tenant. See “Creating tenant definitions”  on page
+Create the customer, group, and user definitions  for an OMEGAMON multi-tenancy environment.
+For each tenant, you must define  the customer and the relationships between the customer and the MSLs.
+•Customer.  A customer definition  contains a customer ID (up to 10 characters), a descriptive customer
+name (up to 50 characters), and the list of MSLs for the customer. Each managed system type requires a
+unique MSL. One customer definition  is created for each tenant.
+includes the group and the customer to which the user belongs; a user can belong to one group and one
+customer only. A user can also be defined  as a power user  or a super user . The differences between the
+– A regular tenant user has access to resources only for the tenant (customer) to which the user is
+– A power user  has access to resources only for the tenant (customer) to which the user is defined,  with
+all menu options, icons and commands.
+– A super user  has access to all resources for all customers and can access all enhanced 3270 user
+2. Indicate if the tenant definitions  are to be used in the PDS members or in RACF. See “Setting the
+Configuration   9
+Define  the customer and the relationships between the customer and the MSLs using PDS members.
+For each tenant, you must define  the customer and the relationships between the customer and the MSLs.
+This process requires the definition  of the following components: customer, group, users. Each of these
+for customization.
+•Customer . Customers definitions  are in member KOBCUST . Each customer entry defines  the customer
+ID, title, and associated MSLs for the customer. The following example shows the format for the
+customer definition:
+CUSTOMER: customerID ,
+CUSTNAME:" customerTitle ",
+–customerID  is the customer ID, which can be up to 10 characters.
+–customerTitle  is the unique customer descriptive title, which can be up to 50 characters.
+the customer ID will be substituted. See “Naming convention” on page 7  for the recommended MSL
+The following example shows a customer definition.  For each MSL name ending with ?, the ? is replaced
+CUSTOMER:ACMECORP,
+CUSTNAME:"UNIQUE CUSTOMER TITLE",
+Option Tab
+for the QSG managed system type for the customer.
+option on the Navigate  menu.
+USERID: user  GROUP: group  POWER:Y|N SUPER:Y|N CUSTOMER= customerID
+Configuration   11
+–customerID  is the associated customer ID, which can be up to 10 characters. This parameter is
+USERID:TSUSERB GROUP:OMEGCICS POWER:Y  CUSTOMER=ACMECORP
+USERID:TSUSERC GROUP:OMEGCICS CUSTOMER=ACMECORP
+USERID:TD*     GROUP:OMEGCICS CUSTOMER=ACMECORP
+Use the following procedure to create the customer, group and user definitions  in PDS members.
+information about the customer, groups and users. Use a file editor such as the ISPF editor to do this.
+indicate the location of the tenant definitions  that you want to use. For more information, see “Setting the
+the customer, group, and user definitions  for the tenant in RACF using the following profiles:
+• To create customer and group definitions,  use RACF general resource profiles  in the following naming
+KOBUI.MULTI.CUST. customerID
+You must create a resource for each customer and group within the security class specified  in
+parameter RTE_SECURITY_CLASS .
+additional space is needed, in the application data field.  A parameter and its value must be defined
+entirely in either field;  and, if a parameter is specified  in both places, the definition  in the application
+•Customer.  A resource is created for each customer. The customer ID is defined  as a resource using the
+shows a customer definition:
+class       KOBUI.MULTI.CUST. customerID
+msType ="msl" CUSTNAME=" customerTitle "
+–class  is the name of the RACF security class specified  in parameter RTE_SECURITY_CLASS .
+–customerID  is the customer ID.
+–customerTitle  is the unique customer descriptive title, which can be up to 50 characters.
+CUSTNAME=" customerTitle "
+Configuration   13
+the customer ID will be substituted. See “Naming convention” on page 7  for the recommended MSL
+–class  is the name of the RACF security class specified  in parameter RTE_SECURITY_CLASS .
+Option Tab
+for the QSG managed system type for the customer.
+Option Tab
+option on the Navigate  menu.
+•Users.  Definitions  for user IDs are contained within RACF custom data fields,  which are contained in a
+OMEG CUSTOMER customerID
+–customerID  is the associated customer ID, which can be up to 10 characters. This parameter is
+Note: To display, add, or modify information in the CSDATA segment, you must have the appropriate
+Use the following procedure to create the customer, group and user definitions  in RACF. Refer to the z/OS
+1. Create your customer definitions  using RACF General Resource Profiles  (Option 2 on the RACF -
+Services Option Menu).
+2. Create your group definitions  using RACF General Resource Profiles  (Option 2 on the RACF - Services
+Option Menu).
+3. Create your user definitions  using RACF User Profiles  (Option 4 on the RACF - Services Option Menu).
+Configuration   15
+indicate the location of the tenant definitions  that you want to use. For more information, see “Setting the
+Setting the location of the tenant definitions
+Setting the location of the tenant definitions  requires the use of override embed members. For more
+• Using Configuration  Manager: Using override embed members
+• Using PARMGEN: Override embed members , Customizing the override embed members
+The customer, group, and user definitions  for the tenant can exist in either PDS members or an external
+You control the location of the tenant definitions  to use with the following override embed parameters:
+named in the MULTI_TENANCY_DDNAME  parameter.
+These parameters are defined  in override embed member KOB$PENV . Following a standard override
+embed procedure places the parameters into member RKANPARU(KOBENV)  for Configuration  Manager or
+• Using Configuration  Manager:
+a. From the Workflow - Primary Option Menu , select option 2, Customize PARMGEN
+configuration  profiles .
+The Customize PARMGEN Configuration  Profile  Members  (KCIP@PG6) panel is displayed.
+e. Save the changes and return to the Workflow - Primary Options Menu  panel.
+b. Select option 1 to submit the $PARSE  job (or the $PARSESV  job, if variables are enabled).
+c. Return to the Workflow - Primary Options Menu  panel.
+b. Optional: Select option 11 and submit the KCIJPCPR  job to back up the production libraries.
+c. Select option 12 and submit the KCIJPW2R  job (or the KCIJPW1R  job) to copy the work libraries
+Configuration   17
+the KOB_MT_ENABLE  parameter. By setting the KOB_MT_ENABLE  parameter to Y, the MULTI  parameter is
+a. Set parameter KOB_MT_ENABLE  to Y.
+• Using Configuration  Manager:
+a. Add parameter KOB_MT_ENABLE  set to Y to the RTEDEF(KOB$PARM)  or RTEDEF(KOB$ lpar )
+After you have completed the necessary configuration  steps to operate in multi-tenancy mode, log on to
+For a regular user operating in multi-tenancy mode, only a subset of the menu options is enabled. All
+options are enabled for users defined  as power users or super users.
+in the workspace. This setting is made in the group definition,  which is described in “Creating tenant
+•Footer.  For regular tenant users and power users, the name of the customer associated with the
+logged-on user is displayed in the minimize bar. This value is set in the customer definition,  which is
+In the silent KOBLOGON workspace, the first workspace to display is specified  in the ZDESTID parameter,
+The ZDESTID parameter by default should be set to the value in the FIRSTWS variable.
+Multi-tenancy mode has been configured  for the OMEGAMON enhanced 3270 user interface. The
+configuration,  product-provided MSLs are used in the system-generated SQL queries for data collection
+while in a multi-tenancy configuration,  user-defined  MSLs are used, limiting the scope of collection to only
+show how the queries appear in trace for single and multi-tenant configurations.
+Single-tenant configuration
+In a single-tenant configuration,  a product-provided MSL name is used in the system-generated SQL
+configuration.  The user is logging on to the CICS first workspace KOBSCICS. This example shows a typical
+Multi-tenancy configuration
+============= MULTI-TENANCY MODIFY SQL ============
+In this example, the multi-tenant customer was defined  as having a CICS MSL of "T_C5_TENANT_MSL" .
+2. Locate the following text: MULTI-TENANCY MODIFY SQL
+IBM under terms of the IBM Customer Agreement, IBM International Program License Agreement or any
+to tailor interactions with the end user or for other purposes. In many cases no personally identifiable
+Depending upon the configurations  deployed, this Software Offering may use session cookies that
+configuration.  These cookies can be disabled, but disabling them will also likely eliminate the functionality
+If the configurations  deployed for this Software Offering provide you as customer the ability to collect
+configuration  7
+customer
+KOB_MT_ENABLE parameter 18
+MODE parameter 16
+MULTI parameter 18
+configuration  7
+customer 3
+ZDESTID parameter 21
+
+
+####################################################################################################
+SECTION: DEPLOYMENT
+####################################################################################################
+
+called an origin node  and is a unique token that the agent registers with the TEMS when the agent starts
+Note: The PF9 key, used for lateral navigation between products, is enabled.
+• The =panelid  navigation command is enabled.
+without multi-tenancy enabled. A super user designation allows the user ID to log on to the enhanced
+Note: The PF9 key, used for lateral navigation between products, is enabled.
+• The =panelid  navigation command is enabled.
+must define  information about the tenant and the systems to be managed, and you must enable the
+3. Enable multi-tenancy mode. See “Enabling multi-tenancy mode” on page 18 .
+Before you create your MSLs for your multi-tenant implementation, review the following considerations:
+•env is the environment, such as T for Test, P for Production, or D for Development
+Because the RACF implementation typically requires the involvement of your RACF administrator, it is
+Additionally, if RACF is used, the OMEGAMON enhanced 3270 user interface started task needs to be
+OMEGAMON started task needs to be authorized to issue RACROUTE EXTRACT requests for CSDATA
+4. Authorize the OMEGAMON started task to issue RACROUTE EXTRACT requests for CSDATA fields  for
+1. Locate your embeds data set. If you do not have an embeds data set, you must enable override
+set to Y. For more information, see Enable override embed members for an existing RTE .
+c) Copy the runtime members from the work libraries to the production libraries, as follows:
+to the production libraries.
+Enable multi-tenancy mode in the enhanced 3270 user interface.
+To operate the enhanced 3270 user interface in multi-tenancy mode, you must enable the feature using
+changed from the default value of N to Y in the job step of the started task JCL for the enhanced 3270 user
+After you start or restart the address space, the following message in the JES system log indicates that
+multi-tenancy mode is enabled:
+Use the following procedure to enable multi-tenancy mode in the enhanced 3270 user interface.
+3. Start or restart the address space. When the enhanced 3270 user interface address space is up, verify
+workspaces must set ZDESTID to enable forward navigation.
+enhanced 3270 user interface address space has been started and you are able to log on, but your
+information is collected by the Software Offerings. Some of our Software Offerings can help enable you
+they enable.
+
+
+####################################################################################################
+SECTION: MAINTENANCE
+####################################################################################################
+
+Before using this information and the product it supports, read the information in “Notices” on page
+Last updated: 2025-08-06
+Defining  a Managed Systems List (MSL)......................................................................................................7
+•User-defined  Managed Systems Lists (MSLs)
+Managed systems lists (MSLs)
+The OMEGAMON multi-tenancy feature uses Managed Systems Lists (MSLs) , which are defined  sets of
+The origin node is referred to as a Managed System Name (MSN)  and identifies  one agent monitoring
+systems, and so instead of an origin node, a Managed Systems List (MSL)  is used. An MSL is a list of MSNs,
+managed system type ) and include only those systems that belong to that tenant. The user-defined  MSLs
+OMEGAMON products that generate queries using the following format are supported in multi-tenancy
+Note: A managed systems list  is also referred to as a managed system list  and a managed system group .
+managed system group
+See Managed Systems List .
+Managed Systems List (MSL)
+A defined  set of resources. Specifically,  an MSL is a list of Managed Systems Nodes (MSNs) . The
+referred to as a managed system list  and a managed system group .
+Managed System Node (MSN)
+managed system type
+In OMEGAMON multi-tenancy, the managed system type is a pre-defined  value used to identify
+See Managed System Name (MSN) .
+1.Define  the Managed Systems Lists. See “Defining  a Managed Systems List (MSL)” on page 7 .
+Defining  a Managed Systems List (MSL)
+The Managed Systems List (MSL) is a list of Managed System Name (MSN) entries (or, origin nodes).
+• A managed systems list  is also referred to as a managed system list  and a managed system group .
+When creating managed systems lists, it is important to choose a naming convention that is meaningful.
+Before you create your MSL, plan what managed system nodes to include; for example, you can create an
+MSL containing a single CICS region. One MSL must be created for each managed system type.
+each require an MSL containing three types of managed systems. Each managed system name will
+include an LPAR name. The three managed systems can be described as follows:
+Use the Tivoli Enterprise Portal (TEP) to create a managed systems list (MSL) for the tenant.
+Review the content in “Defining  a Managed Systems List (MSL)” on page 7 .
+tenant. One MSL must be created for each managed system type.
+• A managed systems list  is referred to as a managed system group  in the TEP.
+2. Under Groups , if the Managed system  node is collapsed, expand it.
+3. Click one of the available managed system types, then click Create new group .
+4. Type a descriptive name for the managed system group and click OK.
+The new managed system group is displayed in the managed system folder.
+5. Select a managed system from the Available Managed Systems  list and move it to the Assigned
+list. You can select multiple managed systems by holding down Ctrl while clicking each managed
+system. You can also, after selecting a managed system, use Shift+click to select all managed systems
+6. Save your changes and either keep the editor open with Apply  or exit with OK. The managed system
+–msType  is the managed system type. A separate definition  is made for each type. Valid values: ZOS ,
+Note: With APAR OA59694, managed system type MFN  has been replaced with the following
+managed system types for IBM OMEGAMON for Networks for z/OS: TCP , VTAM , and MFAD
+(Administration). It is recommended that you use TCP , VTAM , and MFAD  instead of MFN .
+–msl is the name of the managed system list (group) for the respective managed system type. A
+unique MSL must be specified  for each managed system type. If the MSL name ends with ?, then
+Note: Multi-tenancy mode is not supported for the Events tab.
+supported (for example, TD* ).
+–msType  is the managed system type. A separate definition  is made for each type. Valid values: ZOS ,
+Note: With APAR OA59694, managed system type MFN  has been replaced with the following
+managed system types for IBM OMEGAMON for Networks for z/OS: TCP , VTAM , and MFAD
+(Administration). It is recommended that you use TCP , VTAM , and MFAD  instead of MFN .
+–msl is the name of the managed system list (group) for the respective managed system type. A
+unique MSL must be specified  for each managed system type. If the MSL name ends with ?, then
+Note: Multi-tenancy mode is not supported for the Events tab.
+a) Update the override embed member KOB$PENV , as follows:
+data from all Managed System Nodes (MSNs) defined  within that MSL.
+Note: Only the OMEGAMON products that generate queries that use the following format are supported in
+This information was developed for products and services offered in the U.S.A. IBM ® may not offer the
+products, services, or features discussed in this document in other countries. Consult your local IBM
+representative for information on the products and services currently available in your area. Any reference
+to an IBM product, program, or service is not intended to state or imply that only that IBM product,
+program, or service may be used. Any functionally equivalent product, program, or service that does not
+evaluate and verify the operation of any non-IBM product, program, or service.
+Other company, product, and service names may be trademarks or service marks of others.
+IBM Software products, including software as a service solutions, (“Software Offerings”) may use cookies
+collect each user’s user name for purposes of session management, authentication, and single sign-on
+managed system group 3
+Managed System Node (MSN) 1 , 3
+Managed Systems List (MSL)
+MSL , See Managed Systems List
+
+
+####################################################################################################
+SECTION: DIAGNOSTICS
+####################################################################################################
+
+OMEGAMON multi-tenancy terminology.....................................................................................................3
+Troubleshooting...................................................................................................21
+The OMEGAMON multi-tenancy solution allows the monitoring of distinctly separate sets of resources.
+Monitoring environment
+The monitoring environment for an OMEGAMON multi-tenancy scenario has the following components:
+• Tivoli Enterprise Monitoring Server (TEMS). The OMEGAMON multi-tenancy solution allows data
+• Tivoli Enterprise Monitoring Agents (TEMA)
+In general, for data collection, an OMEGAMON client issues an SQL query to a TEMS, which in turn is
+one system or subsystem. However, many requests need to target multiple agents monitoring multiple
+The OMEGAMON multi-tenancy solution uses a silent workspace (KOBLOGON) as the first workspace. The
+silent first workspace retrieves the multi-tenancy information for the user ID that is logging on, and then
+multi-tenancy rules. This capability allows an OMEGAMON system programmer to log on to a multi-
+OMEGAMON multi-tenancy terminology
+A tenant definition  that logically associates one or more users with the same logon experience and
+logs on.
+monitoring one system or subsystem. Also referred to as an origin node .
+A feature in the OMEGAMON enhanced 3270 user interface that allows the monitoring of distinctly
+A designation for a user ID that allows the user to log on to the enhanced 3270 user interface address
+allows an OMEGAMON System Programmer to log on to a multi-tenancy address space and access
+A monitoring environment consisting of a distinct set of resources for data collection. See also
+• The IBM OMEGAMON for Networks on z/OS agent and the IBM Z OMEGAMON Network Monitor agent
+• For more information about using the Object Group Editor , see the IBM Tivoli Monitoring: Tivoli
+the first workspace to display at logon and the OMEGAMON tabs to display in the workspace. Multiple
+will belong. In each group entry, you also specify the first workspace to be displayed at logon and the
+–workspace  is the workspace to display at logon, which is an 8-character panel ID.
+authorized to issue RACROUTE EXTRACT requests for CSDATA fields  for any user ID that logs in to the
+–workspace  is the workspace to display at logon, which is an 8-character panel ID.
+fields  for any user ID that logs in to the enhanced 3270 user interface.
+any user ID that logs in to the enhanced 3270 user interface.
+that the following message appears in the JES system log:
+Log on to the OMEGAMON enhanced 3270 user interface, running in multi-tenancy mode. See “Working in
+Note: If you have issues when logging on, see “Troubleshooting” on page 21 .
+and if not found an error message is displayed explaining that the combination of the Plex ID value
+Troubleshooting
+The troubleshooting section provides problem determination and resolution for the issues that are most
+When you log on in multi-tenancy mode, the first workspace does not load.
+The following error message is displayed:
+                      First Workspace Error
+The Initial workspace KOBLOGON is invalid. It is marked as a silent
+You should alter KOBLOGON to include the following statement:
+The OMEGAMON multi-tenancy solution uses a silent workspace, KOBLOGON, as the first workspace.
+When you log on in multi-tenancy mode, the KOBLOGON workspace is invoked. This workspace retrieves
+multi-tenancy-related information for the user ID that is logging on, and then calls the first workspace to
+<EPILOG>
+<EPILOGEND>
+1. In the KOBLOGON workspace definition,  check that the ZDESTID variable is defined  correctly.
+When you log on in multi-tenancy mode, the workspace loads but does not display any data.
+To resolve the problem, you can analyze the system-generated SQL using trace. The following examples
+query. The following example is of a standard trace of the enhanced 3270 user interface in a single-tenant
+substitution is reflected in the trace, as shown in the following standard trace excerpt:
+The trace shows the step-by-step substitution process and the final  SQL that will be sent to the TEMS.
+1. Initiate a trace.
+3. Examine the details of the MSL substitution process and correct any errors.
+Troubleshooting   23
+This information could include technical inaccuracies or typographical errors. Changes are periodically
+IBM, the IBM logo, and ibm.com ® are trademarks or registered trademarks of International Business
+or other technologies to collect product usage information, to help improve the end user experience,
+personally identifiable  information from end users via cookies and other technologies, you should seek
+For more information about the use of various technologies, including cookies, for these purposes, see
+First Workspace Error 21
+KOBLOGON 1 , 21
+troubleshooting 21 , 22
+Tivoli Enterprise Monitoring Agents (TEMA) 1
+Tivoli Enterprise Monitoring Server (TEMS) 1
+trace 22
+troubleshooting
+
+
+####################################################################################################
+SECTION: MULTITENANCY
+####################################################################################################
+
+OMEGAMON Shared Documentation
+Creating tenant definitions .......................................................................................................................... 9
+Creating tenant definitions  in PDS members...................................................................................... 10
+Creating tenant definitions  in RACF.....................................................................................................12
+Tenant workspaces.................................................................................................................................... 19
+tenant only and cannot access information about the resources of another tenant. For example, an
+collection from multiple LPARs using a single TEMS.
+resources, to restrict access to resources by tenant. The following explanation describes how the MSLs
+user has access to all tenants in the environment. Additionally, the regular user and the power user have
+describes the available access for the regular tenant user:
+with access to more enhanced 3270 user interface features than the regular tenant user. The
+2  OMEGAMON Shared Documentation: Multi-tenancy Guide
+operating in multi-tenancy mode, see “Tenant workspaces” on page 19 .
+separate sets of resources.
+definitions.  For more information, see “Creating tenant definitions”  on page 9 .
+tenant
+tenant user
+A defined  user in a multi-tenancy environment. The regular tenant user has access to resources only
+4  OMEGAMON Shared Documentation: Multi-tenancy Guide
+6  OMEGAMON Shared Documentation: Multi-tenancy Guide
+Perform the following procedure for each tenant.
+definitions  can be made in PDS members or in RACF. See “Creating tenant definitions”  on page 9 .
+Define  the MSLs for a tenant.
+that belong to it. This MSL is all that is needed for an environment consisting of only a single tenant.
+For an environment that has multiple tenants, one or more MSLs must be defined  for each tenant to limit
+the scope of collection to that of the tenant.
+8  OMEGAMON Shared Documentation: Multi-tenancy Guide
+Creating tenant definitions
+groups can be defined  and can be used by multiple tenants.
+access to more enhanced 3270 user interface features than the regular tenant user, such as access to
+You can create the tenant definitions  in PDS members or in RACF, which can provide greater security.
+recommended that you test your tenant definitions  using PDS members and then, when satisfied,  transfer
+1. Use one of the following procedures to create your tenant definitions:
+• “Creating tenant definitions  in PDS members” on page 10
+• “Creating tenant definitions  in RACF” on page 12
+location of the tenant definitions”  on page 16 .
+Creating tenant definitions  in PDS members
+information, see “Creating tenant definitions  in RACF” on page 12 .
+10  OMEGAMON Shared Documentation: Multi-tenancy Guide
+to only those resources in the user-defined  MSLs for the tenant.
+Because tenant definitions  can exist in either PDS members or an external security system, you must
+location of the tenant definitions”  on page 16 .
+Creating tenant definitions  in RACF
+administrator. It is recommended that you test your tenant definitions  using PDS members and then,
+“Creating tenant definitions  in PDS members” on page 10 .
+To secure your multi-tenancy environment using RACF, you must create profiles  for the tenant. You create
+12  OMEGAMON Shared Documentation: Multi-tenancy Guide
+to only those resources in the user-defined  MSLs for the tenant.
+14  OMEGAMON Shared Documentation: Multi-tenancy Guide
+Because tenant definitions  can exist in either PDS members or an external security system, you must
+location of the tenant definitions”  on page 16 .
+Set the location of the tenant definitions.
+security system, such as RACF. It is recommended that you test your tenant definitions  using PDS
+Specifies  the location of the tenant definitions  to use. Valid values are as follows:
+Specifies  the DD name of the data set containing the tenant definitions  when defined  in PDS
+Use the following steps to set the location of the tenant definitions  to use.
+tenant definitions  as follows:
+– To use tenant definitions  in PDS members, include the following statement:
+16  OMEGAMON Shared Documentation: Multi-tenancy Guide
+– To use tenant definitions  in an external security system, such as RACF, include the following
+d. Specify the location of the tenant definitions,  as follows:
+To use tenant definitions  in PDS members, include the following statement:
+To use tenant definitions  in an external security system, such as RACF, include the following
+18  OMEGAMON Shared Documentation: Multi-tenancy Guide
+Tenant workspaces
+•Commands.  Regular tenant users have access to only a subset of commands. The =panelid
+command, which is used for out-of-context navigation, is not functional for regular tenant users. All
+•Plex ID, Sys ID.  The following characteristics apply for regular tenant users and power users:
+•Icons.  For regular tenant users, icons are disabled. All icons are available to power users and super
+•Tabs.  For regular tenant users, only those tabs that have been designated for inclusion are displayed
+described in “Creating tenant definitions”  on page 9 . For super users, the name of the HUB to which the
+20  OMEGAMON Shared Documentation: Multi-tenancy Guide
+As described in “OMEGAMON multi-tenancy concepts and architecture” on page 1 , in a single-tenant
+those resources assigned to the tenant. If the user-defined  MSLs are not set up correctly, it is possible
+SYSTEM.PARMA('NODELIST','T_C5_TENANT_MSL',nn)     +
+SYSTEM.PARMA('NODELIST','T_C5_TENANT_MSL',15)     +
+22  OMEGAMON Shared Documentation: Multi-tenancy Guide
+24  OMEGAMON Shared Documentation: Multi-tenancy Guide
+26  OMEGAMON Shared Documentation: Multi-tenancy Guide
+tenant user 2 , 3
+tenant
+tenant user 2 , 3
+28  OMEGAMON Shared Documentation: Multi-tenancy Guide
+
+
+####################################################################################################
+SECTION: OMEGAMON
+####################################################################################################
+
+This edition applies to IBM OMEGAMON products that use OMNIMON Base version 7.5.0 and above and to all
+Overview of OMEGAMON multi-tenancy................................................................. 1
+OMEGAMON multi-tenancy concepts and architecture............................................................................. 1
+OMEGAMON multi-tenancy user types....................................................................................................... 2
+Overview of OMEGAMON multi-tenancy
+With OMEGAMON multi-tenancy, general users can access information for resources assigned to their
+OMEGAMON multi-tenancy concepts and architecture
+Use this topic to familiarize yourself with the concepts and architecture upon which the OMEGAMON
+WHERE SYSTEM.PARMA=('NODELIST',”OMEGAMON-CICS-LIST”,18)
+In this example, the OMEGAMON-CICS-LIST  is an MSL that contains one MSN for every CICS region that
+Each OMEGAMON product provides an out-of-the-box MSL that is used to contain all discovered systems
+MSLs are used for data collection, allowing inclusion of all discovered resources. In an OMEGAMON
+OMEGAMON multi-tenancy user types
+• The Sys ID (NAV2) field  is unlocked, or is as set by the individual OMEGAMON product
+• The Sys ID (NAV2) field  is unlocked, or is as set by the individual OMEGAMON product
+interface features. The super user has the same abilities as an OMEGAMON user in an environment
+• The Sys ID (NAV2) field  is unlocked, or is as set by the individual OMEGAMON product
+This topic describes terms as they apply to the OMEGAMON multi-tenancy feature.
+MSL is used to control the scope of data collection. Each OMEGAMON product provides an out-of-the-
+Overview of OMEGAMON multi-tenancy   3
+Each OMEGAMON provides an out-of-the-box MSL that contains all discovered systems or subsystems
+•OMcode  is the OMEGAMON product code, such as C5 for CICS or I5 for IMS
+• In IBM Z OMEGAMON for CICS, if you want to have a CICSplex per LPAR, you must define  each one.
+•User.  A user definition  specifies  information for an individual z/OS TSO user ID. This information
+For more information, see “OMEGAMON multi-tenancy user types” on page 2 .
+OMEGAMON tabs to be displayed in the workspace for the group. The following example shows the
+SHOWZOS z/OS
+Note: For more information, see “OMEGAMON multi-tenancy user types” on page 2 .
+–user  is the z/OS TSO user ID, which can be up to 8 characters. A trailing asterisk wildcard is
+USERID:TSUSERA GROUP:OMEGALL  SUPER:Y
+Secure your OMEGAMON enhanced 3270 user interface multi-tenancy environment using RACF. This
+SHOWZOS z/OS
+For more information about CSDATA fields,  see the z/OS Security Server RACF Security Administrator's
+– The Sys ID (NAV2) field  is unlocked, or is as set by the individual OMEGAMON product. Many
+OMEGAMON products use validation of the Plex ID and Sys ID values together to ensure that an
+commonly encountered with the OMEGAMON multi-tenancy feature.
+workspace query that displays the CICS plexes defined  to OMEGAMON:
+"*IBM_CICSplex"  is the product-provided MSL for the OMEGAMON for CICS product and will retrieve
+OMEGAMON for CICS 5
+OMEGAMON for IMS 5
+OMEGAMON for z/OS 5
+OMEGAMON multi-tenancy 1
+
+
+####################################################################################################
+SECTION: GENERAL
+####################################################################################################
+
+
+
+================================================================================
+PAGE 1
+================================================================================
+
+6.3.x
+Multi-tenancy Guide
+IBM
+
+================================================================================
+PAGE 2
+================================================================================
+
+ 
+Note
+25.
+subsequent releases and modifications  until otherwise indicated in new editions.
+© Copyright International Business Machines Corporation 2019, 2025.
+US Government Users Restricted Rights – Use, duplication or disclosure restricted by GSA ADP Schedule Contract with
+IBM Corp.
+
+================================================================================
+PAGE 3
+================================================================================
+
+Contents
+Creating an MSL using TEP.....................................................................................................................8
+Enabling multi-tenancy mode................................................................................................................... 18
+Working in multi-tenancy mode........................................................................... 19
+First workspace does not load...................................................................................................................21
+No data condition.......................................................................................................................................22
+Notices................................................................................................................25
+Trademarks................................................................................................................................................ 26
+Privacy policy considerations ................................................................................................................... 26
+Index.................................................................................................................. 27
+  iii
+
+================================================================================
+PAGE 4
+================================================================================
+
+iv  
+
+================================================================================
+PAGE 5
+================================================================================
+
+multi-tenancy feature is based.
+• Enhanced 3270 user interface (enhanced 3270UI)
+are used.
+passed to one or more agents. The SQL query requests one or more columns from one or more tables.
+The key element in the query is the information that tells the TEMS which agent to invoke. This element is
+up.
+The following example requests information for a CICS region on an LPAR:
+SELECT COLUMN1, COLUMN2, COLUMN3, FROM PRODUCT.CICSTABLE,
+WHERE (ORIGINNODE = ‘LPAR.CICSNAME’ )
+or origin nodes.
+The following example requests information using an MSL:
+SELECT COLUMN1, COLUMN2, COLUMN3, FROM PRODUCT.PLEXTABLE,
+© Copyright IBM Corp. 2019, 2025 1
+
+================================================================================
+PAGE 6
+================================================================================
+
+belongs in the same CICSplex.
+are then used in the system-generated SQL queries for data collection and limit the scope of collection to
+only those resources that have been included.
+mode:
+SYSTEM.PARMA=('NODELIST'," msl",nn)
+Where msl is the product-provided MSL name and nn is the length of the name in characters.
+Silent first  workspace
+calls the designated first workspace to display.
+This topic describes the available multi-tenancy user roles and the differences between them.
+In a multi-tenancy environment, there are three types of users: a regular user, a power user and a super
+user. Each user type has a different level of access to resources and features. The regular user and the
+limited access to some of the enhanced 3270 user interface features, whereas the super user has access
+to all features. The following list describes access by user type.
+user
+is defined,  with limited access to some enhanced 3270 user interface features. The following list
+• Access to products (product tabs) to which user ID is defined
+Note: The PF9 key, used for lateral navigation between products, is disabled.
+• All icons are disabled
+• Access to a subset of commands
+• The =panelid  navigation command is disabled
+• The Plex ID (NAV1) field  is read-only
+power user
+following list describes the available access for the power user:
+
+================================================================================
+PAGE 7
+================================================================================
+
+• Access to all icons
+• Access to all commands
+• The Plex ID (NAV1) field  is read-only
+super user
+3270 user interface address space, running in multi-tenancy mode, and not be restricted by any
+tenancy address space and access data from all sources, while regular users are restricted to their
+• Access to all icons
+• Access to all commands
+• The Plex ID (NAV1) field  is unlocked
+• The name of the HUB to which the user is connected is displayed in the footer
+For more information about some of the enhanced 3270 user interface features that are unique to
+group
+working environment. A group defines  the first workspace and the product tabs to display when a user
+box MSL that contains all discovered systems or subsystems that belong to it. In a multi-tenancy
+
+================================================================================
+PAGE 8
+================================================================================
+
+A unique token used for agent identification.  An MSN is used in data collection to identify one agent
+multi-tenancy mode
+Origin node
+power user
+which the user is defined,  with access to more enhanced 3270 user interface features than the regular
+super user
+user interface features.
+user
+if the user ID is designated as a power user  or a super user . Unless the user is designated as a super
+belongs.
+
+================================================================================
+PAGE 9
+================================================================================
+
+© Copyright IBM Corp. 2019, 2025 5
+
+================================================================================
+PAGE 10
+================================================================================
+
+
+================================================================================
+PAGE 11
+================================================================================
+
+multi-tenancy mode.
+About this task
+feature.
+Procedure
+It is recommended that you use the TEP to create your MSLs.
+Notes:
+• The TEP Object Group Editor  stores MSL and MSN data in the Hub TEMS to which it is connected. If the
+enhanced 3270 user interface is connected to the same Hub TEMS, it has access to that same stored
+data. Equally true, if the enhanced 3270 user interface Object Editor  stores data into the TEMS, the TEP
+will have access to that same stored data.
+• Naming convention. See “Naming convention” on page 7 .
+• Scope of resources to include in the MSL. See “Scope of resources” on page 8 .
+Naming convention
+recommended:
+Where:
+© Copyright IBM Corp. 2019, 2025 7
+
+================================================================================
+PAGE 12
+================================================================================
+
+Additionally, the use of uppercase letters is recommended.
+For example, T_C5_ACMECORP  would be the MSL for CICS test regions for the ACME Corporation.
+substituted.
+Scope of resources
+The following conditions apply when creating your MSL:
+–AgentID :LPAR :KN3AGENT
+– TCPIP: LPAR
+– VTAM: LPAR
+Procedure
+To create your MSL in TEP, see “Creating an MSL using TEP” on page 8 .
+Creating an MSL using TEP
+Before you begin
+About this task
+Use the Object Group Editor  in the Tivoli Enterprise Portal (TEP) to create one or more MSLs for each
+Perform the following steps for each MSL to create.
+Notes:
+Enterprise Portal User's Guide .
+Procedure
+1. Click the Object Group Editor  icon in the Tivoli Enterprise Portal.
+
+================================================================================
+PAGE 13
+================================================================================
+
+between this selection and the first selection.
+group is now available.
+What to do next
+9.
+About this task
+This process requires the definition  of the following components:
+•Group.  A group definition  defines  the group to which a user will belong. For each group, you also specify
+multi-tenancy user types are as follows:
+defined  and has limited access to some enhanced 3270 user interface features.
+interface features.
+the definitions  to RACF.
+Procedure
+
+================================================================================
+PAGE 14
+================================================================================
+
+About this task
+components is defined  in a PDS member. By default, the PDS members are located in the UKOBDATF  data
+set that is allocated to the enhanced 3270 user interface address space (allocated to the RKOBPROF  DD
+name). Template members are provided in data set RKOBDATF  and must be copied to data set UKOBDATF
+Note: You can change the location of the PDS members using override embed member
+MULTI_TENANCY_DDNAME .
+The following list describes the definitions  to be made.
+Note: The definitions  described in this topic can also be made in RACF for greater security. For more
+msType ="msl",
+msType ="msl",
+msType ="msl"
+Where:
+CICS , IMS , DB2 , CTG , MQ, QSG , IIB , STOR , MFN , TCP , VTAM , MFAD , JAVA .
+name format.
+by ACMECORP . For example, CICS="T_C5_?"  is converted to CICS="T_C5_ACMECORP" .
+ZOS="T_M5_ACMECORP",
+CICS="T_C5_?",
+IMS="T_I5_ACMECORP"
+DB2="T_D5_?",
+CTG="T_GW_?",
+MQ="T_MQ_ACMECORP",
+QSG="T_QSG_ACMECORP",
+IIB="T_IIB_ACMECORP",
+STOR="T_S3_?",
+MFN="T_N3_ACMECORP",
+TCP="T_N3_TCP_ACMECORP"
+VTAM="T_N3_VTAM_ACMECORP"
+MFAD="T_N3_ADMIN_ACMECORP"
+JAVA="T_JJ_?"
+
+================================================================================
+PAGE 15
+================================================================================
+
+•Group.  Group definitions  are in member KOBGROUP . This member defines  the groups to which a user
+format for a group definition:
+GROUP: group ,FIRSTWS= workspace ,
+SHOWEVT= n,SHOWZOS= n,SHOWCICS= n,SHOWCTG= n,SHOWIMS= n,
+SHOWDB2= n,SHOWMQ= n,SHOWIIB= n,SHOWMFN= n,SHOWSTOR= n,SHOWJAVA= n
+Where:
+–group  is the group name, which can be up to 10 characters.
+–n specifies  whether the respective tab is displayed in the first workspace. Valid values are Y and N.
+The variables and corresponding tabs are as follows:
+SHOWEVT Events
+The user will see all available resources and will not be restricted
+SHOWCICS CICS
+SHOWCTG C/TG
+SHOWIMS IMS
+SHOWDB2 DB2
+SHOWMQ MQ
+Note: The MQ tab displays the queue-sharing group (QSG)
+information. To include QSG information, you must define  an MSL
+SHOWIIB n/a
+Note: There is not a corresponding tab for the Integration Bus
+(IIB) agent. To view IIB information, use the Integration Bus
+SHOWMFN MFN  (Mainframe Networks)
+SHOWSTOR STOR  (Storage)
+SHOWJAVA JVM
+The following example shows a group definition.
+GROUP:OMEGCICS,FIRSTWS=KOBSCICS,
+SHOWEVT=N,SHOWZOS=Y,SHOWCICS=Y,SHOWCTG=Y,SHOWIMS=N,
+SHOWDB2=N,SHOWMQ=Y,SHOWIIB=Y,SHOWMFN=N,SHOWSTOR=N,SHOWJAVA=Y
+•User.  User definitions  are in member KOBUSER . This member defines  information about individual user
+IDs. A user can also be defined  as a power user  or a super user .
+The following example shows the format for the definition  of a user:
+
+================================================================================
+PAGE 16
+================================================================================
+
+Where:
+–group  is the associated group name, which can be up to 10 characters.
+omitted for super users.
+The following example shows definitions  for the different types of users:
+Procedure
+1. Locate and copy the KOBCUST , KOBUSER  and KOBGROUP  members from the RKOBDATF  data set to the
+UKOBDATF  data set.
+2. Edit the new KOBCUST , KOBGROUP , and KOBUSER  members in the UKOBDATF  data set to define
+For details about the definitions,  see About this task .
+What to do next
+topic describes the profiles  that must be created.
+Before you begin
+Because of the authority that is required, some of the steps in this task must be performed by the RACF
+when satisfied,  transfer the definitions  to RACF.
+Note: The definitions  described in this topic can also be made in PDS members. For more information, see
+enhanced 3270 user interface.
+About this task
+patterns, respectively:
+KOBUI.MULTI.GROUP. group
+
+================================================================================
+PAGE 17
+================================================================================
+
+data field  is used.
+each.
+• To create user definitions,  use RACF user profiles.
+The following list describes the definitions:
+data (and, if additional space is needed, application data) for the resource. The following example
+CLASS      NAME
+-----      ----
+LEVEL  OWNER      UNIVERSAL ACCESS  YOUR ACCESS  WARNING
+-----  --------   ----------------  -----------  -------
+ 00    ownerid          NONE               NONE    NO
+-----------------
+APPLICATION DATA
+----------------
+NONE
+AUDITING
+--------
+FAILURES(READ)
+NOTIFY
+------
+NO USER TO BE NOTIFIED
+Where:
+limit, it can be specified  in the application data, as follows:
+-----------------
+msType ="msl" 
+APPLICATION DATA
+----------------
+CICS , IMS , DB2 , CTG , MQ, QSG , IIB , STOR , MFN , TCP , VTAM , MFAD , JAVA .
+
+================================================================================
+PAGE 18
+================================================================================
+
+name format.
+•Group.  A resource is created for each group. The group name is defined  as a resource using the
+if additional space is needed, application data) for the resource. The following example shows a group
+definition:
+CLASS      NAME
+-----      ----
+class       KOBUI.MULTI.GROUP. group
+LEVEL  OWNER      UNIVERSAL ACCESS  YOUR ACCESS  WARNING
+-----  --------   ----------------  -----------  -------
+ 00    ownerid          READ               READ    YES
+-----------------
+FIRSTWS= workspace ,SHOWEVT= n,SHOWZOS= n,SHOWCICS= n,SHOWCTG= n,SHOWIMS= n,SHOWDB2= n,
+SHOWMQ= n,SHOWIIB= n,SHOWMFN= n,SHOWSTOR= n,SHOWJAVA= n
+APPLICATION DATA
+----------------
+NONE
+AUDITING
+--------
+FAILURES(READ)
+NOTIFY
+------
+NO USER TO BE NOTIFIED
+Where:
+–group  is the group name.
+–n specifies  whether the respective tab is displayed in the first workspace. Valid values are Y and N.
+The variables and corresponding tabs are as follows:
+SHOWEVT Events
+The user will see all available resources and will not be restricted
+SHOWCICS CICS
+SHOWCTG C/TG
+SHOWIMS IMS
+SHOWDB2 DB2
+SHOWMQ MQ
+Note: The MQ tab displays the queue-sharing group (QSG)
+information. To include QSG information, you must define  an MSL
+
+================================================================================
+PAGE 19
+================================================================================
+
+SHOWIIB n/a
+Note: There is not a corresponding tab for the Integration Bus
+(IIB) agent. To view IIB information, use the Integration Bus
+SHOWMFN MFN  (Mainframe Networks)
+SHOWSTOR STOR  (Storage)
+SHOWJAVA JVM
+CSDATA segment. For each user ID, the following RACF CSDATA fields  are used:
+– OMGROUP. This field  has a maximum length of 10 and typically contains an 8-character value like
+OMEGCICS.
+– OMPOWER. This field  has a maximum length of 8. Valid values are YES  and NO.
+– OMSUPER. This field  has a maximum length of 8. Valid values are YES  and NO.
+– OMCUST. This field  has a maximum length of 10 and typically contains a 6 to 8-character value like
+CUSTID.
+The following example shows the CSDATA fields  for a user:
+SECURITY-LEVEL=NONE SPECIFIED
+CATEGORY-AUTHORIZATION
+ NONE SPECIFIED
+SECURITY-LABEL=NONE SPECIFIED
+CSDATA INFORMATION
+------------------
+OMEG GROUP group
+OMEG POWER Y|N
+OMEG SUPER Y|N
+Where:
+–group  is the associated group name, which can be up to 10 characters.
+omitted for super users.
+Guide .
+authorization. These tasks are typically performed by the RACF administrator. Additionally, the
+Security Server RACF  documentation for details.
+Procedure
+
+================================================================================
+PAGE 20
+================================================================================
+
+What to do next
+Before you begin
+information about using override embed members, see the following topics:
+About this task
+members and then, when satisfied,  transfer the definitions  to an external security system.
+MULTI_TENANCY_DEFS
+PDS
+(Default) Definitions  are in PDS members located in the data set specified  in the DD statement
+SAF
+Definitions  are made using the System Authorization Facility (SAF) interface for use with an
+external security system, such as RACF.
+MULTI_TENANCY_DDNAME
+members. The default value is RKOBPROF , which uses the UKOBDATF  data set.
+WCONFIG(KOBENV)  for PARMGEN.
+Procedure
+embed members for your runtime environment by running a CREATE  action with KFJ_USE_EMBEDS
+2. In the override embed member KOB$PENV  in the embeds data set, specify the location of the
+MULTI_TENANCY_DEFS=PDS
+
+================================================================================
+PAGE 21
+================================================================================
+
+You can also use a DD name other than the default value of RKOBPROF by including the following
+statement:
+MULTI_TENANCY_DDNAME=< ddname >
+statement:
+MULTI_TENANCY_DEFS=SAF
+3. Run the GENERATE  action.
+• Using PARMGEN:
+b. Select WCONFIG .
+c. Select and edit the KOB$PENV  member.
+MULTI_TENANCY_DEFS=PDS
+You can also use a DD name other than the default value of RKOBPROF  for the location of the
+PDS members by including the following statement:
+MULTI_TENANCY_DDNAME=< ddname >
+statement:
+MULTI_TENANCY_DEFS=SAF
+b) Regenerate the runtime members and jobs, as follows:
+a. Select Create the RTE members and jobs .
+The $PARSE/$PARSESV: Create the RTE Members and Jobs  (KCIP@PR1) panel is displayed.
+
+================================================================================
+PAGE 22
+================================================================================
+
+Enabling multi-tenancy mode
+About this task
+interface, as shown in the following example:
+//*
+//E3270UI EXEC PGM=KOBGATW0,
+//          REGION=&RGN,TIME=&TIM,MEMLIMIT=&MEMLIM,
+//          PARM=('MODE=&MODE,APPL=&APPL,FOLD=&FOLD,UMAX=&UMAX',
+//          'TIMEOUT=&TIMEOUT',
+//          'MULTI=Y',
+//          'PROD=&PROD,FSCR=&FSCR,0M=&0M')
+OMV020I e3270UI is running in Multi-Tenancy Mode
+Procedure
+1. Perform the following steps using either of the following methods:
+• Using PARMGEN:
+b. Run $PARSE.
+member. (Create the member if it is not present.)
+b. Run the GENERATE  action.
+2. Refresh your PROCLIB entries.
+OMV020I  e3270UI is running in Multi-Tenancy Mode
+What to do next
+multi-tenancy mode” on page 19 .
+
+================================================================================
+PAGE 23
+================================================================================
+
+Working in multi-tenancy mode
+Operate your enhanced 3270 user interface in multi-tenancy mode.
+your enhanced 3270 user interface.
+Review characteristics of the enhanced 3270 user interface that are unique to operating in multi-tenancy
+mode.
+The following list describes characteristics of the workspace that are unique to operating in multi-tenancy
+mode:
+•Menus.  The workspace action bar provides a set of menus: File, Edit, View, Tools Navigate, and Help.
+commands are available to power users and super users.
+– The Plex ID (NAV1) field  is read-only. You cannot switch to a different system outside the scope of
+your multi-tenancy definition.  Instead, you must go back to the home workspace (PF3 or the HOME
+command) to select a different plex.
+overwritten Sys ID value is within the scope of the Plex ID value. This validation is a registry lookup,
+(locked or not) and the Sys ID value is invalid.
+These restrictions do not apply for users defined  as super users.
+users.
+definitions”  on page 9 .
+user is connected is displayed.
+The following figure  highlights items described in the list:
+© Copyright IBM Corp. 2019, 2025 19
+
+================================================================================
+PAGE 24
+================================================================================
+
+Figure 1. Workspace in multi-tenancy mode
+
+================================================================================
+PAGE 25
+================================================================================
+
+First workspace does not load
+Symptom
+workspace, but it did not set the ZDESTID variable. All silent
+SET ZDESTID=panelid
+where panelid is your desired displayable first workspace.
+Explanation
+display, as defined  for the group to which the user belongs.
+as shown in the following figure:
+/********************************************************************/
+/*          NAVIGATE FORWARD TO FIRST WORKSPACE                     */
+/********************************************************************/
+<SUBPANEL>
+SET ZDESTID =&FIRSTWS
+<SUBPANELEND>
+The FIRSTWS variable is defined  in the group definition,  which is shown in the following example:
+GROUP: group ,FIRSTWS =workspace ,
+SHOWEVT= value ,SHOWZOS= value ,SHOWCICS= value ,SHOWCTG= value ,SHOWIMS= value ,
+SHOWDB2= value ,SHOWMQ= value ,SHOWIIB= value ,SHOWMFN= value ,SHOWSTOR= value ,SHOWJAVA= value
+Procedure
+the FIRSTWS variable is set correctly.
+© Copyright IBM Corp. 2019, 2025 21
+
+================================================================================
+PAGE 26
+================================================================================
+
+No data condition
+Symptom
+enhanced 3270 user interface is displaying an empty workspace.
+Explanation
+that unexpected or no results will display.
+KOBUIFD1I SQL1 Query Length : 00284
+..SELECT CICSPLEX, NREGIONS, TRANRATE, CPUUTIL, AN+
+YSOS, CBUFFW, CSTRINGW, ENQWAIT, IORATE, PAGERATE,+
+ STGVIOL, AIDS, ICES, HIMAXTP, HIMAXTR, ALLACB, WP+
+ERFINDX, WSERVCLAS, SOSREGION, ORIGINNODE  FROM OM+
+CICS.KCPPLX  WHERE SYSTEM.PARMA('NODELIST','*IBM_C+
+ICSplex',13)  ORDER BY CICSPLEX ASC
+In this example, the query specifies  a SYSTEM.PARMA  value of NODELIST  and "*IBM_CICSplex" .
+In multi-tenancy mode, the user-defined  MSL name is substituted into the system-generated query. The
+SYSTEM.PARMA('NODELIST','*IBM_CICSplex',13)  ORDER+
+SYSTEM.PARMA('NODELIST','&CICSMSL',nn)       ORDER+
+===================================================
+---------------------------------------------------
+KOBUIGD1I SQL1 Query Length : 00291
+SELECT CICSPLEX, NREGIONS, TRANRATE, CPUUTIL, ANYS+
+OS, CBUFFW, CSTRINGW, ENQWAIT, IORATE, PAGERATE, S+
+TGVIOL, AIDS, ICES, HIMAXTP, HIMAXTR, ALLACB, WPER+
+FINDX, WSERVCLAS, SOSREGION, ORIGINNODE  FROM OMCI+
+CS.KCPPLX  WHERE SYSTEM.PARMA('NODELIST','T_C5_TEN+
+ANT_MSL',15        ORDER BY CICSPLEX ASC <ENDSQL><+
+                                                   
+
+================================================================================
+PAGE 27
+================================================================================
+
+multi-tenancy mode:
+SYSTEM.PARMA=('NODELIST'," msl",nn)
+Where msl is the product-provided MSL name and nn is the length of the name in characters.
+Procedure
+
+================================================================================
+PAGE 28
+================================================================================
+
+
+================================================================================
+PAGE 29
+================================================================================
+
+Notices
+infringe any IBM intellectual property right may be used instead. However, it is the user's responsibility to
+IBM may have patents or pending patent applications covering subject matter described in this
+document. The furnishing of this document does not give you any license to these patents. You can
+send license inquiries, in writing, to:
+IBM Director of Licensing
+IBM Corporation
+North Castle Drive
+Armonk, NY 10504-1785 U.S.A.
+For license inquiries regarding double-byte (DBCS) information, contact the IBM Intellectual Property
+Department in your country or send inquiries, in writing, to:
+Intellectual Property Licensing
+Legal and Intellectual Property Law
+IBM Japan, Ltd.
+19-21, Nihonbashi-Hakozakicho, Chuo-ku
+Tokyo 103-8510, Japan
+The following paragraph does not apply to the United Kingdom or any other country where such
+provisions are inconsistent with local law :
+INTERNATIONAL BUSINESS MACHINES CORPORATION PROVIDES THIS PUBLICATION "AS IS"
+WITHOUT WARRANTY OF ANY KIND, EITHER EXPRESS OR IMPLIED, INCLUDING, BUT NOT LIMITED
+TO, THE IMPLIED WARRANTIES OF NON-INFRINGEMENT, MERCHANTABILITY OR FITNESS FOR A
+PARTICULAR PURPOSE.
+Some states do not allow disclaimer of express or implied warranties in certain transactions, therefore,
+this statement might not apply to you.
+made to the information herein; these changes will be incorporated in new editions of the publication.
+IBM may make improvements and/or changes in the product(s) and/or the program(s) described in this
+publication at any time without notice.
+Any references in this information to non-IBM websites are provided for convenience only and do not in
+any manner serve as an endorsement of those websites. The materials at those websites are not part of
+the materials for this IBM product and use of those websites is at your own risk.
+IBM may use or distribute any of the information you supply in any way it believes appropriate without
+incurring any obligation to you.
+Licensees of this program who wish to have information about it for the purpose of enabling: (i) the
+exchange of information between independently created programs and other programs (including this
+one) and (ii) the mutual use of the information which has been exchanged, should contact:
+IBM Corporation
+2Z4A/101
+11400 Burnet Road
+Austin, TX  78758     U.S.A.
+© Copyright IBM Corp. 2019, 2025 25
+
+================================================================================
+PAGE 30
+================================================================================
+
+Such information may be available, subject to appropriate terms and conditions, including in some cases
+payment of a fee.
+The licensed program described in this document and all licensed material available for it are provided by
+equivalent agreement between us.
+If you are viewing this information in softcopy form, the photographs and color illustrations might not be
+displayed.
+Trademarks
+Machines Corporation in the United States, other countries, or both. If these and other IBM trademarked
+terms are marked on their first occurrence in this information with a trademark symbol ( ® or ™), these
+symbols indicate U.S. registered or common law trademarks owned by IBM at the time this information
+was published. Such trademarks may also be registered or common law trademarks in other countries. A
+current list of IBM trademarks is available on the Web at “Copyright and trademark information”  (https:/ /
+www.ibm.com/legal/us/en/copytrade.shtml ).
+Linux ® is a trademark of Linus Torvalds in the United States, other countries, or both.
+UNIX is a registered trademark of The Open Group in the United States and other countries.
+Windows is a trademark of Microsoft Corporation in the United States, other countries, or both.
+Privacy policy considerations
+to collect personally identifiable  information. If this Software Offering uses cookies to collect personally
+identifiable  information, specific  information about this offering’s use of cookies is set forth below.
+notice and consent.
+IBM Privacy Statement  (https:/ /www.ibm.com/privacy ).
+
+================================================================================
+PAGE 31
+================================================================================
+
+Index
+A
+APARs 5
+C
+cookies 26
+creating MSLs 7 , 8
+defining  9, 10, 12
+D
+defining  MSLs 7 , 8
+E
+Enhanced 3270 user interface 1
+F
+G
+group
+defining  9, 10, 12
+I
+K
+M
+creating using TEP 8
+naming convention 7
+multi-tenancy
+APARs 5
+architecture 1
+concepts 1
+enabling 18multi-tenancy  (continued)
+group 3
+mode 16 , 18, 19
+overview 1
+power user 2 , 3
+super user 2 , 3
+user 2 , 3
+workspaces 19
+N
+no data condition 22
+O
+Object Group Editor 7 , 8
+origin node 1 , 3
+P
+PDS mode 10 , 16
+power user 2 , 3, 9
+privacy policy 26
+R
+RACF 12
+S
+SAF mode 12 , 16
+silent first workspace 1
+super user 2 , 3, 9
+T
+defining  9, 10, 12
+first workspace does not load 21
+no data condition 22
+Index   27
+
+================================================================================
+PAGE 32
+================================================================================
+
+U
+user
+defining  9, 10, 12
+definition  3
+user type, multi-tenancy 2
+W
+workspaces 19
+Z
+
+================================================================================
+PAGE 34
+================================================================================
+
+IBM®

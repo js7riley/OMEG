@@ -1,0 +1,230 @@
+====================================================================================================
+OFFICIAL IBM DOCUMENTATION LINKS FOR OMEGAMON ON z/OS
+====================================================================================================
+Research Date: Fri Oct 03 2025
+Purpose: Official IBM technical documentation, Knowledge Center articles, Redbooks, and reference materials
+====================================================================================================
+
+====================================================================================================
+PRIMARY DOCUMENTATION PORTALS
+====================================================================================================
+
+1. IBM Documentation Center for OMEGAMON on z/OS
+   URL: https://www.ibm.com/docs/en/omegamon-for-zos
+   Description: Official IBM documentation portal providing web-based access to OMEGAMON product publications
+   Coverage: Multiple versions including 5.3.0, 5.5.0, 5.5.1, and 5.6.0
+   Content: Product overviews, user guides, installation guides, configuration references, performance monitoring instructions
+   Last Updated: 2025-08-12
+
+2. IBM Knowledge Center for z/OS
+   URL: https://www.ibm.com/docs/en/zos/2.4.0?topic=guide-overview-knowledge-center-zos
+   Description: Web application delivering IBM product publication content from z/OS server systems to web browsers
+   Content: Comprehensive z/OS documentation including OMEGAMON integration information
+
+====================================================================================================
+MULTI-TENANCY DOCUMENTATION
+====================================================================================================
+
+3. OMEGAMON Multi-Tenancy Guide (PDF)
+   URL: https://www.ibm.com/docs/en/SSAUBV/pdf/tmsz63fp2_multitenancy.pdf
+   Description: Comprehensive guide for configuring and implementing OMEGAMON multi-tenancy mode
+   Last Updated: 2025-08-06
+   Key Topics:
+   - Multi-tenancy concepts and architecture
+   - Managed Systems Lists (MSL) configuration
+   - Tenant definitions in PDS members and RACF
+   - User types (regular, power, super users)
+   - Troubleshooting multi-tenancy issues
+
+4. OMEGAMON Multi-Tenancy Concepts and Architecture
+   URL: https://www.ibm.com/docs/en/om-shared?topic=tenancy-omegamon-multi-concepts-architecture
+   Description: Detailed explanation of OMEGAMON multi-tenancy architecture and implementation concepts
+   Content: Monitoring environment components, MSL usage, silent first workspace, tenant isolation
+
+5. OMEGAMON Multi-Tenancy Overview
+   URL: https://www.ibm.com/docs/en/om-shared?topic=tenancy-overview-omegamon-multi
+   Description: Overview of OMEGAMON multi-tenancy solution for monitoring separate resource sets
+   Content: General concepts, use cases, and implementation overview
+
+====================================================================================================
+ENHANCED 3270 USER INTERFACE DOCUMENTATION
+====================================================================================================
+
+6. OMEGAMON Enhanced 3270 User Interface Guide (PDF)
+   URL: https://www.ibm.com/docs/en/SSAUBV/pdf/tmsz63fp2_e3270.pdf
+   Description: 208-page comprehensive guide for the Enhanced 3270 User Interface
+   Last Updated: 2025-08-06
+   Key Topics:
+   - Interface features and navigation
+   - Auto-update functionality
+   - Enterprise and cross-product views
+   - Summary and detailed monitoring views
+   - Login procedures and workspace management
+
+7. OMEGAMON Enhanced 3270 User Interface Overview
+   URL: https://www.ibm.com/docs/en/om-shared?topic=interfaces-omegamon-enhanced-3270-user-interface
+   Description: Overview of the z/OS-based Enhanced 3270 UI for performance monitoring
+   Content: Interface capabilities, monitoring features, integration with other products
+
+====================================================================================================
+TIVOLI ENTERPRISE PORTAL (TEP) DOCUMENTATION
+====================================================================================================
+
+8. Tivoli Enterprise Portal Overview for OMEGAMON Networks
+   URL: https://www.ibm.com/docs/en/omegamon-networks/5.3.0?topic=zos-overview-tivoli-enterprise-portal
+   Description: Overview of TEP as unified interface for monitoring z/OS and distributed resources
+   Content: Portal capabilities, customization options, integration with OMEGAMON products
+
+9. Tivoli Enterprise Portal for DB2 Performance Expert
+   URL: https://www.ibm.com/docs/en/om-db2-pe/5.3.0?topic=components-tivoli-enterprise-portal-tep
+   Description: TEP integration with OMEGAMON DB2 Performance Expert
+   Content: Monitoring data display, graphs, charts, tables, customized views
+
+10. Tivoli Enterprise Portal Guide (PDF)
+    URL: https://www.ibm.com/docs/en/SSAUBV/pdf/itm63fp2_tep.pdf
+    Description: Comprehensive guide for Tivoli Enterprise Portal configuration and usage
+    Content: Portal setup, workspace creation, navigator views, integration procedures
+
+====================================================================================================
+INSTALLATION AND CONFIGURATION DOCUMENTATION
+====================================================================================================
+
+11. IBM Program Directory for OMEGAMON z/OS
+    URL: https://www.ibm.com/docs/en/SS2JNN_5.5.1/I1322076.pdf
+    Description: 44-page official program directory for system programmers
+    Audience: System programmers responsible for installation and maintenance
+    Content: Installation procedures, program maintenance instructions, configuration requirements
+
+12. OMEGAMON Installation and Configuration Guide
+    URL: https://www.ibm.com/docs/en/om-shared?topic=omegamon-installation-configuration
+    Description: Step-by-step installation and configuration instructions
+    Content:
+    - Installing Hub TEMS (Tivoli Enterprise Monitoring Server)
+    - Configuring TEPS and TEP
+    - Installing on Linux systems
+    - Configuring remote systems
+
+13. OMEGAMON Shared Documentation (PDF)
+    URL: https://www.ibm.com/docs/en/SSAUBV/pdf/OM_shared.pdf
+    Description: 2,152-page comprehensive shared documentation for OMEGAMON products
+    Last Updated: 2025-08-12
+    Content: Complete reference covering all aspects of OMEGAMON implementation and operation
+
+====================================================================================================
+SECURITY AND RACF INTEGRATION DOCUMENTATION
+====================================================================================================
+
+14. Securing OMEGAMON with RACF
+    URL: https://www.ibm.com/docs/en/omegamon-for-zos/5.3.0?topic=omegamon-securing-racf
+    Description: Guide for implementing RACF security with OMEGAMON
+    Content: RACF control authority, VSAM file access, security customization
+
+15. Enabling RACF Security for OMEGAMON MVS
+    URL: https://www.ibm.com/docs/en/omegamon-for-zos/5.3.0?topic=mvs-enabling-racf-security
+    Description: Procedures for enabling RACF security in OMEGAMON environments
+    Content: Security rules, KOMRACFX exit routine, security table modifications
+
+16. OMEGAMON 3270 Classic Interface Security
+    URL: https://www.ibm.com/docs/en/om-shared?topic=enable-omegamon-3270-classic-interface-security
+    Description: Security configuration for OMEGAMON 3270 Classic interface
+    Content: RTE_SECURITY_CLASS parameter, command verification, security implementation
+
+====================================================================================================
+TROUBLESHOOTING AND DIAGNOSTICS DOCUMENTATION
+====================================================================================================
+
+17. OMEGAMON for Storage on z/OS Troubleshooting Guide (PDF)
+    URL: https://www.ibm.com/docs/SSZKUS_2.2.2/com.ibm.oxes.doc/OMEGAMON_TroubleshootingGuide_V5.5.pdf
+    Description: Comprehensive troubleshooting guide focusing on logging and trace features
+    Content: Diagnostic data collection, problem resolution procedures, trace configuration
+
+18. IBM OMEGAMON for z/OS Troubleshooting Guide (PDF)
+    URL: https://www.ibm.com/docs/en/SS2JNN_5.5.0/pdf/omxezos550_trouble.pdf
+    Description: 224-page comprehensive troubleshooting guide
+    Content: Troubleshooting process, diagnostic tools, data collection and analysis procedures
+
+19. OMEGAMON Monitoring Agent Troubleshooting
+    URL: https://www.ibm.com/docs/en/om-stor/6.1.0?topic=troubleshooting-generic-problems
+    Description: Generic troubleshooting procedures for OMEGAMON monitoring agents
+    Content: Setting traces, collecting logs, preparing data for IBM Software Support
+
+20. OMEGAMON for CICS Troubleshooting Guide
+    URL: https://www.ibm.com/docs/en/omegamon-for-cics/5.6.0?topic=troubleshooting
+    Description: Problem determination and resolution for OMEGAMON CICS monitoring
+    Content: CICS-specific troubleshooting procedures and diagnostic techniques
+
+====================================================================================================
+OMNIMON BASE DOCUMENTATION
+====================================================================================================
+
+21. OMNIMON Base Version 7.5.0 Documentation
+    URL: https://www.ibm.com/docs/en/om-shared?topic=wniobpu-omnimon-base-version-750-ptf-ua98944-apar-oa57133
+    Description: Documentation for OMNIMON Base 7.5.0, foundation for multi-tenancy
+    Content: Passphrase and MFA enablement, OMEGAMON 3270 Classic support, multi-tenancy foundation
+    Last Updated: 2025-08-06
+
+====================================================================================================
+DEPLOYMENT AND ARCHITECTURE DOCUMENTATION
+====================================================================================================
+
+22. How OMEGAMON for z/OS Works
+    URL: https://www.ibm.com/docs/en/omegamon-for-zos/5.5.0?topic=zos-how-omegamon-works
+    Description: Architectural overview of OMEGAMON operation on z/OS
+    Content: Data collection using Tivoli Management Services, TEP display, monitoring capabilities
+
+23. Cross-Platform Quick Deployment Guide for OMEGAMON
+    URL: https://www.ibm.com/docs/en/om-shared?topic=guides-cross-platform-quick-deployment-guide-omegamon
+    Description: Quick deployment guide for POV monitoring systems
+    Content: Cross-platform deployment, Linux and z/OS integration, configuration procedures
+
+24. IBM Z OMEGAMON Monitor Planning and Configuration Guide (PDF)
+    URL: https://www.ibm.com/docs/en/SSPS7L_5.6.0/omzmon560_planandconfig.pdf
+    Description: Planning and configuration guide for IBM Z OMEGAMON Monitor version 5.6
+    Content: Deployment planning, configuration procedures, resource monitoring setup
+
+====================================================================================================
+CUSTOMIZATION AND BEST PRACTICES DOCUMENTATION
+====================================================================================================
+
+25. OMEGAMON Best Practices and Performance Guidelines (PDF)
+    URL: https://www.ibm.com/support/pages/sites/default/files/inline-files/$FILE/OMEGAMON%20Best%20Practices%20and%20Performance_Guidelines_V1%202020_0.pdf
+    Description: Comprehensive best practices document from January 2020
+    Content: Configuration guidelines, performance optimization, customization recommendations
+
+26. Best Practices for OMEGAMON Configuration
+    URL: https://www.ibm.com/docs/en/om-shared?topic=configuring-best-practices-configuration
+    Description: Best practices for configuring OMEGAMON runtime environments
+    Content: Configuration Manager usage, PARMGEN, predefined workspaces, situation activation
+
+27. Customizing Z OMEGAMON AI for z/OS
+    URL: https://www.ibm.com/docs/en/zoafz/6.1.0?topic=guide-customizing-z-omegamon-ai-zos
+    Description: Customization guide for Z OMEGAMON AI
+    Content: Configuration parameters, customization procedures, optimization techniques
+
+====================================================================================================
+IBM REDBOOKS
+====================================================================================================
+
+28. Enterprise Java Monitoring on z/OS with OMEGAMON (Redbook)
+    URL: https://www.redbooks.ibm.com/abstracts/redp5429.html
+    Description: Practical guide for monitoring Java resources on z/OS
+    Publication Date: February 23, 2017
+    Content: JVM monitoring, CICS and IMS integration, installation and configuration for Java environments
+
+29. IBM Tivoli OMEGAMON XE V3.1 - Deep Dive on z/OS (Redbook PDF)
+    URL: https://www.redbooks.ibm.com/redbooks/pdfs/sg247155.pdf
+    Description: 276-page comprehensive deep dive into OMEGAMON XE
+    Content: Basic z/OS monitoring, z/OS-based monitoring scenarios, detailed technical guidance
+
+30. Implementing OMEGAMON XE for Messaging V6.0 (Redbook PDF)
+    URL: https://www.redbooks.ibm.com/redbooks/pdfs/sg247357.pdf
+    Description: Implementation guide for OMEGAMON messaging monitoring
+    Content: WebSphere MQ monitoring on z/OS, messaging system integration
+
+====================================================================================================
+END OF DOCUMENTATION LINKS
+====================================================================================================
+Total Documentation Sources: 30
+Categories: Installation, Configuration, Multi-tenancy, Security, Troubleshooting, Best Practices
+Last Research Update: Fri Oct 03 2025
+====================================================================================================
